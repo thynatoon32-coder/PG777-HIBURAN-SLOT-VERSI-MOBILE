@@ -1,0 +1,6 @@
+{
+  "name": "PG77 Slot",
+  "description": "Cloud Gaming, Lobby, and Coin Transfer Mobile App",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
