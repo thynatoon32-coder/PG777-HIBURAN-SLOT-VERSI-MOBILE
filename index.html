@@ -1,3614 +1,404 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#09182b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.json">
-  <title>PG77 Cloud — Lobby Musim Dingin &amp; Gates of Olympus 1000</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>PG777 Slot</title>
+
+  <!-- PWA & Fullscreen Meta -->
+  <meta name="theme-color" content="#09182b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PG777">
+  <link rel="manifest" href="./manifest.json">
+
   <style>
     :root {
-      --bg-login-image: url('https://ik.imagekit.io/lljy9te3w/download_zOdQUeQqa.png');
-      --bg-lobby-image: url('https://ik.imagekit.io/lljy9te3w/download(1)_VBLBPHxzd.png');
-      --gold-1: #fff6b8;
-      --gold-2: #facc15;
-      --gold-3: #d97706;
-      --navy-dark: #071426;
-      --panel-navy: #0f294a;
-      --panel-dark: #08172b;
-      --cyan-glow: #38bdf8;
-      --cyan-light: #bae6fd;
-      --emerald: #22c55e;
-      --danger: #ef4444;
+      --bg-dark: #09182b;
+      --panel-bg: rgba(13, 33, 58, 0.92);
+      --gold: #f7c948;
+      --gold-dark: #d99b16;
+      --blue-btn: #2f7cf6;
+      --green-badge: #12805c;
+      --text-main: #ffffff;
+      --text-muted: #b9c9de;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
-      min-height: 100dvh;
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
       height: 100dvh;
       overflow: hidden;
-      color: #ffffff;
-      user-select: none;
-      background: radial-gradient(circle at 50% 20%, #0d2b57 0%, #061327 70%, #030914 100%);
+      background: radial-gradient(circle at 25% 30%, #1d4670 0%, #0a1b30 65%, #06101d 100%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    button:disabled { opacity: 0.48; cursor: not-allowed; }
-    .svg-ic { width: 1em; height: 1em; display: inline-block; vertical-align: middle; flex-shrink: 0; }
-
-    /* Snow Canvas */
-    .snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 45;
-    }
-
-    /* Strict Landscape Gate for Portrait Viewports */
-    .portrait-guard {
+    .rotate-hint {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 200;
-      background: radial-gradient(circle at center, #0e2a54 0%, #050f21 100%);
-      flex-direction: column;
+      z-index: 50;
+      background: rgba(6, 16, 29, 0.96);
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
-      gap: 14px;
+      font-size: 15px;
+      color: var(--gold);
     }
-    .portrait-card {
-      max-width: 340px;
-      background: linear-gradient(180deg, #0f294a 0%, #08172b 100%);
-      border: 2.5px solid var(--gold-2);
-      border-radius: 20px;
-      padding: 22px 20px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
+
     @media (orientation: portrait) and (max-width: 900px) {
-      .portrait-guard { display: flex; }
+      .rotate-hint.show {
+        display: flex;
+      }
     }
 
-    .page-view {
-      display: none;
-      width: 100%;
+    .stage {
+      width: 100vw;
       height: 100dvh;
-      position: relative;
-      overflow: hidden;
-    }
-    .page-view.active-view { display: flex; }
-
-    /* ================= VIEW 1: HALAMAN MASUK / PENGUNJUNG (STRICT LANDSCAPE) ================= */
-    #loginView {
-      align-items: center;
-      justify-content: center;
-      background-image:
-        linear-gradient(180deg, rgba(6, 18, 40, 0.42) 0%, rgba(5, 14, 30, 0.68) 100%),
-        var(--bg-login-image),
-        radial-gradient(circle at 30% 25%, #1d4ed8 0%, #081a38 65%, #040b18 100%);
-      background-size: cover;
-      background-position: center;
-      padding: 14px 26px;
-    }
-    .auth-landscape-grid {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1020px;
-      height: min(440px, 88dvh);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      padding-inline: clamp(16px, 4vw, 48px);
       display: grid;
-      grid-template-columns: 0.46fr 0.54fr;
-      gap: 22px;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
       align-items: center;
+      position: relative;
     }
-    .auth-hero-col {
+
+    .brand-col {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .logo-emblem {
-      width: 100%;
-      max-width: 310px;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.48));
-      animation: floatLogo 3.6s ease-in-out infinite;
-    }
-    @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
-    .e88-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(9, 25, 52, 0.85);
-      border: 1.5px solid var(--emerald);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 800;
+    .logo-box {
+      background: linear-gradient(180deg, #ffdf6b 0%, #e09915 100%);
+      border: 3px solid #fff3b0;
+      border-radius: 18px;
+      padding: 12px 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
-    .auth-hero-desc {
-      font-size: 12px;
-      line-height: 1.4;
-      color: #dbeafe;
-      max-width: 360px;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-    }
-    .btn-guest-entry {
-      width: 100%;
-      max-width: 340px;
-      min-height: 48px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      border: 2px solid var(--cyan-glow);
-      color: #ffffff;
-      font-size: 13.5px;
+
+    .logo-title {
+      font-size: clamp(32px, 6vw, 56px);
       font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      letter-spacing: 1px;
+      color: #5b1808;
+      line-height: 1;
     }
-    .btn-guest-entry:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
-    .auth-card-panel {
-      height: 100%;
-      max-height: 420px;
-      overflow-y: auto;
-      background: linear-gradient(180deg, rgba(15, 41, 74, 0.94) 0%, rgba(8, 23, 43, 0.97) 100%);
-      border: 2.5px solid var(--gold-2);
+    .logo-sub {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #fff;
+      background: #8c240e;
+      border-radius: 8px;
+      padding: 3px 10px;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .badge {
+      background: var(--green-badge);
+      border: 1px solid #2cc48d;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .desc {
+      max-width: 420px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-guest {
+      width: min(380px, 100%);
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #4b94ff 0%, var(--blue-btn) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(47, 124, 246, 0.35);
+    }
+
+    .login-card {
+      background: var(--panel-bg);
+      border: 2px solid var(--gold);
       border-radius: 20px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
-    .auth-card-title {
+
+    .login-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0 0 4px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 900;
-      color: #fde047;
     }
-    .form-group { display: flex; flex-direction: column; gap: 4px; text-align: left; }
-    .form-group label { font-size: 11.5px; font-weight: 700; color: var(--cyan-light); }
-    .input-wrap { position: relative; display: flex; align-items: center; }
-    .auth-input {
+
+    input {
       width: 100%;
-      min-height: 42px;
-      padding: 8px 12px;
+      padding: 11px 42px 11px 12px;
       border-radius: 10px;
-      border: 1.5px solid rgba(147, 197, 253, 0.4);
-      background: rgba(10, 22, 44, 0.92);
-      color: #ffffff;
-      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(6, 17, 32, 0.85);
+      color: #fff;
+      font-size: 14px;
       outline: none;
     }
-    .auth-input:focus { border-color: #fde047; }
-    .input-eye-btn {
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    .toggle-pass {
       position: absolute;
-      right: 4px;
-      min-width: 40px;
-      min-height: 40px;
-      display: grid;
-      place-items: center;
-      color: var(--cyan-light);
-    }
-    .btn-gold-submit {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #1e1b4b;
-      background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
-      border: 1.5px solid #fef9c3;
-      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.35);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-    .btn-gold-submit:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .security-error {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: rgba(127, 29, 29, 0.88);
-      border: 1px solid #ef4444;
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 10px;
-      text-align: left;
-    }
-    .security-error.show { display: flex; }
-    .guest-bind-hint {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: #0a1b33;
-      border: 1px solid rgba(147, 197, 253, 0.32);
-      color: var(--cyan-light);
-      font-size: 11px;
-      font-weight: 600;
-      text-align: left;
-    }
-
-    /* ================= VIEW 2: LOBBY UTAMA MUSIM DINGIN ================= */
-    #lobbyView {
-      flex-direction: column;
-      justify-content: space-between;
-      background-image:
-        linear-gradient(180deg, rgba(6, 18, 40, 0.22) 0%, rgba(6, 18, 40, 0.42) 100%),
-        var(--bg-lobby-image),
-        linear-gradient(180deg, #102e5e 0%, #091d40 60%, #050f24 100%);
-      background-size: cover;
-      background-position: center;
-    }
-    .top-bar {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 18px 4px;
-    }
-    .top-left-capsules { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .profile-capsule {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 48px;
-      background: linear-gradient(180deg, rgba(16, 48, 86, 0.9) 0%, rgba(8, 25, 52, 0.94) 100%);
-      border: 2px solid var(--gold-2);
-      border-radius: 999px;
-      padding: 4px 16px 4px 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      text-align: left;
-    }
-    .avatar-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fde047, #d97706);
-      border: 2px solid #fffbeb;
-      display: grid;
-      place-items: center;
-      color: #451a03;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .profile-name { display: block; font-size: 13px; font-weight: 800; color: #ffffff; line-height: 1.15; }
-    .profile-id { display: block; font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
-    .profile-id.guest-warn { color: #fde047; }
-
-    .balance-capsule {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 48px;
-      background: linear-gradient(180deg, rgba(16, 48, 86, 0.9) 0%, rgba(8, 25, 52, 0.94) 100%);
-      border: 2px solid var(--gold-2);
-      border-radius: 999px;
-      padding: 4px 6px 4px 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-    .coin-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fef08a, #eab308);
-      border: 2px solid #92400e;
-      color: #78350f;
-      font-weight: 900;
+      right: 10px;
+      background: none;
+      border: 0;
+      color: var(--text-muted);
       font-size: 13px;
-      display: grid;
-      place-items: center;
-    }
-    .balance-value { font-size: 14.5px; font-weight: 900; color: #ffffff; padding-right: 2px; }
-    .btn-plus-green {
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-    }
-    .btn-plus-inner {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid #dcfce7;
-      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-    }
-
-    .top-right-icons { display: flex; align-items: center; gap: 10px; }
-    .top-icon-btn {
-      position: relative;
-      min-width: 48px;
-      min-height: 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-      transition: transform 0.14s ease;
-    }
-    .top-icon-btn:hover { transform: translateY(-2px); }
-    .icon-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    }
-    .ic-transfer { background: linear-gradient(180deg, #34d399, #059669); }
-    .ic-inbox { background: linear-gradient(180deg, #f472b6, #db2777); }
-    .ic-event { background: linear-gradient(180deg, #fbbf24, #d97706); }
-    .ic-hadiah { background: linear-gradient(180deg, #c084fc, #7e22ce); }
-    .ic-transaksi { background: linear-gradient(180deg, #facc15, #ca8a04); color: #1e293b; }
-    .ic-keluar { background: linear-gradient(180deg, #ef4444, #b91c1c); }
-    .notif-dot {
-      position: absolute;
-      top: 0;
-      right: 4px;
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 900;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 3px;
-      border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      display: grid;
-      place-items: center;
-    }
-    .notif-dot.hidden { display: none; }
-
-    .category-bar {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 2px 18px 6px;
-    }
-    .cat-pill {
-      min-height: 36px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      border: 2px solid #93c5fd;
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-      transition: transform 0.14s ease;
-    }
-    .cat-pill:hover { transform: translateY(-1px); }
-    .cat-pill.active {
-      background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
-      border-color: #ffffff;
-      color: #1e1b4b;
-      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.55);
-    }
-    .cloud-banner-badge {
-      margin-left: auto;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(8, 25, 52, 0.9);
-      border: 1.5px solid var(--cyan-glow);
-      color: #7dd3fc;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-
-    .main-stage {
-      position: relative;
-      z-index: 5;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 18px;
-      gap: 14px;
-    }
-    .santa-character {
-      width: clamp(135px, 21vw, 250px);
-      height: 100%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .santa-character img {
-      width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      object-position: bottom center;
-      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
-    }
-    .catalog-grid {
-      flex: 1;
-      max-width: 960px;
-      max-height: 100%;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      align-content: center;
-    }
-    .game-card {
-      position: relative;
-      aspect-ratio: 1 / 0.94;
-      border-radius: 14px;
-      border: 2.5px solid #fde047;
-      background: #0f172a;
-      overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .game-card:hover { transform: translateY(-3px) scale(1.025); border-color: #ffffff; }
-    .game-card.selected { outline: 3px solid var(--cyan-glow); box-shadow: 0 0 18px rgba(56, 189, 248, 0.55); }
-    .game-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-ribbon-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 2;
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-bottom-right-radius: 9px;
-    }
-    .card-ribbon-top.new { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #1e1b4b; }
-    .card-cloud-tag {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      z-index: 2;
-      background: rgba(2, 132, 199, 0.92);
-      border: 1px solid #bae6fd;
-      color: #ffffff;
-      font-size: 8.5px;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .card-caption-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      background: linear-gradient(180deg, transparent 0%, rgba(4, 9, 20, 0.92) 72%);
-      padding: 14px 5px 5px;
-      text-align: center;
-    }
-    .card-game-title { font-size: 10.5px; font-weight: 900; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-game-prov { font-size: 8.5px; font-weight: 800; color: #fde047; }
 
-    .bottom-dock {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 18px 8px;
-    }
-    .dock-blue-pill {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
-      border: 2.5px solid #60a5fa;
-      border-radius: 999px;
-      padding: 5px 20px 5px 7px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-    }
-    .dock-left-group { display: flex; align-items: center; gap: 8px; }
-    .btn-live-chat {
-      min-height: 40px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 2px solid #fef9c3;
-      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
-      color: #1e1b4b;
-      font-size: 12.5px;
+    .btn-login {
+      margin-top: 4px;
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #261600;
+      font-size: 14px;
       font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      cursor: pointer;
     }
-    .btn-promosi {
-      min-height: 40px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 2px solid #93c5fd;
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .dock-center-nav { display: flex; align-items: center; gap: 20px; }
-    .dock-nav-item {
-      min-width: 48px;
-      min-height: 42px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .dock-nav-item.active { color: #7dd3fc; }
-    .dock-nav-item:hover { color: #fde047; }
 
-    .btn-mulai-game {
-      min-height: 48px;
-      padding: 8px 22px;
-      border-radius: 999px;
-      border: 3px solid #fef9c3;
-      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
-      color: #1e1b4b;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55);
-      flex-shrink: 0;
+    .hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
     }
-    .btn-mulai-game.locked {
-      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
-      border-color: #cbd5e1;
-      color: #ffffff;
-      box-shadow: none;
-    }
-    .mulai-text-stack { display: flex; flex-direction: column; line-height: 1.05; font-size: 14px; font-weight: 900; text-align: left; }
 
-    /* ================= MODALS & DETAIL OVERLAY ================= */
-    .modal-overlay {
+    .top-actions {
       position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(4, 13, 30, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-    .modal-overlay.active { display: flex; }
-
-    .modal-card {
-      width: min(720px, 94vw);
-      max-height: 90dvh;
+      top: max(10px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 30;
       display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, var(--panel-navy) 0%, var(--panel-dark) 100%);
-      border: 2.5px solid var(--gold-2);
-      border-radius: 20px;
-      padding: 16px 18px;
-      color: #f8fafc;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.78);
-      overflow: hidden;
-    }
-    .detail-card {
-      width: min(1060px, 95vw);
-      height: min(560px, 90dvh);
-      background: linear-gradient(180deg, var(--panel-navy) 0%, var(--panel-dark) 100%);
-      border: 2.5px solid var(--gold-2);
-      border-radius: 22px;
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.82);
-    }
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
-    }
-    .modal-title { font-size: 16px; font-weight: 900; color: #fde047; display: flex; align-items: center; gap: 8px; }
-    .btn-close {
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 18px;
-      font-weight: 900;
-    }
-    .btn-close:hover { background: rgba(239, 68, 68, 0.78); }
-    .modal-body-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; padding-right: 4px; }
-
-    .detail-body-cols {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 0.32fr 0.34fr 0.34fr;
-      gap: 14px;
-    }
-    .detail-col {
-      background: rgba(8, 20, 42, 0.72);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
       gap: 8px;
-      min-height: 0;
-      overflow-y: auto;
-    }
-    .detail-banner {
-      position: relative;
-      height: 122px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #fde047;
-      flex-shrink: 0;
-    }
-    .detail-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .detail-banner-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 20%, rgba(4, 12, 28, 0.92) 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 8px 10px;
-    }
-    .fav-heart-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 50%;
-      background: rgba(8, 23, 43, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      display: grid;
-      place-items: center;
-    }
-    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .stat-tile {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
-    .stat-tile small { display: block; font-size: 10px; color: #93c5fd; font-weight: 700; }
-    .stat-tile strong { font-size: 13px; color: #ffffff; font-weight: 900; }
-    .related-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .related-pill {
-      flex-shrink: 0;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(30, 58, 138, 0.65);
-      border: 1px solid rgba(147, 197, 253, 0.45);
-      font-size: 11px;
-      font-weight: 700;
-      color: #e0f2fe;
-    }
-    .review-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
 
-    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip-btn {
-      min-height: 36px;
-      padding: 5px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      background: rgba(30, 58, 138, 0.55);
-      color: #fde047;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-    .chip-btn.active { background: #eab308; color: #1e1b4b; border-color: #ffffff; }
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #0a1b33;
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(9, 24, 43, 0.82);
+      color: #fff;
       font-size: 12px;
-    }
-    .info-row span:first-child { color: #93c5fd; font-weight: 700; }
-    .info-row span:last-child { color: #ffffff; font-weight: 800; text-align: right; }
-    .notice-banner {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-    .notice-warn { background: rgba(69, 26, 3, 0.88); border: 1px solid var(--gold-2); color: #fde047; }
-    .notice-ok { background: rgba(6, 78, 59, 0.72); border: 1px solid var(--emerald); color: #ffffff; }
-
-    /* Switch Toggle */
-    .switch-pill {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      border-radius: 999px;
-      background: #475569;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      transition: background 0.2s ease;
-    }
-    .switch-pill.on { background: #16a34a; }
-    .switch-knob {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: #ffffff;
-      transition: transform 0.2s ease;
-    }
-    .switch-pill.on .switch-knob { transform: translateX(20px); }
-
-    /* ================= VIEW 3: FULL-SCREEN GATES OF OLYMPUS 1000 ARENA (NO TOP HUD BOX) ================= */
-    #gameView {
-      flex-direction: column;
-      justify-content: space-between;
-      background: radial-gradient(circle at 50% 15%, #5b78c7 0%, #374a87 40%, #1d2852 80%, #101633 100%);
-    }
-    .olympus-bg-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .olympus-arena-wrap {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 8px 16px 6px;
-      gap: 6px;
-    }
-    .olympus-stage-row {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 0.19fr 0.61fr 0.20fr;
-      gap: 12px;
-      align-items: center;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Left Column */
-    .oly-left-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 7px;
-      height: 100%;
+    .hidden {
+      display: none !important;
     }
-    .oly-gold-card {
-      border-radius: 13px;
-      padding: 3px;
-      background: linear-gradient(180deg, #fffbe0 0%, #ffdc60 45%, #b36300 85%, #ffd75a 100%);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
-      width: 100%;
-    }
-    .oly-gold-card-in {
-      border-radius: 10px;
-      padding: 7px 6px;
-      border: 1px solid #7a3e00;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 2px;
-    }
-    .oly-buy-btn .oly-gold-card-in { background: radial-gradient(circle at 50% 25%, #3b6fe0, #10287a 70%, #071345); }
-    .oly-ante-btn .oly-gold-card-in { background: radial-gradient(circle at 50% 25%, #f6c45a, #c47915 70%, #7a3c05); }
-    .oly-mult-box .oly-gold-card-in {
-      background: radial-gradient(circle at 50% 35%, #531325, #2b0711);
-      min-height: 74px;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .oly-ante-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #14110c;
-      border: 1px solid #d69a28;
-      border-radius: 8px;
-      padding: 2px 7px;
-      margin-top: 2px;
-      font-size: 9.5px;
-      font-weight: 900;
-    }
-    .oly-ante-dot { width: 20px; height: 11px; border-radius: 999px; background: #64748b; padding: 2px; display: flex; align-items: center; }
-    .oly-ante-dot.on { background: #22c55e; justify-content: flex-end; }
-    .oly-ante-dot i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; display: block; }
 
-    /* Center 6x5 Board */
-    .oly-center-col {
-      height: 100%;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .oly-board-shell {
-      position: relative;
-      height: min(100%, 420px);
-      aspect-ratio: 6 / 5.18;
-      max-width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .oly-top-banner {
-      position: relative;
-      z-index: 4;
-      margin-bottom: -10px;
-      padding: 3px 18px;
-      background: linear-gradient(180deg, #a51c6a 0%, #5b0a3c 100%);
-      border: 2px solid #ffd54a;
-      border-radius: 10px 10px 20px 20px;
-      color: #ffe46b;
-      font-size: clamp(8.5px, 1.15vw, 11.5px);
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55);
-    }
-    .oly-board-frame {
-      flex: 1;
-      width: 100%;
-      min-height: 0;
-      border-radius: 14px;
-      padding: 5px;
-      background: linear-gradient(180deg, #fffbe0 0%, #ffdc60 35%, #e09400 70%, #b36300 100%);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
-    }
-    .oly-board-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      padding: 3px;
-      background: linear-gradient(180deg, #8a3a00, #3a1000);
-    }
-    .oly-board-grid {
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: repeat(5, 1fr);
-      grid-auto-flow: column;
-      background: linear-gradient(90deg,
-        #8e0f18 0%, #8e0f18 16.66%,
-        #a8161f 16.66%, #a8161f 33.33%,
-        #8e0f18 33.33%, #8e0f18 50%,
-        #a8161f 50%, #a8161f 66.66%,
-        #8e0f18 66.66%, #8e0f18 83.33%,
-        #a8161f 83.33%, #a8161f 100%);
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
-    }
-    .oly-cell {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-width: 0;
-      min-height: 0;
-      border-right: 1px solid rgba(255, 200, 90, 0.16);
-    }
-    .oly-cell:nth-child(n+26) { border-right: none; }
-    .oly-sym {
-      width: 84%;
-      height: 84%;
-      display: grid;
-      place-items: center;
-      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.55));
-    }
-    .oly-sym svg { width: 100%; height: 100%; display: block; }
-    .oly-cell.drop .oly-sym { animation: olyDrop 0.34s cubic-bezier(.3, 1.32, .6, 1) both; animation-delay: var(--dl, 0s); }
-    @keyframes olyDrop { from { transform: translateY(-420%); opacity: 0.4; } to { transform: none; opacity: 1; } }
-    .oly-cell.win { background: radial-gradient(circle, rgba(255, 230, 120, 0.52), transparent 72%); }
-    .oly-cell.win .oly-sym { animation: olyPulse 0.28s ease-in-out infinite alternate; filter: drop-shadow(0 0 12px #fff6b0) brightness(1.22); }
-    @keyframes olyPulse { to { transform: scale(1.14); } }
-    .oly-cell.pop .oly-sym { animation: olyPop 0.24s forwards; }
-    @keyframes olyPop { to { transform: scale(0) rotate(80deg); opacity: 0; } }
-
-    .oly-orb {
-      width: 86%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 38% 30%, #ffffff 0%, #ffb3ff 16%, #c03ee0 48%, #5a0d8c 78%, #2a0450 100%);
-      border: 2.5px solid #ffd54a;
-      box-shadow: 0 0 14px #ff9cff;
-    }
-    .oly-orb b { font-size: clamp(11px, 1.6vw, 17px); color: #ffe066; text-shadow: 0 2px 0 #4a0050; }
-    .oly-wings-under { width: 34%; margin-top: -10px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
-
-    /* Right Column */
-    .oly-right-col {
-      height: 100%;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-    }
-    .oly-logo-box {
-      position: relative;
-      width: 100%;
-      text-align: center;
-      padding: 6px 8px 10px;
-      background: linear-gradient(180deg, #7b2fc4 0%, #3d0a7a 100%);
-      border: 2.5px solid #ffd54a;
-      border-radius: 22px 22px 12px 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-    }
-    .oly-ribbon {
-      position: relative;
-      margin: 4px -10px -16px;
-      padding: 2px 10px;
-      background: linear-gradient(180deg, #ff3b3b, #b50d16 65%, #7a0309);
-      border: 1.5px solid #ffd54a;
-      clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
-      color: #ffe066;
-      font-size: 9.5px;
-      font-weight: 900;
-    }
-    .oly-zeus-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .oly-zeus-svg {
-      max-height: 100%;
-      max-width: 100%;
-      animation: floatLogo 3.4s ease-in-out infinite;
-      filter: drop-shadow(0 8px 16px rgba(25, 0, 60, 0.55));
-    }
-    .oly-fs-badge {
-      position: absolute;
-      bottom: 4px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: rgba(40, 0, 70, 0.9);
-      border: 2px solid #ffd54a;
-      font-size: 10px;
-      font-weight: 900;
-    }
-    .oly-fs-badge.show { display: flex; }
-
-    /* Bottom Olympus Control Bar */
-    .oly-bottom-bar {
-      position: relative;
-      height: 58px;
-      width: 100%;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #7a1a0a 0%, #3a0703 100%);
-      border: 2.5px solid #ffc93a;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
-      padding: 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .oly-circ-btn {
-      min-width: 44px;
-      min-height: 44px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .oly-circ-inner {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 30%, #555555, #111111 72%);
-      border: 2px solid #e9e9e9;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 900;
-    }
-    .oly-circ-btn.on .oly-circ-inner {
-      background: linear-gradient(180deg, #d06a00, #7a2a00);
-      border-color: #fde047;
-      color: #fde047;
-    }
-    .oly-capsule {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #4a0e0a, #1e0302);
-      border: 1.5px solid #ffc93a;
-      flex-shrink: 0;
-    }
-    .oly-capsule small { display: block; font-size: 8.5px; color: #ffcc33; font-weight: 900; }
-    .oly-capsule strong { display: block; font-size: 11.5px; color: #ffffff; font-weight: 900; white-space: nowrap; }
-    .oly-msg-center {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .oly-msg-pill {
-      max-width: 100%;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #4f0e33, #28051a);
-      border: 1.5px solid #ffc93a;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .oly-msg-pill.win { color: #fde047; }
-    .oly-spin-cluster {
-      position: relative;
-      height: 58px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      flex-shrink: 0;
-    }
-    .oly-spin-btn {
-      position: absolute;
-      top: -12px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 30%, #3a3a3a, #000000 72%);
-      border: 3px solid #ffc93a;
-      box-shadow: 0 0 18px rgba(255, 179, 0, 0.7);
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-    }
-    .oly-spin-btn.spinning svg { animation: spinAnim 0.6s linear infinite; }
-    @keyframes spinAnim { to { transform: rotate(360deg); } }
-    .oly-auto-btn {
-      position: relative;
-      z-index: 2;
-      margin-bottom: 2px;
-      padding: 2px 8px;
-      border-radius: 7px;
-      background: linear-gradient(180deg, #27272a, #09090b);
-      border: 1px solid #e9e9e9;
-      color: #ffffff;
-      font-size: 8px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-    .oly-auto-btn.on { background: linear-gradient(180deg, #ff6a5a, #c0121c); border-color: #ffd54a; }
-
-    /* Expandable Game Switcher & Exit Drawer (Gear icon in bottom bar) */
-    .oly-switcher-drawer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 25;
-      background: rgba(8, 23, 43, 0.97);
-      border-bottom: 2px solid var(--cyan-glow);
-      padding: 10px 14px;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
-    }
-    .oly-switcher-drawer.open { display: flex; }
-    .oly-drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .oly-drawer-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
-    .oly-drawer-card {
-      flex-shrink: 0;
-      width: 170px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px;
-      border-radius: 12px;
-      background: #0f2342;
-      border: 1.5px solid rgba(147, 197, 253, 0.4);
-      text-align: left;
-    }
-    .oly-drawer-card.current { background: #1d4ed8; border-color: #fde047; }
-    .oly-drawer-card img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-
-    /* Big Win Overlay & Cloud Boot Overlay */
-    .oly-bigwin {
+    .lobby {
       position: fixed;
       inset: 0;
-      z-index: 70;
-      display: none;
+      z-index: 20;
+      background: #081526;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(25, 0, 40, 0.72);
-      pointer-events: none;
+      gap: 14px;
+      padding: 24px;
       text-align: center;
-    }
-    .oly-bigwin.show { display: flex; }
-    .cloud-boot {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      background: rgba(5, 11, 22, 0.94);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-    }
-    .cloud-boot.show { display: flex; }
-    .cloud-spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid rgba(56, 189, 248, 0.25);
-      border-top-color: var(--cyan-glow);
-      border-radius: 50%;
-      animation: spinAnim 0.8s linear infinite;
-    }
-
-    .toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background: rgba(9, 25, 52, 0.96);
-      border: 2px solid var(--gold-2);
-      color: #fef08a;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      display: none;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-    }
-
-    @media (max-height: 430px) {
-      .top-bar { padding: 4px 12px 2px; }
-      .category-bar { padding: 2px 12px 4px; }
-      .bottom-dock { padding: 2px 12px 5px; }
-      .olympus-arena-wrap { padding: 4px 12px 4px; gap: 4px; }
-      .oly-bottom-bar { height: 50px; }
-      .oly-spin-cluster { height: 50px; }
-      .oly-spin-btn { width: 48px; height: 48px; top: -10px; }
     }
   </style>
 </head>
 <body>
-  <div class="portrait-guard" role="alert">
-    <div class="portrait-card">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2"/>
-        <path d="M12 12h.01"/>
-      </svg>
-      <h2 style="color:#fde047; font-size:17px;">Mode Lanskap Diperlukan</h2>
-      <p style="color:#cbd5e1; font-size:12.5px; line-height:1.45;">
-        PG77 Cloud dirancang khusus dalam tampilan lanskap penuh. Putar perangkat Anda secara horizontal untuk melanjutkan.
+
+  <div class="rotate-hint" id="rotateHint">
+    Putar perangkat ke mode <strong>Landscape</strong> untuk tampilan terbaik.
+  </div>
+
+  <div class="top-actions">
+    <button class="chip-btn hidden" id="btnInstall" type="button">Instal App</button>
+    <button class="chip-btn" id="btnFullscreen" type="button">Full Screen</button>
+  </div>
+
+  <main class="stage" id="authStage">
+    <section class="brand-col">
+      <div class="logo-box">
+        <div class="logo-title">PG777</div>
+        <div class="logo-sub">SLOT</div>
+      </div>
+      <div class="badge">Keamanan E88 · Hash PBKDF2 &amp; PIN 6 Digit</div>
+      <p class="desc">
+        Masuk sebagai Pengunjung untuk melihat lobi (Saldo Rp 0), lalu ikat akun Anda di menu Profil untuk bermain &amp; bertransaksi.
       </p>
-    </div>
-  </div>
+      <button class="btn-guest" id="btnGuest" type="button">MASUK SEBAGAI PENGUNJUNG</button>
+    </section>
 
-  <!-- VIEW 1: HALAMAN MASUK / PENGUNJUNG -->
-  <section id="loginView" class="page-view active-view">
-    <div class="auth-landscape-grid">
-      <div class="auth-hero-col">
-        <svg class="logo-emblem" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PG777 SLOT">
-          <defs>
-            <linearGradient id="goldFrame" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fff394"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/>
-            </linearGradient>
-            <linearGradient id="redRibbon" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ef4444"/><stop offset="50%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#7f1d1d"/>
-            </linearGradient>
-            <linearGradient id="silverText" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
-            </linearGradient>
-            <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
-            </linearGradient>
-          </defs>
-          <g transform="translate(248, 12)">
-            <path d="M12 68 L4 24 L38 44 L64 12 L90 44 L124 24 L116 68 Z" fill="url(#goldFrame)" stroke="#5c2800" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="4" cy="20" r="6" fill="#fef08a" stroke="#5c2800" stroke-width="2.5"/>
-            <circle cx="64" cy="8" r="7" fill="#fef08a" stroke="#5c2800" stroke-width="2.5"/>
-            <circle cx="124" cy="20" r="6" fill="#fef08a" stroke="#5c2800" stroke-width="2.5"/>
-            <circle cx="64" cy="46" r="7" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
-          </g>
-          <path d="M88 86 L495 86 Q530 86 525 125 L498 205 Q488 228 455 228 L125 228 Q92 228 82 205 L62 125 Q56 86 88 86 Z" fill="url(#redRibbon)" stroke="url(#goldFrame)" stroke-width="11" stroke-linejoin="round"/>
-          <g transform="translate(495, 102)">
-            <rect x="0" y="6" width="66" height="94" rx="14" fill="url(#goldFrame)" stroke="#451a03" stroke-width="4"/>
-            <rect x="10" y="16" width="46" height="74" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-            <text x="33" y="45" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">7</text>
-            <circle cx="27" cy="74" r="6" fill="#dc2626"/>
-            <circle cx="39" cy="76" r="6" fill="#b91c1c"/>
-            <path d="M66 64 L84 64 L84 26" fill="none" stroke="url(#goldFrame)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="84" cy="20" r="13" fill="#ef4444" stroke="#7f1d1d" stroke-width="3.5"/>
-          </g>
-          <text x="285" y="176" text-anchor="middle" font-size="108" font-weight="900" font-style="italic" stroke="#3b1200" stroke-width="14" paint-order="stroke" letter-spacing="-3">
-            <tspan fill="url(#silverText)">PG</tspan><tspan fill="url(#goldText)">777</tspan>
-          </text>
-          <g transform="translate(152, 188)">
-            <path d="M12 4 L256 4 L272 28 L256 52 L12 52 L-4 28 Z" fill="url(#redRibbon)" stroke="url(#goldFrame)" stroke-width="5"/>
-            <text x="134" y="40" text-anchor="middle" font-size="38" font-weight="900" font-style="italic" fill="url(#goldText)" stroke="#3b1200" stroke-width="7" paint-order="stroke" letter-spacing="3">SLOT</text>
-          </g>
-        </svg>
+    <form class="login-card" id="loginForm">
+      <h1 class="login-title">MASUK AKUN TERDAFTAR</h1>
 
-        <div class="e88-pill">
-          <span data-ic="shield" style="color:#4ade80;"></span>
-          <span>Keamanan E88 • Hash PBKDF2 &amp; PIN 6 Digit</span>
-        </div>
-        <p class="auth-hero-desc">
-          Masuk sebagai Pengunjung untuk melihat lobi (Saldo Rp 0), lalu ikat akun Anda di menu Profil untuk bermain &amp; bertransaksi.
-        </p>
-        <button type="button" class="btn-guest-entry" id="enterGuestBtn">
-          <span data-ic="user"></span>
-          <span>MASUK SEBAGAI PENGUNJUNG</span>
-        </button>
+      <label for="username">Nama Pengguna Terikat</label>
+      <input id="username" name="username" type="text" placeholder="Masukkan nama pengguna terikat" autocomplete="username">
+
+      <label for="password">Kata Sandi</label>
+      <div class="input-wrap">
+        <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+        <button class="toggle-pass" id="togglePass" type="button" aria-label="Tampilkan sandi">Lihat</button>
       </div>
 
-      <div class="auth-card-panel">
-        <div class="auth-card-title">
-          <span data-ic="lock"></span>
-          <span>MASUK AKUN TERDAFTAR</span>
-        </div>
-        <form id="loginForm" style="display:flex; flex-direction:column; gap:10px; flex:1;">
-          <div class="form-group">
-            <label for="loginUsername">Nama Pengguna Terikat</label>
-            <input type="text" id="loginUsername" class="auth-input" placeholder="Masukkan nama pengguna terikat" autocomplete="username" required />
-          </div>
-          <div class="form-group">
-            <label for="loginPassword">Kata Sandi</label>
-            <div class="input-wrap">
-              <input type="password" id="loginPassword" class="auth-input" style="padding-right:46px;" placeholder="Masukkan kata sandi" autocomplete="current-password" required />
-              <button type="button" class="input-eye-btn" id="toggleLoginPwdBtn" aria-label="Tampilkan atau sembunyikan sandi">
-                <span data-ic="eye"></span>
-              </button>
-            </div>
-          </div>
-          <div class="security-error" id="loginError"></div>
-          <button type="submit" class="btn-gold-submit" id="loginSubmitBtn">MASUK KE LOBBY (AKSES PENUH)</button>
+      <button class="btn-login" type="submit">MASUK KE LOBBY (AKSES PENUH)</button>
+      <p class="hint">Pemain baru? Masuk sebagai Pengunjung lalu buka menu Profil di lobi untuk mengikat akun.</p>
+    </form>
+  </main>
 
-          <button type="button" class="guest-bind-hint" id="guestHintBtn">
-            <span data-ic="userPlus" style="color:#7dd3fc; font-size:16px;"></span>
-            <span>Pemain baru? Masuk sebagai Pengunjung lalu buka menu <b>Profil</b> di lobi untuk mengikat akun.</span>
-          </button>
-        </form>
-      </div>
-    </div>
+  <section class="lobby hidden" id="lobbyView">
+    <h2 id="lobbyGreeting" style="margin:0;color:var(--gold);">Lobi PG777</h2>
+    <p id="lobbySaldo" style="margin:0;color:var(--text-muted);">Saldo: Rp 0</p>
+    <button class="chip-btn" id="btnLogout" type="button">Kembali ke Masuk</button>
   </section>
 
-  <!-- VIEW 2: LOBBY MUSIM DINGIN -->
-  <section id="lobbyView" class="page-view">
-    <header class="top-bar">
-      <div class="top-left-capsules">
-        <button type="button" class="profile-capsule" id="topProfileBtn" title="Buka Profil &amp; Keamanan E88">
-          <span class="avatar-circle"><span data-ic="user"></span></span>
-          <span>
-            <span class="profile-name" id="displayUserName">Pengunjung</span>
-            <span class="profile-id guest-warn" id="displayUserSub">Status: Belum Terikat</span>
-          </span>
-        </button>
-
-        <div class="balance-capsule">
-          <span class="coin-badge">$</span>
-          <span class="balance-value" id="coinBalance">Rp 0</span>
-          <button type="button" class="btn-plus-green" id="quickClaimBtn" aria-label="Deposit Cepat">
-            <span class="btn-plus-inner">+</span>
-          </button>
-        </div>
-      </div>
-
-      <nav class="top-right-icons" aria-label="Menu Atas">
-        <button type="button" class="top-icon-btn" id="topTransferBtn">
-          <span class="icon-box ic-transfer"><span data-ic="send"></span></span>
-          <span>Kirim</span>
-        </button>
-        <button type="button" class="top-icon-btn" id="topInboxBtn">
-          <span class="notif-dot" id="inboxDot">1</span>
-          <span class="icon-box ic-inbox"><span data-ic="inbox"></span></span>
-          <span>Inbox</span>
-        </button>
-        <button type="button" class="top-icon-btn" id="topEventBtn">
-          <span class="notif-dot" id="eventDot">1</span>
-          <span class="icon-box ic-event"><span data-ic="event"></span></span>
-          <span>Event</span>
-        </button>
-        <button type="button" class="top-icon-btn" id="giftClaimBtn">
-          <span class="icon-box ic-hadiah"><span data-ic="gift"></span></span>
-          <span>Hadiah</span>
-        </button>
-        <button type="button" class="top-icon-btn" id="openTransactionsBtn">
-          <span class="icon-box ic-transaksi"><span data-ic="receipt"></span></span>
-          <span>Transaksi</span>
-        </button>
-        <button type="button" class="top-icon-btn" id="logoutBtn">
-          <span class="icon-box ic-keluar"><span data-ic="logout"></span></span>
-          <span>Keluar</span>
-        </button>
-      </nav>
-    </header>
-
-    <nav class="category-bar" id="catTabs" aria-label="Kategori Game">
-      <button type="button" class="cat-pill active" data-cat="populer"><span data-ic="fire"></span> Populer</button>
-      <button type="button" class="cat-pill" data-cat="new"><span data-ic="star" style="color:#fde047;"></span> New</button>
-      <button type="button" class="cat-pill" data-cat="favorit"><span data-ic="heart" style="color:#f472b6;"></span> Favorite</button>
-      <button type="button" class="cat-pill" data-cat="game"><span data-ic="gamepad" style="color:#fde047;"></span> Game</button>
-      <button type="button" class="cat-pill" data-cat="bandar"><span data-ic="cards"></span> Bandar &amp; Poker</button>
-      <div class="cloud-banner-badge">
-        <span class="pulse-dot"></span>
-        <span data-ic="cloud"></span>
-        <span>CLOUD GAMING LANGSUNG • 60 FPS</span>
-      </div>
-    </nav>
-
-    <main class="main-stage">
-      <div class="santa-character">
-        <img id="santaMascotImg" src="https://ik.imagekit.io/lljy9te3w/download_Q2zvu5gNT.png" alt="Maskot Musim Dingin PG77" />
-      </div>
-      <section class="catalog-grid" id="gamesGrid" aria-label="Katalog Permainan"></section>
-    </main>
-
-    <footer class="bottom-dock">
-      <div class="dock-blue-pill">
-        <div class="dock-left-group">
-          <button type="button" class="btn-live-chat" id="liveChatBtn"><span data-ic="chat"></span> Live Chat</button>
-          <button type="button" class="btn-promosi" id="promoBtn"><span data-ic="promo"></span> Promosi</button>
-        </div>
-        <div class="dock-center-nav">
-          <button type="button" class="dock-nav-item active" id="homeDockBtn"><span data-ic="home"></span><span>Beranda</span></button>
-          <button type="button" class="dock-nav-item" id="depositBtn"><span data-ic="wallet"></span><span>Deposit</span></button>
-          <button type="button" class="dock-nav-item" id="withdrawBtn"><span data-ic="withdraw"></span><span>Withdraw</span></button>
-          <button type="button" class="dock-nav-item" id="profilBtn"><span data-ic="user"></span><span>Profil</span></button>
-        </div>
-      </div>
-
-      <button type="button" class="btn-mulai-game locked" id="mulaiGameBtn">
-        <span id="mulaiBtnIcon" data-ic="lock"></span>
-        <span class="mulai-text-stack" id="mulaiBtnText"><span>TERKUNCI</span><span>IKAT AKUN</span></span>
-      </button>
-    </footer>
-  </section>
-
-  <!-- VIEW 3: FULL-SCREEN GATES OF OLYMPUS 1000 ARENA (NO TOP HUD BOX) -->
-  <section id="gameView" class="page-view">
-    <svg class="olympus-bg-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#9cb7f5"/><stop offset="45%" stop-color="#5d78c9"/><stop offset="100%" stop-color="#222d5a"/>
-        </linearGradient>
-        <linearGradient id="marbleGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#cbd5e1"/><stop offset="45%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/>
-        </linearGradient>
-        <radialGradient id="brazierGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#f97316"/><stop offset="100%" stop-color="rgba(249,115,22,0)"/>
-        </radialGradient>
-      </defs>
-      <rect width="1280" height="720" fill="url(#skyGrad)"/>
-      <g opacity="0.28" fill="#ffffff">
-        <ellipse cx="210" cy="520" rx="280" ry="95"/><ellipse cx="640" cy="590" rx="460" ry="120"/><ellipse cx="1090" cy="510" rx="290" ry="90"/>
-      </g>
-      <g opacity="0.88">
-        <rect x="64" y="60" width="66" height="560" fill="url(#marbleGrad)"/>
-        <rect x="52" y="46" width="90" height="24" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-        <rect x="1150" y="60" width="66" height="560" fill="url(#marbleGrad)"/>
-        <rect x="1138" y="46" width="90" height="24" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-      </g>
-      <circle cx="97" cy="250" r="64" fill="url(#brazierGlow)"/><circle cx="1183" cy="250" r="64" fill="url(#brazierGlow)"/>
-    </svg>
-
-    <div class="olympus-arena-wrap">
-      <div class="olympus-stage-row">
-        <!-- LEFT COLUMN -->
-        <div class="oly-left-col">
-          <button type="button" class="oly-gold-card oly-buy-btn" id="olyBuyBtn">
-            <span class="oly-gold-card-in">
-              <span style="font-size:12px; font-weight:900; color:#e4f4ff; line-height:1.1;">BELI<br>FITUR</span>
-              <span id="olyBuyPrice" style="font-size:12.5px; font-weight:900; color:#fde047;">200.000</span>
-            </span>
-          </button>
-
-          <button type="button" class="oly-gold-card oly-ante-btn" id="olyAnteBtn">
-            <span class="oly-gold-card-in">
-              <span style="font-size:11px; font-weight:900; color:#ffffff; line-height:1.1;">TARUHAN<br>SPESIAL</span>
-              <span id="olyAntePrice" style="font-size:12px; font-weight:900; color:#fff8dc;">2.500</span>
-              <span class="oly-ante-pill">
-                <span id="olyAnteStateTxt">MATI</span>
-                <span class="oly-ante-dot" id="olyAnteDot"><i></i></span>
-              </span>
-            </span>
-          </button>
-
-          <div class="oly-gold-card oly-mult-box">
-            <div class="oly-gold-card-in">
-              <span data-ic="bolt" style="position:absolute; font-size:48px; color:rgba(250,204,21,0.14);"></span>
-              <span id="olyMultTitle" style="font-size:8.5px; font-weight:900; color:#fde68a;">ORB s/d</span>
-              <span id="olyMultValue" style="font-size:20px; font-weight:900; color:#fde047;">x500</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CENTER 6x5 BOARD -->
-        <div class="oly-center-col">
-          <div class="oly-board-shell">
-            <div class="oly-top-banner">SIMBOL DIBAYAR DI MANA SAJA DI LAYAR</div>
-            <div class="oly-board-frame">
-              <div class="oly-board-inner">
-                <div class="oly-board-grid" id="olyBoard"></div>
-              </div>
-            </div>
-            <svg class="oly-wings-under" viewBox="0 0 220 44" aria-hidden="true">
-              <path d="M110 38 C86 38 66 28 12 8 C34 10 58 14 78 20 C54 10 40 4 28 2 C58 4 84 14 110 24 C136 14 162 4 192 2 C180 4 166 10 142 20 C162 14 186 10 208 8 C154 28 134 38 110 38 Z" fill="#ffd54a" stroke="#7a3e00" stroke-width="2.5"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="oly-right-col">
-          <div class="oly-logo-box">
-            <div style="font-size:10px; font-weight:800; color:#ffe9a0;">Gates of</div>
-            <div style="font-size:16px; font-weight:900; color:#fde047; letter-spacing:0.6px; line-height:1;">OLYMPUS</div>
-            <div style="font-size:18px; font-weight:900; color:#ffe46b; line-height:1;">1000</div>
-            <div id="olyActiveGameSub" style="font-size:8.5px; font-weight:800; color:#bae6fd; margin-top:2px;"></div>
-            <div class="oly-ribbon">SUPER SCATTER</div>
-          </div>
-
-          <div class="oly-zeus-wrap">
-            <svg class="oly-zeus-svg" viewBox="0 0 200 220" aria-label="Zeus Gates of Olympus">
-              <defs>
-                <radialGradient id="zeusAura" cx="50%" cy="45%" r="50%">
-                  <stop offset="0%" stop-color="rgba(253,224,71,0.55)"/><stop offset="100%" stop-color="rgba(253,224,71,0)"/>
-                </radialGradient>
-                <linearGradient id="zeusArmor" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/>
-                </linearGradient>
-              </defs>
-              <circle cx="100" cy="100" r="88" fill="url(#zeusAura)"/>
-              <path d="M55 198 C55 130 70 105 100 105 C130 105 145 130 145 198 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-              <path d="M68 112 L132 112 L124 168 L76 168 Z" fill="url(#zeusArmor)" stroke="#78350f" stroke-width="2.5"/>
-              <path d="M40 128 Q68 106 78 122 L62 146 Z" fill="#f1f5f9"/>
-              <path d="M160 128 Q132 106 122 122 L138 146 Z" fill="#f1f5f9"/>
-              <circle cx="100" cy="74" r="24" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
-              <path d="M74 68 C74 44 126 44 126 68 C118 56 82 56 74 68 Z" fill="#ffffff"/>
-              <path d="M78 82 C78 118 122 118 122 82 C112 96 88 96 78 82 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <circle cx="92" cy="70" r="2.6" fill="#38bdf8"/><circle cx="108" cy="70" r="2.6" fill="#38bdf8"/>
-              <path d="M148 56 L132 98 L146 98 L130 142 L166 86 L150 86 Z" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
-            </svg>
-            <div class="oly-fs-badge" id="olyFsBadge">
-              <span id="olyFsLeftTxt" style="color:#ffffff;">FREE SPIN: 15</span>
-              <span id="olyFsMultTxt" style="color:#fde047;">PENGALI x1</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BOTTOM OLYMPUS BAR -->
-      <div class="oly-bottom-bar">
-        <button type="button" class="oly-circ-btn" id="olyInfoBtn" aria-label="Tabel Pembayaran &amp; Riwayat">
-          <span class="oly-circ-inner">i</span>
-        </button>
-        <button type="button" class="oly-circ-btn" id="olySettingsBtn" aria-label="Menu Game &amp; Keluar">
-          <span class="oly-circ-inner"><span data-ic="settings"></span></span>
-        </button>
-        <button type="button" class="oly-circ-btn on" id="olySoundBtn" aria-label="Suara Game">
-          <span class="oly-circ-inner" id="olySoundIcon"><span data-ic="volOn"></span></span>
-        </button>
-
-        <div class="oly-capsule">
-          <div><small>KREDIT</small><strong id="gameHudBalance">Rp 0</strong></div>
-        </div>
-        <div class="oly-capsule">
-          <div><small>TARUHAN</small><strong id="olyBetTxt">Rp 2.000</strong></div>
-        </div>
-
-        <div class="oly-msg-center">
-          <div class="oly-msg-pill" id="olyMsgPill">TAHAN SPASI UNTUK SPIN TURBO</div>
-        </div>
-
-        <button type="button" class="oly-circ-btn" id="olyBetMinusBtn" aria-label="Kurangi Taruhan">
-          <span class="oly-circ-inner">−</span>
-        </button>
-
-        <div class="oly-spin-cluster">
-          <button type="button" class="oly-spin-btn" id="olySpinBtn" aria-label="Putar Spin">
-            <span data-ic="spin" style="font-size:26px;"></span>
-          </button>
-          <button type="button" class="oly-auto-btn" id="olyAutoBtn">MAIN OTOMATIS</button>
-        </div>
-
-        <button type="button" class="oly-circ-btn" id="olyBetPlusBtn" aria-label="Tambah Taruhan">
-          <span class="oly-circ-inner">+</span>
-        </button>
-        <button type="button" class="oly-circ-btn" id="olyTurboBtn" aria-label="Mode Spin Turbo">
-          <span class="oly-circ-inner" style="color:#fde047;"><span data-ic="bolt"></span></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- EXPANDABLE GAME SWITCHER & EXIT DRAWER -->
-    <div class="oly-switcher-drawer" id="olySwitcherDrawer">
-      <div class="oly-drawer-top">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong id="olyDrawerTitle" style="color:#fde047; font-size:12.5px;">Gates of Olympus 1000 • 12ms</strong>
-          <div class="chip-row" id="olyDrawerCats">
-            <button type="button" class="chip-btn active" data-sw-cat="populer">Populer</button>
-            <button type="button" class="chip-btn" data-sw-cat="new">New</button>
-            <button type="button" class="chip-btn" data-sw-cat="favorit">Favorite</button>
-            <button type="button" class="chip-btn" data-sw-cat="bandar">Bandar</button>
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="chip-btn" id="olyPrevGameBtn" aria-label="Game Sebelumnya">&lt;</button>
-          <button type="button" class="chip-btn" id="olyNextGameBtn" aria-label="Game Berikutnya">&gt;</button>
-          <button type="button" class="chip-btn" id="olyDetailInGameBtn">Info &amp; Ulasan</button>
-          <button type="button" class="chip-btn" id="olyExitLobbyBtn" style="background:#1d4ed8; color:#fff; border-color:#38bdf8;">Lobby</button>
-          <button type="button" class="chip-btn" id="olyExitLoginBtn" style="background:#b91c1c; color:#fff; border-color:#fecaca;">Exit</button>
-          <button type="button" class="btn-close" id="olyCloseDrawerBtn" aria-label="Tutup Menu">&times;</button>
-        </div>
-      </div>
-      <div class="oly-drawer-row" id="olyDrawerGames"></div>
-    </div>
-
-    <div class="oly-bigwin" id="olyBigWin">
-      <div id="olyBigTitle" style="font-size:clamp(34px, 7vw, 72px); font-weight:900; color:#fde047; text-shadow:0 4px 16px #000;">BIG WIN</div>
-      <div id="olyBigAmount" style="font-size:clamp(24px, 4.5vw, 48px); font-weight:900; color:#ffffff;">Rp 0</div>
-    </div>
-    <div class="cloud-boot" id="cloudBootOverlay">
-      <div class="cloud-spinner"></div>
-      <div id="cloudBootTitle" style="font-size:15px; font-weight:900; color:#fde047;">Memuat Cloud Stream...</div>
-      <div style="font-size:12px; color:#bae6fd;">Gates of Olympus 1000 Engine • 60 FPS • Sinkronisasi saldo aktif</div>
-    </div>
-  </section>
-
-  <!-- LANDSCAPE GAME DETAIL OVERLAY -->
-  <div class="modal-overlay" id="gameDetailOverlay">
-    <div class="detail-card" id="gameDetailContent"></div>
-  </div>
-
-  <!-- GENERIC LOBBY & OLYMPUS MODAL HOST -->
-  <div class="modal-overlay" id="appModalOverlay">
-    <div class="modal-card" id="appModalCard"></div>
-  </div>
-
-  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
-  <div class="toast" id="toastBox"></div>
   <script>
-  (function () {
-    'use strict';
+    const btnFs = document.getElementById('btnFullscreen');
+    const btnInstall = document.getElementById('btnInstall');
+    const authStage = document.getElementById('authStage');
+    const lobbyView = document.getElementById('lobbyView');
+    const lobbyGreeting = document.getElementById('lobbyGreeting');
+    const lobbySaldo = document.getElementById('lobbySaldo');
+    let deferredPrompt = null;
 
-    const $ = (id) => document.getElementById(id);
-    const STORAGE_ACCOUNTS = 'pg77_e88_accounts_v1';
-    const STORAGE_FAVS = 'pg77_e88_favorites_v1';
-    const STORAGE_WIND = 'pg77_e88_wind_v1';
-    const STORAGE_REVIEWS = 'pg77_e88_reviews_v1';
-    const STORAGE_LOCKS = 'pg77_e88_locks_v1';
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    async function aktifkanFullscreenLandscape() {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (_) {}
+      sinkronUiFullscreen();
     }
 
-    function formatRp(n) {
-      return 'Rp ' + Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
-    }
+    function sinkronUiFullscreen() {
+      const isStandalone =
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
 
-    function formatNum(n) {
-      return Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = $('toastBox');
-      if (!box) return;
-      box.textContent = msg;
-      box.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2700);
-    }
-
-    // ==================== INLINE SVG ICONS ====================
-    const ICONS = {
-      shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z"/></svg>',
-      user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>',
-      lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7zm2 10a1.5 1.5 0 1 1 1.5-1.5A1.5 1.5 0 0 1 12 17z"/></svg>',
-      eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-      eyeOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M1 1l22 22"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.49"/></svg>',
-      userPlus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-3.33 0-6 1.67-6 3.75V20h12v-2.25C21 15.67 18.33 14 15 14z"/></svg>',
-      send: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>',
-      inbox: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 11h-4a3 3 0 0 1-6 0H5V5h14v9z"/></svg>',
-      event: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zm-7-9l1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.4L12 11z"/></svg>',
-      gift: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 12 5.26 3 3 0 0 0 6.18 7H4a2 2 0 0 0-2 2v3h9V7h2v5h9V9a2 2 0 0 0-2-2zM3 13v7a2 2 0 0 0 2 2h6v-9H3zm10 0v9h6a2 2 0 0 0 2-2v-7h-8z"/></svg>',
-      receipt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2 3 2V5a2 2 0 0 0-2-2zm-2 12H7v-2h10v2zm0-4H7V9h10v2z"/></svg>',
-      logout: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm3-10H9a2 2 0 0 0-2 2v3h2V5h10v14H9v-3H7v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>',
-      fire: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2s1 4-2 6c-2 1.4-2.5 3.8-1 5.5 0 0 .5-1.5 2-2 1.5 1.5 2 4 0 6-1.5 1.5-4.5 1.5-6-.5-2-2.6-1-7 2-9.5C11 5.5 13.5 2 13.5 2zm-1.5 18a6 6 0 0 0 6-6c0-2.5-1.4-4.7-2.7-6-.3 1.4-1.2 2.4-2.3 3 1.2 1.4 1.3 3.5.1 4.9-1.1 1.3-3 1.4-4.2.2-.8-.8-1.1-2-.9-3.1A6 6 0 0 0 12 20z"/></svg>',
-      star: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>',
-      heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
-      gamepad: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5zm4-3a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg>',
-      cards: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 13l-3.5-4L12 8l3.5 4L12 16z"/></svg>',
-      cloud: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14a6 6 0 0 0 6 6h13a5 5 0 0 0 .35-9.96z"/></svg>',
-      chat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>',
-      promo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11v2h2l7 4V7L5 11H3zm13.5 1A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4zM19 5l-1.5 1.5A7.96 7.96 0 0 1 19 12a7.96 7.96 0 0 1-1.5 5.5L19 19a9.97 9.97 0 0 0 0-14z"/></svg>',
-      home: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
-      wallet: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7H5a2 2 0 0 1 0-4h14v2H5v.5h16a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h14v4zm-2 5a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 19 12z"/></svg>',
-      withdraw: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 13.5V17h-2v-1.5a3 3 0 0 1-2.5-2.7h2a1.2 1.2 0 0 0 1.3 1.1c.9 0 1.4-.4 1.4-1 0-.6-.5-.9-1.7-1.2-1.8-.4-2.9-1.1-2.9-2.7a2.8 2.8 0 0 1 2.4-2.6V5h2v1.4A2.9 2.9 0 0 1 15.4 9h-2a1.1 1.1 0 0 0-1.2-.9c-.8 0-1.2.4-1.2.9 0 .6.6.8 1.8 1.1 1.8.4 2.8 1.2 2.8 2.8a2.8 2.8 0 0 1-2.6 2.6z"/></svg>',
-      play: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
-      bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
-      settings: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94a7.49 7.49 0 0 0 .05-.94 7.49 7.49 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.2 7.2 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.49 7.49 0 0 0-.05.94 7.49 7.49 0 0 0 .05.94L2.83 14.52a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96a7.2 7.2 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.2 7.2 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/></svg>',
-      volOn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06a7.01 7.01 0 0 1 0 13.42v2.06A9.01 9.01 0 0 0 14 3.23z"/></svg>',
-      volOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0a6.8 6.8 0 0 1-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 5L9.91 7.09 12 9.18V5z"/></svg>',
-      spin: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
-      check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>',
-      warn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'
-    };
-
-    function hydrateIcons(root) {
-      const scope = root || document;
-      scope.querySelectorAll('[data-ic]').forEach((el) => {
-        const key = el.getAttribute('data-ic');
-        if (ICONS[key]) {
-          el.innerHTML = ICONS[key];
-          el.style.display = 'inline-flex';
-          el.style.alignItems = 'center';
-          el.style.justifyContent = 'center';
-        }
-      });
-    }
-
-    // ==================== INLINE SVG ARTWORK FALLBACKS ====================
-    function svgCardDataUri(title, prov, emblem, c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-        <rect width="300" height="280" fill="url(#g)"/>
-        <circle cx="150" cy="112" r="78" fill="rgba(255,255,255,0.16)" stroke="rgba(253,224,71,0.75)" stroke-width="4"/>
-        <text x="150" y="136" text-anchor="middle" font-size="68">${emblem}</text>
-        <rect x="18" y="198" width="264" height="58" rx="14" fill="rgba(4,12,28,0.78)" stroke="#fde047" stroke-width="2"/>
-        <text x="150" y="224" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#ffffff">${escapeHtml(title.slice(0, 22))}</text>
-        <text x="150" y="244" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#fde047">${escapeHtml(prov)}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    const SANTA_FALLBACK_URI = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340">
-        <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>
-        <circle cx="120" cy="150" r="100" fill="rgba(56,189,248,0.2)"/>
-        <path d="M55 320 C60 220 82 185 120 185 C158 185 180 220 185 320 Z" fill="url(#sg)" stroke="#ffffff" stroke-width="6"/>
-        <circle cx="120" cy="130" r="46" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
-        <path d="M68 106 Q120 26 172 106 Z" fill="#dc2626" stroke="#ffffff" stroke-width="6"/>
-        <circle cx="174" cy="96" r="14" fill="#ffffff"/>
-        <rect x="88" y="220" width="64" height="54" rx="10" fill="#facc15" stroke="#78350f" stroke-width="4"/>
-        <path d="M120 220 V274 M88 247 H152" stroke="#dc2626" stroke-width="8"/>
-        <text x="120" y="312" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="900" fill="#ffffff">WINTER PG77</text>
-      </svg>`
-    );
-
-    // ==================== E88 CRYPTO SECURITY (PBKDF2-HMAC-SHA256 65,536 iters) ====================
-    const E88Crypto = (function () {
-      const ITER = 65536;
-      const KEY_BYTES = 32;
-      const LOCK_MAX = 5;
-      const LOCK_MS = 30000;
-
-      function randBytes(len) {
-        const out = new Uint8Array(len);
-        if (window.crypto && window.crypto.getRandomValues) {
-          window.crypto.getRandomValues(out);
-        } else {
-          for (let i = 0; i < len; i++) out[i] = Math.floor(Math.random() * 256);
-        }
-        return out;
-      }
-
-      function bytesToB64(bytes) {
-        let bin = '';
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return btoa(bin);
-      }
-
-      function b64ToBytes(b64) {
-        const bin = atob(b64);
-        const out = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out;
-      }
-
-      function ctEquals(a, b) {
-        if (!a || !b || a.length !== b.length) return false;
-        let diff = 0;
-        for (let i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
-        return diff === 0;
-      }
-
-      // Pure-JS SHA-256 + HMAC-SHA256 + PBKDF2 fallback when crypto.subtle is unavailable (e.g. file://)
-      const K = new Uint32Array([
-        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-      ]);
-
-      function sha256(data) {
-        const len = data.length;
-        const bitLen = len * 8;
-        const padLen = ((len + 9 + 63) >> 6) << 6;
-        const buf = new Uint8Array(padLen);
-        buf.set(data);
-        buf[len] = 0x80;
-        const dv = new DataView(buf.buffer);
-        dv.setUint32(padLen - 4, bitLen >>> 0, false);
-        dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
-        let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
-        const w = new Uint32Array(64);
-        for (let off = 0; off < padLen; off += 64) {
-          for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
-          for (let i = 16; i < 64; i++) {
-            const s0 = ((w[i-15]>>>7)|(w[i-15]<<25))^((w[i-15]>>>18)|(w[i-15]<<14))^(w[i-15]>>>3);
-            const s1 = ((w[i-2]>>>17)|(w[i-2]<<15))^((w[i-2]>>>19)|(w[i-2]<<13))^(w[i-2]>>>10);
-            w[i] = (w[i-16]+s0+w[i-7]+s1)>>>0;
-          }
-          let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
-          for (let i = 0; i < 64; i++) {
-            const S1 = ((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));
-            const ch = (e&f)^((~e)&g);
-            const t1 = (h+S1+ch+K[i]+w[i])>>>0;
-            const S0 = ((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
-            const maj = (a&b)^(a&c)^(b&c);
-            const t2 = (S0+maj)>>>0;
-            h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
-          }
-          h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;
-          h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;
-        }
-        const res = new Uint8Array(32);
-        const rdv = new DataView(res.buffer);
-        [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, idx) => rdv.setUint32(idx*4, v, false));
-        return res;
-      }
-
-      function hmacSha256(key, msg) {
-        let k = key;
-        if (k.length > 64) k = sha256(k);
-        const ipad = new Uint8Array(64 + msg.length);
-        const opad = new Uint8Array(64 + 32);
-        for (let i = 0; i < 64; i++) {
-          const b = i < k.length ? k[i] : 0;
-          ipad[i] = b ^ 0x36;
-          opad[i] = b ^ 0x5c;
-        }
-        ipad.set(msg, 64);
-        opad.set(sha256(ipad), 64);
-        return sha256(opad);
-      }
-
-      function pbkdf2Pure(passBytes, saltBytes, iters) {
-        const block = new Uint8Array(saltBytes.length + 4);
-        block.set(saltBytes, 0);
-        block[saltBytes.length + 3] = 1;
-        let u = hmacSha256(passBytes, block);
-        const t = new Uint8Array(u);
-        for (let i = 1; i < iters; i++) {
-          u = hmacSha256(passBytes, u);
-          for (let j = 0; j < 32; j++) t[j] ^= u[j];
-        }
-        return t;
-      }
-
-      async function derive(secret, saltBytes) {
-        const enc = new TextEncoder().encode(String(secret));
-        if (window.crypto && window.crypto.subtle) {
-          const keyMat = await window.crypto.subtle.importKey('raw', enc, { name: 'PBKDF2' }, false, ['deriveBits']);
-          const bits = await window.crypto.subtle.deriveBits(
-            { name: 'PBKDF2', salt: saltBytes, iterations: ITER, hash: 'SHA-256' },
-            keyMat,
-            KEY_BYTES * 8
-          );
-          return new Uint8Array(bits);
-        }
-        return pbkdf2Pure(enc, saltBytes, ITER);
-      }
-
-      async function hashSecret(secret) {
-        const salt = randBytes(16);
-        const derived = await derive(secret, salt);
-        return { saltB64: bytesToB64(salt), hashB64: bytesToB64(derived) };
-      }
-
-      async function verifySecret(secret, saltB64, hashB64) {
-        if (!secret || !saltB64 || !hashB64) return false;
-        try {
-          const salt = b64ToBytes(saltB64);
-          const expected = b64ToBytes(hashB64);
-          const actual = await derive(secret, salt);
-          return ctEquals(actual, expected);
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function validateBind({ username, password, confirmPassword, pin, accountNumber, accountHolder }) {
-        if (!/^[a-zA-Z0-9_]{4,20}$/.test(username)) {
-          return 'Nama pengguna harus 4–20 karakter (huruf, angka, atau _).';
-        }
-        if ((password || '').length < 6) {
-          return 'Kata sandi minimal 6 karakter.';
-        }
-        if (password !== confirmPassword) {
-          return 'Konfirmasi kata sandi tidak cocok.';
-        }
-        if (!/^\d{6}$/.test(pin || '')) {
-          return 'PIN transaksi wajib tepat 6 digit angka.';
-        }
-        if (!/^\d{8,20}$/.test((accountNumber || '').trim())) {
-          return 'Nomor rekening / e-wallet minimal 8 digit angka.';
-        }
-        if ((accountHolder || '').trim().length < 3) {
-          return 'Nama pemilik rekening minimal 3 karakter.';
-        }
-        return null;
-      }
-
-      function getLocks() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_LOCKS) || '{}'); } catch (e) { return {}; }
-      }
-      function saveLocks(obj) {
-        try { localStorage.setItem(STORAGE_LOCKS, JSON.stringify(obj)); } catch (e) {}
-      }
-      function checkLock(username) {
-        const key = (username || '').trim().toLowerCase();
-        const rec = getLocks()[key];
-        if (!rec || !rec.lockedUntil) return 0;
-        const left = rec.lockedUntil - Date.now();
-        return left > 0 ? Math.ceil(left / 1000) : 0;
-      }
-      function recordFailure(username) {
-        const key = (username || '').trim().toLowerCase();
-        const all = getLocks();
-        const cur = all[key] || { fails: 0, lockedUntil: 0 };
-        cur.fails += 1;
-        if (cur.fails >= LOCK_MAX) {
-          cur.lockedUntil = Date.now() + LOCK_MS;
-          cur.fails = 0;
-        }
-        all[key] = cur;
-        saveLocks(all);
-        return cur.lockedUntil > Date.now() ? Math.ceil((cur.lockedUntil - Date.now()) / 1000) : 0;
-      }
-      function clearLock(username) {
-        const key = (username || '').trim().toLowerCase();
-        const all = getLocks();
-        delete all[key];
-        saveLocks(all);
-      }
-
-      return { hashSecret, verifySecret, validateBind, checkLock, recordFailure, clearLock };
-    })();
-
-    // ==================== WEB AUDIO: WINTER WIND & OLYMPUS SFX ====================
-    const WindAudio = (function () {
-      let ctx = null, gain = null, src = null, lfo = null, active = false;
-      function start() {
-        if (!S.windEnabled || S.currentView !== 'lobby') return;
-        if (active) return;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!ctx) ctx = new AC();
-          if (ctx.state === 'suspended') ctx.resume();
-          const bufLen = ctx.sampleRate * 3;
-          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-          const ch = buf.getChannelData(0);
-          let b0=0,b1=0,b2=0;
-          for (let i = 0; i < bufLen; i++) {
-            const w = Math.random() * 2 - 1;
-            b0 = 0.996 * b0 + w * 0.032;
-            b1 = 0.985 * b1 + w * 0.048;
-            b2 = 0.94 * b2 + w * 0.08;
-            ch[i] = (b0 + b1 + b2) * 0.25;
-          }
-          src = ctx.createBufferSource();
-          src.buffer = buf;
-          src.loop = true;
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.value = 340;
-          filter.Q.value = 1.9;
-
-          lfo = ctx.createOscillator();
-          lfo.frequency.value = 0.14;
-          const lfoGain = ctx.createGain();
-          lfoGain.gain.value = 150;
-          lfo.connect(lfoGain);
-          lfoGain.connect(filter.frequency);
-
-          gain = ctx.createGain();
-          gain.gain.value = 0.001;
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-
-          src.start();
-          lfo.start();
-          gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 1.2);
-          active = true;
-        } catch (e) {}
-      }
-      function stop() {
-        if (!active) return;
-        active = false;
-        try {
-          if (gain && ctx) gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
-          const s = src, l = lfo;
-          src = null; lfo = null;
-          setTimeout(() => {
-            try { if (s) s.stop(); if (l) l.stop(); } catch (e) {}
-          }, 300);
-        } catch (e) {}
-      }
-      return { start, stop };
-    })();
-
-    const OlyAudio = (function () {
-      let ctx = null;
-      function tone(freq, dur, type, vol, endFreq) {
-        if (!S.olySound) return;
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!ctx) ctx = new AC();
-          if (ctx.state === 'suspended') ctx.resume();
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = type || 'triangle';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
-          g.gain.setValueAtTime(vol || 0.07, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + dur + 0.02);
-        } catch (e) {}
-      }
-      return {
-        spin: () => tone(210, 0.14, 'triangle', 0.06, 440),
-        win: () => { tone(523, 0.18, 'sine', 0.08, 784); setTimeout(() => tone(784, 0.22, 'sine', 0.08, 1046), 90); },
-        pop: () => tone(620, 0.09, 'sine', 0.05, 220),
-        orb: () => tone(880, 0.26, 'sawtooth', 0.05, 1320),
-        fanfare: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.26, 'triangle', 0.08), i * 85))
-      };
-    })();
-
-    // ==================== 10 GAMES CATALOG + OLYMPUS SYMBOLS ====================
-    const GAMES_CATALOG = [
-      { id: 3, title: 'Mahjong Ways 2', cardTitle: 'Mahjong Ways 2', provider: 'PG SOFT', badge: 'HOT', activePlayers: 10000, cat: 'hot', isBandar: true,
-        img: 'https://ik.imagekit.io/gjytmmsqq/Mahjong%20Ways%204_KmsXSVhwU.png?updatedAt=1795354509900',
-        fallback: svgCardDataUri('Mahjong Ways 2', 'PG SOFT', '🀄', '#15803d', '#064e3b'),
-        desc: 'Petualangan ubin giok emas dengan pengganda progresif hingga 10x di mode putaran gratis dan gulungan cascading bertubi-tubi.',
-        stats: { rtp: '96.95%', vol: 'Sedang-Tinggi', maxWin: '100.000x', avgMin: '18 Menit', streak: '74%', node: 'SG-01 • 12ms', rating: '4.9', reviews: 2480 } },
-      { id: 104, title: 'Wild Bounty Showdown', cardTitle: 'Wild Bounty Showdown', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6387, cat: 'hot', isBandar: false,
-        img: 'https://ik.imagekit.io/gjytmmsqq/wild-bounty-showdown(1).webp?updatedAt=1794978067793',
-        fallback: svgCardDataUri('Wild Bounty Showdown', 'PG SOFT', '🤠', '#b45309', '#451a03'),
-        desc: 'Duel koboi barat liar dengan 3.600 cara menang, simbol emas pembentuk Wild, dan pengganda berlipat ganda setiap kombo.',
-        stats: { rtp: '96.75%', vol: 'Tinggi', maxWin: '5.000x', avgMin: '15 Menit', streak: '69%', node: 'SG-02 • 14ms', rating: '4.8', reviews: 1640 } },
-      { id: 105, title: 'Lucky Neko', cardTitle: 'Lucky Neko', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6580, cat: 'hot', isBandar: false,
-        img: 'https://ik.imagekit.io/gjytmmsqq/lucky-neko(1).webp?updatedAt=1794978065491',
-        fallback: svgCardDataUri('Lucky Neko', 'PG SOFT', '🐱', '#be185d', '#500724'),
-        desc: 'Kucing keberuntungan Jepang yang menghadirkan pengganda +2x di setiap simbol Neko raksasa dengan animasi cloud 60 FPS mulus.',
-        stats: { rtp: '96.73%', vol: 'Sedang', maxWin: '20.000x', avgMin: '21 Menit', streak: '72%', node: 'SG-01 • 11ms', rating: '4.9', reviews: 1920 } },
-      { id: 202, title: 'Sweet Bonanza 1000', cardTitle: 'Sweet Bonanza 1000', provider: 'PRAGMATIC PLAY', badge: 'TOP', activePlayers: 1000, cat: 'top', isBandar: false,
-        img: 'https://ik.imagekit.io/gjytmmsqq/sweet-bonanza-1000(1)_JMq56K99NQ.webp?updatedAt=1795414977064',
-        fallback: svgCardDataUri('Sweet Bonanza 1000', 'PRAGMATIC PLAY', '🍭', '#db2777', '#701a75'),
-        desc: 'Dunia permen penuh bom pengganda hingga 1.000x dan fitur Tumble tanpa batas dalam aliran cloud gaming ultra-responsif.',
-        stats: { rtp: '96.53%', vol: 'Tinggi', maxWin: '25.000x', avgMin: '19 Menit', streak: '71%', node: 'SG-01 • 13ms', rating: '4.8', reviews: 2110 } },
-      { id: 106, title: 'Aztec Gems', cardTitle: 'Aztec Gems', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 10000, cat: 'new', isBandar: false,
-        img: 'https://ik.imagekit.io/gjytmmsqq/Aztec-Gems(1)_euGeFHrMq.webp',
-        fallback: svgCardDataUri('Aztec Gems', 'PRAGMATIC PLAY', '💎', '#047857', '#022c22'),
-        desc: 'Harta karun kuil Aztec klasik 3x3 dengan roda pengganda ke-4 yang menggandakan setiap baris permata hingga 15x.',
-        stats: { rtp: '96.52%', vol: 'Sedang', maxWin: '375x', avgMin: '14 Menit', streak: '76%', node: 'SG-03 • 15ms', rating: '4.7', reviews: 1350 } },
-      { id: 107, title: 'Mahjong Wins 3 Black Scatter', cardTitle: 'Mahjong Wins 3 Black Sca...', provider: 'PRAGMATIC PLAY', badge: 'HOT', activePlayers: 7203, cat: 'hot', isBandar: true,
-        img: 'https://ik.imagekit.io/gjytmmsqq/mahjong-wins-3_f8BouQj9PM.webp?updatedAt=1795414977665',
-        fallback: svgCardDataUri('Mahjong Wins 3', 'PRAGMATIC PLAY', '🐉', '#166534', '#052e16'),
-        desc: 'Edisi terbaru Mahjong dengan Black Scatter eksklusif yang memicu pengganda super dan ledakan simbol emas berturut-turut.',
-        stats: { rtp: '96.80%', vol: 'Tinggi', maxWin: '100.000x', avgMin: '22 Menit', streak: '75%', node: 'SG-01 • 12ms', rating: '4.9', reviews: 1875 } },
-      { id: 5, title: 'Gates Of Gatotkaca 1000', cardTitle: 'Gates Of Gatotkaca 1000', provider: 'PRAGMATIC PLAY', badge: 'HOT', activePlayers: 5927, cat: 'hot', isBandar: false,
-        img: 'https://ik.imagekit.io/gjytmmsqq/vs20gatotx.jpg_v=611241030?updatedAt=1796363249400',
-        fallback: svgCardDataUri('Gates Of Gatotkaca 1000', 'PRAGMATIC PLAY', '⚡', '#d97706', '#78350f'),
-        desc: 'Ksatria legendaris Gatotkaca hadir dengan sambaran petir pengganda hingga 1.000x di setiap putaran di mana saja pada layar.',
-        stats: { rtp: '96.50%', vol: 'Sangat Tinggi', maxWin: '15.000x', avgMin: '20 Menit', streak: '70%', node: 'SG-02 • 13ms', rating: '4.9', reviews: 2640 } },
-      { id: 203, title: 'Starlight Princess 1000', cardTitle: 'Starlight Princess', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 4011, cat: 'new', isBandar: false,
-        img: 'https://ik.imagekit.io/gjytmmsqq/starlight-princess-1000.webp',
-        fallback: svgCardDataUri('Starlight Princess 1000', 'PRAGMATIC PLAY', '⭐', '#0284c7', '#1e3a8a'),
-        desc: 'Putri langit berbintang yang menembakkan tongkat sihir dengan orb pengganda biru-emas hingga 1.000x dan efek visual anime.',
-        stats: { rtp: '96.50%', vol: 'Tinggi', maxWin: '15.000x', avgMin: '17 Menit', streak: '71%', node: 'SG-01 • 12ms', rating: '4.8', reviews: 1580 } },
-      { id: 204, title: "Joker's Jewels", cardTitle: "Joker's Jewels", provider: 'PRAGMATIC PLAY', badge: 'TOP', activePlayers: 6200, cat: 'top', isBandar: true,
-        img: svgCardDataUri("Joker's Jewels", 'PRAGMATIC PLAY', '🃏', '#7e22ce', '#3b0764'),
-        fallback: svgCardDataUri("Joker's Jewels", 'PRAGMATIC PLAY', '🃏', '#7e22ce', '#3b0764'),
-        desc: 'Arkade retro penuh permata kerajaan, mahkota emas, dan bonus Joker yang memberikan kemenangan instan tanpa aturan rumit.',
-        stats: { rtp: '96.50%', vol: 'Sedang-Tinggi', maxWin: '1.040x', avgMin: '13 Menit', streak: '73%', node: 'SG-02 • 14ms', rating: '4.7', reviews: 1190 } },
-      { id: 502, title: 'Fortune Tiger', cardTitle: 'Fortune Tiger', provider: 'PG SOFT', badge: 'NEW', activePlayers: 8032, cat: 'new', isBandar: false,
-        img: svgCardDataUri('Fortune Tiger', 'PG SOFT', '🐯', '#dc2626', '#7f1d1d'),
-        fallback: svgCardDataUri('Fortune Tiger', 'PG SOFT', '🐯', '#dc2626', '#7f1d1d'),
-        desc: 'Harimau pembawa hoki Tahun Baru dengan fitur respin penuh layar dan bonus pengganda otomatis 10x untuk kombinasi seragam.',
-        stats: { rtp: '96.81%', vol: 'Sedang', maxWin: '2.500x', avgMin: '16 Menit', streak: '78%', node: 'SG-01 • 11ms', rating: '4.9', reviews: 2910 } }
-    ];
-
-    const DEFAULT_REVIEWS = {
-      3: [
-        { author: 'Dimas_K88', rating: 5, text: 'Grafik naga emasnya tajam banget di layar lanskap, perpindahan kombo sangat mulus 60 FPS!', time: '2 jam lalu', likes: 48, tag: 'Top Player' },
-        { author: 'NadiaSari', rating: 5, text: 'Seru buat dimainkan cepat saat santai, fitur ganti game langsung tanpa keluar lobi membantu sekali.', time: 'Kemarin', likes: 31 }
-      ],
-      104: [{ author: 'RakaGamer', rating: 5, text: 'Tema koboi favorit! Transisi antar game dari menu atas cepat tanpa jeda.', time: '5 jam lalu', likes: 27, tag: 'Top Player' }],
-      105: [{ author: 'SintaWinter', rating: 5, text: 'Lucky Neko bikin betah! Efek kucing emas dan penggandanya halus banget.', time: '1 jam lalu', likes: 42, tag: 'VIP' }],
-      202: [{ author: 'BudiSantoso', rating: 5, text: 'Bom x1000 muncul di ronde bonus, warna permennya pop banget di layar penuh.', time: '3 jam lalu', likes: 36 }],
-      106: [{ author: 'Hendra_AZ', rating: 5, text: 'Ringan, cepat, cocok buat sesi singkat dengan roda multiplier di kanan.', time: '6 jam lalu', likes: 29 }],
-      107: [{ author: 'Fajar_Win', rating: 5, text: 'Black Scatter bikin tegang! Navigasi geser ke game lain juga super praktis.', time: '30 menit lalu', likes: 54, tag: 'Top Player' }],
-      5: [{ author: 'GatotFan', rating: 5, text: 'Sambaran petir Gatotkaca terasa epik! Wajib dicoba di mode lanskap penuh.', time: '4 jam lalu', likes: 63, tag: 'VIP' }],
-      203: [{ author: 'AlyaStar', rating: 5, text: 'Desain anime Starlight Princess memanjakan mata, tidak ada lag sama sekali.', time: '2 jam lalu', likes: 38 }],
-      204: [{ author: 'Joko_R', rating: 5, text: 'Simpel tapi bikin nagih, cocok banget buat pemula atau nostalgia arkade.', time: '1 hari lalu', likes: 24 }],
-      502: [{ author: 'TigerKing', rating: 5, text: 'Fortune Tiger sangat responsif, macannya lucu dan animasi respin-nya mantap!', time: '45 menit lalu', likes: 51, tag: 'Top Player' }]
-    };
-
-    const OLY_SYMS = [
-      { n: 'Mahkota', w: 3, pay: [10, 25, 50], svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="#7f1d1d" stroke="#facc15" stroke-width="3"/><path d="M18 54 L14 26 L30 38 L40 20 L50 38 L66 26 L62 54 Z" fill="#facc15" stroke="#78350f" stroke-width="2.5"/><circle cx="40" cy="42" r="4" fill="#ef4444"/><rect x="20" y="54" width="40" height="7" rx="3" fill="#eab308" stroke="#78350f" stroke-width="2"/></svg>' },
-      { n: 'Jam Pasir', w: 4, pay: [2.5, 10, 25], svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="#064e3b" stroke="#facc15" stroke-width="3"/><rect x="24" y="18" width="32" height="6" rx="3" fill="#facc15"/><rect x="24" y="56" width="32" height="6" rx="3" fill="#facc15"/><path d="M27 24 L53 24 L42 40 L53 56 L27 56 L38 40 Z" fill="#6ee7b7" stroke="#facc15" stroke-width="2.5"/><path d="M32 52 L48 52 L40 43 Z" fill="#fde047"/></svg>' },
-      { n: 'Cincin', w: 5, pay: [2, 5, 15], svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="#701a75" stroke="#facc15" stroke-width="3"/><circle cx="40" cy="45" r="17" fill="none" stroke="#facc15" stroke-width="7"/><polygon points="40,14 50,24 40,34 30,24" fill="#f43f5e" stroke="#fef08a" stroke-width="2"/></svg>' },
-      { n: 'Piala', w: 6, pay: [1.5, 2, 12], svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="#1e3a8a" stroke="#facc15" stroke-width="3"/><path d="M25 22 H55 L50 42 C48 48 32 48 30 42 Z" fill="#facc15" stroke="#78350f" stroke-width="2"/><rect x="37" y="46" width="6" height="10" fill="#eab308"/><rect x="28" y="56" width="24" height="6" rx="2" fill="#facc15"/></svg>' },
-      { n: 'Permata Merah', w: 9, pay: [1, 1.5, 10], svg: '<svg viewBox="0 0 80 80"><polygon points="40,8 70,30 58,68 22,68 10,30" fill="#ef4444" stroke="#fde047" stroke-width="3.5"/><polygon points="40,18 57,33 50,58 30,58 23,33" fill="#fca5a5" opacity="0.45"/></svg>' },
-      { n: 'Permata Ungu', w: 11, pay: [0.8, 1.2, 8], svg: '<svg viewBox="0 0 80 80"><polygon points="10,16 70,16 40,70" fill="#a855f7" stroke="#fde047" stroke-width="3.5"/><polygon points="22,23 58,23 40,56" fill="#f3e8ff" opacity="0.45"/></svg>' },
-      { n: 'Permata Kuning', w: 12, pay: [0.5, 1, 5], svg: '<svg viewBox="0 0 80 80"><polygon points="24,12 56,12 72,40 56,68 24,68 8,40" fill="#f59e0b" stroke="#fef08a" stroke-width="3.5"/><polygon points="30,22 50,22 60,40 50,58 30,58 20,40" fill="#fef9c3" opacity="0.45"/></svg>' },
-      { n: 'Permata Hijau', w: 13, pay: [0.4, 0.9, 4], svg: '<svg viewBox="0 0 80 80"><polygon points="40,10 70,66 10,66" fill="#16a34a" stroke="#fde047" stroke-width="3.5"/><polygon points="40,24 56,58 24,58" fill="#bbf7d0" opacity="0.45"/></svg>' },
-      { n: 'Permata Biru', w: 14, pay: [0.25, 0.75, 2], svg: '<svg viewBox="0 0 80 80"><polygon points="40,8 70,40 40,72 10,40" fill="#0284c7" stroke="#fde047" stroke-width="3.5"/><polygon points="40,20 56,40 40,60 24,40" fill="#bae6fd" opacity="0.5"/></svg>' }
-    ];
-    const OLY_SCATTER_SVG = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="#4c1d95" stroke="#fde047" stroke-width="4"/><path d="M44 12 L22 44 H38 L34 68 L58 34 H42 Z" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/><text x="40" y="72" text-anchor="middle" font-size="10" font-weight="900" fill="#fde047">SCATTER</text></svg>';
-
-    // ==================== STATE & SEEDING ====================
-    function loadJson(key, fallback) {
-      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
-    }
-    function saveAccounts() { try { localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(S.accounts)); } catch (e) {} }
-    function saveFavs() { try { localStorage.setItem(STORAGE_FAVS, JSON.stringify(S.favorites)); } catch (e) {} }
-    function saveReviews() { try { localStorage.setItem(STORAGE_REVIEWS, JSON.stringify(S.reviewsByGame)); } catch (e) {} }
-
-    const S = {
-      currentView: 'login',
-      accounts: loadJson(STORAGE_ACCOUNTS, []),
-      favorites: loadJson(STORAGE_FAVS, [3, 105, 5]),
-      windEnabled: localStorage.getItem(STORAGE_WIND) !== '0',
-      reviewsByGame: loadJson(STORAGE_REVIEWS, DEFAULT_REVIEWS),
-      session: { isGuest: true, user: null },
-      selectedCategory: 'populer',
-      selectedGameId: 3,
-      olySound: true
-    };
-
-    async function ensureRecipientDirectory() {
-      if (S.accounts.length > 0) return;
-      const seeds = [
-        { username: 'BudiSantoso', userId: '88412031', type: 'E-WALLET', provider: 'DANA', number: '081299887766', holder: 'BUDI SANTOSO', bal: 1850000 },
-        { username: 'SintaWinter', userId: '55129044', type: 'BANK', provider: 'BCA', number: '7781234560', holder: 'SINTA WIJAYA', bal: 2450000 },
-        { username: 'RakaGamer', userId: '33901245', type: 'E-WALLET', provider: 'OVO', number: '085711223344', holder: 'RAKA PRATAMA', bal: 950000 }
-      ];
-      for (const sd of seeds) {
-        const randSec = Array.from(crypto.getRandomValues(new Uint8Array(12))).join('');
-        const ph = await E88Crypto.hashSecret('Seed!' + randSec);
-        const nh = await E88Crypto.hashSecret('Pin!' + randSec);
-        S.accounts.push({
-          username: sd.username,
-          userId: sd.userId,
-          paymentType: sd.type,
-          paymentProvider: sd.provider,
-          accountNumber: sd.number,
-          accountHolder: sd.holder,
-          balance: sd.bal,
-          passwordHash: ph,
-          pinHash: nh,
-          isDirectoryOnly: true,
-          transactions: [],
-          inbox: [],
-          claimedEvents: [],
-          claimedPromos: [],
-          giftClaimed: false,
-          chat: []
-        });
-      }
-      saveAccounts();
-    }
-
-    function currentUser() {
-      if (S.session.isGuest || !S.session.user) return null;
-      return S.accounts.find((a) => a.username === S.session.user.username) || S.session.user;
-    }
-
-    function isBound() {
-      return !S.session.isGuest && !!currentUser();
-    }
-
-    function showPage(name) {
-      S.currentView = name;
-      ['loginView', 'lobbyView', 'gameView'].forEach((id) => {
-        const el = $(id);
-        if (el) el.classList.toggle('active-view', id === name + 'View');
-      });
-      if (name === 'lobby') {
-        syncLobbyHeader();
-        renderGames();
-        WindAudio.start();
+      if (document.fullscreenElement || isStandalone) {
+        btnFs.classList.add('hidden');
       } else {
-        WindAudio.stop();
+        btnFs.classList.remove('hidden');
       }
     }
 
-    function syncLobbyHeader() {
-      const u = currentUser();
-      const nameEl = $('displayUserName');
-      const subEl = $('displayUserSub');
-      const balEl = $('coinBalance');
-      const mulaiBtn = $('mulaiGameBtn');
-      const mulaiTxt = $('mulaiBtnText');
-      const mulaiIc = $('mulaiBtnIcon');
+    btnFs.addEventListener('click', aktifkanFullscreenLandscape);
+    document.addEventListener('fullscreenchange', sinkronUiFullscreen);
+    window.addEventListener('load', sinkronUiFullscreen);
 
-      if (!u) {
-        nameEl.textContent = 'Pengunjung';
-        subEl.textContent = 'Status: Belum Terikat';
-        subEl.classList.add('guest-warn');
-        balEl.textContent = 'Rp 0';
-        $('inboxDot').classList.add('hidden');
-        $('eventDot').classList.add('hidden');
-        mulaiBtn.classList.add('locked');
-        mulaiIc.setAttribute('data-ic', 'lock');
-        mulaiTxt.innerHTML = '<span>TERKUNCI</span><span>IKAT AKUN</span>';
-      } else {
-        nameEl.textContent = u.username;
-        subEl.textContent = 'ID: ' + u.userId;
-        subEl.classList.remove('guest-warn');
-        balEl.textContent = formatRp(u.balance);
-        const missionReady = isDailyMissionClaimable(u);
-        const unreadInbox = Math.max(0, (u.inbox || []).filter((i) => !i.claimed).length);
-        const unclaimedEv = Math.max(0, 3 - (u.claimedEvents || []).length) + (missionReady ? 1 : 0);
-        $('inboxDot').textContent = String(unreadInbox);
-        $('inboxDot').classList.toggle('hidden', unreadInbox === 0);
-        $('eventDot').textContent = String(unclaimedEv);
-        $('eventDot').classList.toggle('hidden', unclaimedEv === 0);
-        mulaiBtn.classList.remove('locked');
-        mulaiIc.setAttribute('data-ic', 'play');
-        mulaiTxt.innerHTML = '<span>CLOUD</span><span>PLAY</span>';
-      }
-      hydrateIcons(mulaiBtn);
-    }
+    // Pemicu fullscreen & kunci orientasi landscape saat sentuhan pertama
+    document.addEventListener('pointerdown', async () => {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (_) {}
+      sinkronUiFullscreen();
+    }, { once: true });
 
-    function getFilteredGames(cat) {
-      if (cat === 'new') return GAMES_CATALOG.filter((g) => g.badge === 'NEW' || g.cat === 'new');
-      if (cat === 'favorit') return GAMES_CATALOG.filter((g) => S.favorites.includes(g.id));
-      if (cat === 'bandar') return GAMES_CATALOG.filter((g) => g.isBandar);
-      return GAMES_CATALOG;
-    }
-
-    function renderGames() {
-      const grid = $('gamesGrid');
-      if (!grid) return;
-      const list = getFilteredGames(S.selectedCategory);
-      if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; background:rgba(8,23,43,0.78); border-radius:16px; border:1px solid #38bdf8;"><strong style="color:#fde047;">Belum Ada Game Favorit</strong><p style="font-size:12px; color:#cbd5e1; margin-top:4px;">Klik salah satu kartu game di kategori Populer lalu tekan ikon hati untuk menyimpannya di sini.</p></div>';
-        return;
-      }
-      grid.innerHTML = list.map((g) => {
-        const ribbonCls = g.badge === 'NEW' ? 'card-ribbon-top new' : 'card-ribbon-top';
-        const selCls = g.id === S.selectedGameId ? ' selected' : '';
-        return `
-          <div class="game-card${selCls}" data-gid="${g.id}" role="button" tabindex="0" aria-label="${escapeHtml(g.title)}">
-            <img src="${escapeHtml(g.img)}" data-fallback="${escapeHtml(g.fallback)}" alt="${escapeHtml(g.title)}" />
-            <div class="${ribbonCls}">${escapeHtml(g.badge)}</div>
-            <div class="card-cloud-tag">${ICONS.user}<span>${g.activePlayers}</span></div>
-            <div class="card-caption-overlay">
-              <div class="card-game-title">${escapeHtml(g.cardTitle)}</div>
-              <div class="card-game-prov">${escapeHtml(g.provider)}</div>
-            </div>
-          </div>`;
-      }).join('');
-
-      grid.querySelectorAll('img').forEach((img) => {
-        img.onerror = function () {
-          if (this.dataset.fallback && this.src !== this.dataset.fallback) {
-            this.src = this.dataset.fallback;
-          }
-        };
-      });
-      grid.querySelectorAll('.game-card').forEach((card) => {
-        const open = () => {
-          const gid = Number(card.getAttribute('data-gid'));
-          S.selectedGameId = gid;
-          renderGames();
-          const game = GAMES_CATALOG.find((x) => x.id === gid);
-          if (game) openGameDetail(game);
-        };
-        card.onclick = open;
-        card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
-      });
-    }
-
-    // ==================== AUTH HANDLERS ====================
-    function enterAsGuest() {
-      S.session = { isGuest: true, user: null };
-      $('loginError').style.display = 'none';
-      showPage('lobby');
-      showToast('Masuk sebagai Pengunjung (Saldo Rp 0). Buka Profil untuk mengikat akun.');
-    }
-
-    $('enterGuestBtn').onclick = enterAsGuest;
-    $('guestHintBtn').onclick = enterAsGuest;
-
-    $('toggleLoginPwdBtn').onclick = function () {
-      const inp = $('loginPassword');
-      const show = inp.type === 'password';
-      inp.type = show ? 'text' : 'password';
-      this.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
-    };
-
-    $('loginForm').onsubmit = async function (e) {
+    // PWA Install Prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
-      const errBox = $('loginError');
-      errBox.style.display = 'none';
-      const uname = $('loginUsername').value.trim();
-      const pwd = $('loginPassword').value;
-
-      const lockSec = E88Crypto.checkLock(uname);
-      if (lockSec > 0) {
-        errBox.textContent = `Keamanan E88: Akun terkunci sementara. Coba lagi dalam ${lockSec} detik.`;
-        errBox.style.display = 'block';
-        return;
-      }
-
-      const acc = S.accounts.find((a) => a.username.toLowerCase() === uname.toLowerCase() && !a.isDirectoryOnly);
-      if (!acc) {
-        const l = E88Crypto.recordFailure(uname);
-        errBox.textContent = l > 0
-          ? `Terlalu banyak percobaan gagal. Terkunci ${l} detik.`
-          : 'Akun belum terdaftar. Masuk sebagai Pengunjung lalu ikat akun di Profil.';
-        errBox.style.display = 'block';
-        return;
-      }
-
-      const ok = await E88Crypto.verifySecret(pwd, acc.passwordHash.saltB64, acc.passwordHash.hashB64);
-      if (!ok) {
-        const l = E88Crypto.recordFailure(uname);
-        errBox.textContent = l > 0
-          ? `Keamanan E88: 5x sandi salah. Terkunci selama ${l} detik.`
-          : 'Kata sandi salah. Periksa kembali kredensial akun terikat Anda.';
-        errBox.style.display = 'block';
-        return;
-      }
-
-      E88Crypto.clearLock(uname);
-      S.session = { isGuest: false, user: acc };
-      $('loginPassword').value = '';
-      showPage('lobby');
-      showToast(`Selamat datang kembali, ${acc.username}! Akses game & transaksi aktif.`);
-    };
-
-    // Lobby category tabs & mascot unlock audio fallback
-    $('catTabs').querySelectorAll('.cat-pill').forEach((btn) => {
-      btn.onclick = () => {
-        $('catTabs').querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        S.selectedCategory = btn.getAttribute('data-cat');
-        renderGames();
-      };
+      deferredPrompt = e;
+      btnInstall.classList.remove('hidden');
     });
 
-    const mascot = $('santaMascotImg');
-    if (mascot) {
-      mascot.onerror = function () {
-        if (this.src !== SANTA_FALLBACK_URI) this.src = SANTA_FALLBACK_URI;
-      };
-    }
-
-    document.addEventListener('pointerdown', () => {
-      if (S.currentView === 'lobby' && S.windEnabled) WindAudio.start();
-    }, { passive: true });
-
-    // ==================== GAME DETAIL OVERLAY (3-COL LANDSCAPE) ====================
-    function renderStars(count) {
-      let s = '';
-      for (let i = 1; i <= 5; i++) s += i <= count ? '★' : '☆';
-      return s;
-    }
-
-    function openGameDetail(game) {
-      const overlay = $('gameDetailOverlay');
-      const host = $('gameDetailContent');
-      const bound = isBound();
-      const fav = S.favorites.includes(game.id);
-      const reviews = S.reviewsByGame[game.id] || [];
-      const related = GAMES_CATALOG.filter((g) => g.id !== game.id).slice(0, 4);
-
-      host.innerHTML = `
-        <div class="modal-header">
-          <div class="modal-title">
-            <span class="card-ribbon-top${game.badge === 'NEW' ? ' new' : ''}" style="position:static; border-radius:8px; padding:3px 9px;">${escapeHtml(game.badge)}</span>
-            <span>${escapeHtml(game.title)}</span>
-            <span style="font-size:11px; color:#bae6fd; background:rgba(30,58,138,0.7); padding:3px 9px; border-radius:999px;">${escapeHtml(game.provider)} • ${escapeHtml(game.stats.node)}</span>
-          </div>
-          <button type="button" class="btn-close" id="closeDetailBtn" aria-label="Tutup Detail Game">&times;</button>
-        </div>
-        <div class="detail-body-cols">
-          <div class="detail-col">
-            <div class="detail-banner">
-              <img src="${escapeHtml(game.img)}" data-fallback="${escapeHtml(game.fallback)}" alt="${escapeHtml(game.title)}" />
-              <button type="button" class="fav-heart-btn" id="detailFavBtn" aria-label="Simpan Favorit" style="color:${fav ? '#f43f5e' : '#ffffff'};">${ICONS.heart}</button>
-              <div class="detail-banner-grad">
-                <span style="color:#fde047; font-size:12px; font-weight:900;">★ ${escapeHtml(game.stats.rating)}/5.0</span>
-                <span style="color:#ffffff; font-size:11px; font-weight:800; background:rgba(2,132,199,0.85); padding:2px 8px; border-radius:999px;">${game.activePlayers} Online</span>
-              </div>
-            </div>
-            <p style="font-size:12px; line-height:1.45; color:#e2e8f0;">${escapeHtml(game.desc)}</p>
-            <button type="button" class="btn-gold-submit" id="detailLaunchBtn" style="margin-top:auto;">
-              ${bound ? ICONS.play + ' Mainkan Sekarang' : ICONS.lock + ' Ikat Akun untuk Main'}
-            </button>
-            <div style="font-size:10.5px; color:#93c5fd; font-weight:800;">Pindah Cepat ke Game Lain:</div>
-            <div class="related-strip" id="detailRelatedStrip">
-              ${related.map((r) => `<button type="button" class="related-pill" data-rid="${r.id}">${escapeHtml(r.cardTitle)}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="detail-col">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:13px; color:#fde047;">STATISTIK PERMAINAN</strong>
-              <span style="font-size:11px; color:#4ade80; font-weight:800;">Live 60 FPS</span>
-            </div>
-            <div class="stat-grid">
-              <div class="stat-tile"><small>RTP Langsung</small><strong>${escapeHtml(game.stats.rtp)}</strong></div>
-              <div class="stat-tile"><small>Max Win</small><strong>${escapeHtml(game.stats.maxWin)}</strong></div>
-              <div class="stat-tile"><small>Volatilitas</small><strong>${escapeHtml(game.stats.vol)}</strong></div>
-              <div class="stat-tile"><small>Pemain Aktif</small><strong>${game.activePlayers} Online</strong></div>
-              <div class="stat-tile"><small>Rata-rata Sesi</small><strong>${escapeHtml(game.stats.avgMin)}</strong></div>
-              <div class="stat-tile"><small>Win Streak</small><strong style="color:#4ade80;">${escapeHtml(game.stats.streak)}</strong></div>
-            </div>
-            <div class="info-row" style="margin-top:auto;">
-              <span>Skor Kepuasan Pemain</span>
-              <span style="color:#fde047;">${escapeHtml(game.stats.rating)}/5.0 ★ (${game.stats.reviews + reviews.length} ulasan)</span>
-            </div>
-          </div>
-
-          <div class="detail-col">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <strong style="font-size:13px; color:#fde047;">ULASAN PENGGUNA</strong>
-                <div style="font-size:11px; color:#93c5fd;">${escapeHtml(game.stats.rating)} ★ • ${game.stats.reviews + reviews.length} ulasan</div>
-              </div>
-              <button type="button" class="chip-btn active" id="toggleReviewBoxBtn">+ Tulis Ulasan</button>
-            </div>
-            <div id="reviewComposer" style="display:none; background:rgba(15,23,42,0.95); padding:9px; border-radius:12px; border:1px solid #38bdf8; flex-direction:column; gap:6px;">
-              <div class="chip-row" id="reviewStarPicker">
-                ${[5,4,3,2,1].map((n) => `<button type="button" class="chip-btn${n===5?' active':''}" data-star="${n}">${n} ★</button>`).join('')}
-              </div>
-              <input type="text" id="reviewTextInput" class="auth-input" style="padding:8px 10px; font-size:12px;" placeholder="Bagikan pengalaman bermain Anda..." maxlength="180" />
-              <button type="button" class="btn-gold-submit" id="submitReviewBtn" style="min-height:36px; font-size:12px;">Kirim Ulasan</button>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:7px; overflow-y:auto;" id="detailReviewList">
-              ${reviews.map((rv) => `
-                <div class="review-card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                    <strong style="font-size:12px; color:#ffffff;">${escapeHtml(rv.author)} ${rv.tag ? `<span style="background:#16a34a; font-size:9px; padding:1px 6px; border-radius:999px;">${escapeHtml(rv.tag)}</span>` : ''}</strong>
-                    <span style="color:#fde047; font-size:11px;">${renderStars(rv.rating)}</span>
-                  </div>
-                  <p style="font-size:11.5px; color:#cbd5e1; line-height:1.35;">${escapeHtml(rv.text)}</p>
-                  <div style="display:flex; justify-content:space-between; font-size:10px; color:#64748b;">
-                    <span>${escapeHtml(rv.time)}</span>
-                    <span>👍 ${rv.likes} terbantu</span>
-                  </div>
-                </div>`).join('')}
-            </div>
-          </div>
-        </div>`;
-
-      const bImg = host.querySelector('.detail-banner img');
-      if (bImg) bImg.onerror = function () { if (this.src !== game.fallback) this.src = game.fallback; };
-
-      $('closeDetailBtn').onclick = () => overlay.classList.remove('active');
-      $('detailFavBtn').onclick = () => {
-        if (S.favorites.includes(game.id)) {
-          S.favorites = S.favorites.filter((x) => x !== game.id);
-          showToast('Dihapus dari Favorite.');
-        } else {
-          S.favorites.push(game.id);
-          showToast('Ditambahkan ke Favorite!');
-        }
-        saveFavs();
-        openGameDetail(game);
-        if (S.selectedCategory === 'favorit') renderGames();
-      };
-
-      $('detailLaunchBtn').onclick = () => {
-        overlay.classList.remove('active');
-        if (!isBound()) {
-          showToast('Pengunjung terkunci dari permainan. Silakan ikat akun E88 di Profil.');
-          openLobbyModal('PROFIL');
-          return;
-        }
-        launchCloudGame(game.id);
-      };
-
-      host.querySelectorAll('.related-pill').forEach((pill) => {
-        pill.onclick = () => {
-          const rg = GAMES_CATALOG.find((x) => x.id === Number(pill.getAttribute('data-rid')));
-          if (rg) openGameDetail(rg);
-        };
-      });
-
-      let chosenStar = 5;
-      $('toggleReviewBoxBtn').onclick = () => {
-        if (!isBound()) {
-          showToast('Ikat akun Anda di Profil terlebih dahulu untuk mengirim ulasan.');
-          return;
-        }
-        const comp = $('reviewComposer');
-        comp.style.display = comp.style.display === 'none' ? 'flex' : 'none';
-      };
-      host.querySelectorAll('#reviewStarPicker .chip-btn').forEach((sb) => {
-        sb.onclick = () => {
-          chosenStar = Number(sb.getAttribute('data-star'));
-          host.querySelectorAll('#reviewStarPicker .chip-btn').forEach((b) => b.classList.toggle('active', b === sb));
-        };
-      });
-      $('submitReviewBtn').onclick = () => {
-        const txt = $('reviewTextInput').value.trim();
-        if (txt.length < 4) { showToast('Tulis ulasan minimal 4 karakter.'); return; }
-        const u = currentUser();
-        if (!S.reviewsByGame[game.id]) S.reviewsByGame[game.id] = [];
-        S.reviewsByGame[game.id].unshift({
-          author: u.username,
-          rating: chosenStar,
-          text: txt,
-          time: 'Baru saja',
-          likes: 1,
-          tag: 'Terverifikasi'
-        });
-        saveReviews();
-        showToast('Ulasan berhasil dikirim!');
-        openGameDetail(game);
-      };
-
-      overlay.classList.add('active');
-    }
-
-    // ==================== LOBBY MODALS (E88 PROFIL, TRANSFER, DEPOSIT, WD, TRX, INBOX, EVENT, PROMO, CHAT) ====================
-    function closeLobbyModal() {
-      $('appModalOverlay').classList.remove('active');
-    }
-
-    function pushTransaction(u, type, dir, title, amount, note) {
-      if (!u.transactions) u.transactions = [];
-      u.transactions.unshift({
-        id: 'TRX-' + Math.floor(100000 + Math.random() * 899999),
-        type,
-        dir,
-        title,
-        amount,
-        note,
-        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
-      });
-    }
-
-    function renderModalShell(iconHtml, title, bodyHtml) {
-      const card = $('appModalCard');
-      card.innerHTML = `
-        <div class="modal-header">
-          <div class="modal-title">${iconHtml}<span>${escapeHtml(title)}</span></div>
-          <button type="button" class="btn-close" id="closeAppModalBtn" aria-label="Tutup">&times;</button>
-        </div>
-        <div class="modal-body-scroll">${bodyHtml}</div>`;
-      $('closeAppModalBtn').onclick = closeLobbyModal;
-      $('appModalOverlay').classList.add('active');
-    }
-
-    function openLobbyModal(type) {
-      const u = currentUser();
-
-      if (type === 'PROFIL') {
-        const windRow = `
-          <div class="info-row">
-            <span>Suara Angin Musim Dingin (Lobi)</span>
-            <button type="button" class="switch-pill${S.windEnabled ? ' on' : ''}" id="windSwitchBtn" aria-label="Toggle suara angin lobi">
-              <span class="switch-knob"></span>
-            </button>
-          </div>`;
-
-        if (!u) {
-          renderModalShell(ICONS.shield, 'Profil & Pendaftaran Ikat Akun (Keamanan E88)', `
-            <div class="notice-banner notice-warn">${ICONS.warn}<span>Mode Pengunjung (Saldo Rp 0). Lengkapi formulir E88 di bawah untuk membuka akses game &amp; transaksi.</span></div>
-            ${windRow}
-            <div class="form-row-2">
-              <div class="form-group"><label>Nama Pengguna (4-20 huruf/angka)</label><input id="bindUser" class="auth-input" placeholder="Contoh: SultanSalju" /></div>
-              <div class="form-group"><label>PIN Transaksi (6 Digit Angka)</label><input id="bindPin" type="password" inputmode="numeric" maxlength="6" class="auth-input" placeholder="******" /></div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-group"><label>Kata Sandi (Min. 6 Karakter)</label><input id="bindPwd" type="password" class="auth-input" placeholder="Minimal 6 karakter" /></div>
-              <div class="form-group"><label>Konfirmasi Kata Sandi</label><input id="bindPwd2" type="password" class="auth-input" placeholder="Ulangi kata sandi" /></div>
-            </div>
-            <div class="form-group">
-              <label>Jenis Pembayaran &amp; Bank / E-Wallet</label>
-              <div class="chip-row" id="bindTypeChips">
-                <button type="button" class="chip-btn active" data-ptype="E-WALLET">E-WALLET</button>
-                <button type="button" class="chip-btn" data-ptype="BANK">BANK</button>
-              </div>
-              <div class="chip-row" id="bindProvChips" style="margin-top:4px;"></div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-group"><label>Nomor Rekening / E-Wallet</label><input id="bindAccNum" inputmode="numeric" class="auth-input" placeholder="Contoh: 081234567890" /></div>
-              <div class="form-group"><label>Nama Pemilik Rekening</label><input id="bindAccName" class="auth-input" placeholder="Nama lengkap sesuai akun" /></div>
-            </div>
-            <div class="security-error" id="bindErrBox"></div>
-            <button type="button" class="btn-gold-submit" id="submitBindBtn">${ICONS.shield} IKAT AKUN &amp; AKTIFKAN KEAMANAN E88</button>
-          `);
-
-          let payType = 'E-WALLET';
-          let payProv = 'DANA';
-          const provMap = { 'E-WALLET': ['DANA', 'OVO', 'GOPAY', 'SHOPEEPAY'], 'BANK': ['BCA', 'BRI', 'BNI', 'MANDIRI', 'SEABANK'] };
-          function paintProvs() {
-            const box = $('bindProvChips');
-            box.innerHTML = provMap[payType].map((p) => `<button type="button" class="chip-btn${p === payProv ? ' active' : ''}" data-prov="${p}">${p}</button>`).join('');
-            box.querySelectorAll('.chip-btn').forEach((b) => {
-              b.onclick = () => { payProv = b.getAttribute('data-prov'); paintProvs(); };
-            });
-          }
-          paintProvs();
-          $('bindTypeChips').querySelectorAll('.chip-btn').forEach((b) => {
-            b.onclick = () => {
-              payType = b.getAttribute('data-ptype');
-              payProv = provMap[payType][0];
-              $('bindTypeChips').querySelectorAll('.chip-btn').forEach((x) => x.classList.toggle('active', x === b));
-              paintProvs();
-            };
-          });
-
-          $('submitBindBtn').onclick = async () => {
-            const err = $('bindErrBox');
-            err.style.display = 'none';
-            const username = $('bindUser').value.trim();
-            const password = $('bindPwd').value;
-            const confirmPassword = $('bindPwd2').value;
-            const pin = $('bindPin').value.trim();
-            const accountNumber = $('bindAccNum').value.trim();
-            const accountHolder = $('bindAccName').value.trim().toUpperCase();
-
-            const vErr = E88Crypto.validateBind({ username, password, confirmPassword, pin, accountNumber, accountHolder });
-            if (vErr) { err.textContent = vErr; err.style.display = 'block'; return; }
-
-            if (S.accounts.some((a) => a.username.toLowerCase() === username.toLowerCase() && !a.isDirectoryOnly)) {
-              err.textContent = 'Nama pengguna sudah terdaftar di sistem E88.';
-              err.style.display = 'block';
-              return;
-            }
-
-            const passwordHash = await E88Crypto.hashSecret(password);
-            const pinHash = await E88Crypto.hashSecret(pin);
-            const newAcc = {
-              username,
-              userId: String(Math.floor(10000000 + Math.random() * 89999999)),
-              paymentType: payType,
-              paymentProvider: payProv,
-              accountNumber,
-              accountHolder,
-              balance: 250000,
-              passwordHash,
-              pinHash,
-              isDirectoryOnly: false,
-              transactions: [],
-              inbox: [
-                { id: 'MSG-1', title: 'Hadiah Musim Dingin Spesial!', body: 'Klaim bonus koin virtual Rp 150.000 untuk mencoba semua game 60 FPS.', reward: 150000, claimed: false },
-                { id: 'MSG-2', title: 'Keamanan E88 Aktif', body: 'Kata sandi PBKDF2-HMAC-SHA256 & PIN transaksi 6 digit Anda telah diamankan.', reward: 0, claimed: true }
-              ],
-              claimedEvents: [],
-              claimedPromos: [],
-              dailyMission: { date: todayKey(), spins: 0, claimed: false },
-              giftClaimed: false,
-              chat: [{ sender: 'CS Winter Support', text: 'Halo Pemain! Akun E88 Anda aktif. Ada yang bisa kami bantu?', support: true, time: 'Baru saja' }]
-            };
-            pushTransaction(newAcc, 'bonus', 'in', 'Bonus Pengikatan Akun E88', 250000, 'Berhasil');
-            S.accounts = S.accounts.filter((a) => a.username.toLowerCase() !== username.toLowerCase());
-            S.accounts.push(newAcc);
-            saveAccounts();
-            S.session = { isGuest: false, user: newAcc };
-            syncLobbyHeader();
-            closeLobbyModal();
-            showToast(`Akun ${username} berhasil diikat! Bonus Rp 250.000 ditambahkan.`);
-          };
-        } else {
-          renderModalShell(ICONS.shield, 'Profil & Keamanan Akun E88', `
-            <div class="notice-banner notice-ok">${ICONS.check}<span>Akun Terverifikasi &amp; Terikat E88 • Akses Game &amp; Transaksi Terbuka</span></div>
-            ${windRow}
-            <div class="info-row"><span>Nama Pengguna</span><span>${escapeHtml(u.username)}</span></div>
-            <div class="info-row"><span>User ID Resmi</span><span>${escapeHtml(u.userId)}</span></div>
-            <div class="info-row"><span>Pembayaran Terikat</span><span>${escapeHtml(u.paymentType)} • ${escapeHtml(u.paymentProvider)}</span></div>
-            <div class="info-row"><span>Rekening / Nomor</span><span>${escapeHtml(u.accountNumber)} (${escapeHtml(u.accountHolder)})</span></div>
-            <div class="info-row"><span>Saldo Saat Ini</span><span style="color:#fde047;">${formatRp(u.balance)}</span></div>
-            <div style="border-top:1px solid rgba(147,197,253,0.2); padding-top:8px; display:flex; flex-direction:column; gap:7px;">
-              <strong style="font-size:12px; color:#fde047;">Ubah PIN Transaksi (6 Digit)</strong>
-              <div class="form-row-2">
-                <input id="pinPwdConfirm" type="password" class="auth-input" placeholder="Kata sandi akun saat ini" />
-                <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" class="auth-input" placeholder="PIN baru 6 digit" />
-              </div>
-              <button type="button" class="chip-btn active" id="updatePinBtn" style="align-self:flex-start;">Perbarui PIN Keamanan</button>
-            </div>
-            <button type="button" class="btn-gold-submit" id="modalLogoutBtn" style="background:linear-gradient(180deg,#ef4444,#b91c1c); color:#fff; border-color:#fecaca;">Keluar ke Halaman Masuk</button>
-          `);
-
-          $('updatePinBtn').onclick = async () => {
-            const curPwd = $('pinPwdConfirm').value;
-            const np = $('newPinInput').value.trim();
-            if (!/^\d{6}$/.test(np)) { showToast('PIN baru wajib 6 digit angka.'); return; }
-            const ok = await E88Crypto.verifySecret(curPwd, u.passwordHash.saltB64, u.passwordHash.hashB64);
-            if (!ok) { showToast('Kata sandi akun salah. Perubahan PIN ditolak.'); return; }
-            u.pinHash = await E88Crypto.hashSecret(np);
-            saveAccounts();
-            $('pinPwdConfirm').value = '';
-            $('newPinInput').value = '';
-            showToast('PIN transaksi 6 digit berhasil diperbarui.');
-          };
-          $('modalLogoutBtn').onclick = () => {
-            closeLobbyModal();
-            S.session = { isGuest: true, user: null };
-            showPage('login');
-          };
-        }
-
-        $('windSwitchBtn').onclick = function () {
-          S.windEnabled = !S.windEnabled;
-          localStorage.setItem(STORAGE_WIND, S.windEnabled ? '1' : '0');
-          this.classList.toggle('on', S.windEnabled);
-          if (S.windEnabled) WindAudio.start(); else WindAudio.stop();
-          showToast(S.windEnabled ? 'Angin musim dingin lobi aktif.' : 'Angin musim dingin dimatikan.');
-        };
-        return;
-      }
-
-      // Guest gate for all financial & claim modals except Live Chat
-      if (!u && type !== 'LIVE_CHAT') {
-        renderModalShell(ICONS.lock, 'Akses Terkunci (Mode Pengunjung)', `
-          <div class="notice-banner notice-warn">${ICONS.warn}<span>Akun Pengunjung memiliki saldo Rp 0 dan terkunci dari Deposit, Withdraw, Kirim Koin, serta Klaim Bonus.</span></div>
-          <p style="font-size:12.5px; color:#e2e8f0; line-height:1.45;">Ikat akun Anda menggunakan kata sandi &amp; PIN 6 digit E88 di menu <b>Profil</b> untuk membuka semua fitur secara penuh.</p>
-          <button type="button" class="btn-gold-submit" id="goBindFromGateBtn">Buka Profil &amp; Ikat Akun Sekarang</button>
-        `);
-        $('goBindFromGateBtn').onclick = () => openLobbyModal('PROFIL');
-        return;
-      }
-
-      if (type === 'TRANSFER') {
-        const targets = S.accounts.filter((a) => a.username.toLowerCase() !== u.username.toLowerCase());
-        renderModalShell(ICONS.send, 'Kirim Koin Antar-Pemain (PIN E88)', `
-          <div class="info-row"><span>Saldo Tersedia</span><span style="color:#fde047;">${formatRp(u.balance)}</span></div>
-          <div class="form-group">
-            <label>Pilih Penerima Cepat</label>
-            <div class="chip-row" id="tfTargetChips">
-              ${targets.map((t) => `<button type="button" class="chip-btn" data-tname="${escapeHtml(t.username)}">${escapeHtml(t.username)} (${escapeHtml(t.paymentProvider)})</button>`).join('')}
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div class="form-group"><label>Username Tujuan</label><input id="tfUser" class="auth-input" placeholder="Masukkan username penerima" /></div>
-            <div class="form-group"><label>Nominal Kirim (Rp)</label><input id="tfAmt" type="number" class="auth-input" placeholder="Minimal 10.000" /></div>
-          </div>
-          <div class="chip-row" id="tfQuickChips">
-            ${[50000,100000,250000,500000].map((v) => `<button type="button" class="chip-btn" data-amt="${v}">${formatRp(v)}</button>`).join('')}
-          </div>
-          <div class="form-row-2">
-            <div class="form-group"><label>Catatan (Opsional)</label><input id="tfNote" class="auth-input" placeholder="Hadiah teman mabar" /></div>
-            <div class="form-group"><label>PIN Transaksi (6 Digit)</label><input id="tfPin" type="password" inputmode="numeric" maxlength="6" class="auth-input" placeholder="******" /></div>
-          </div>
-          <div class="security-error" id="tfErr"></div>
-          <button type="button" class="btn-gold-submit" id="tfSubmitBtn">VERIFIKASI PIN &amp; KIRIM KOIN</button>
-        `);
-        $('tfTargetChips').querySelectorAll('.chip-btn').forEach((b) => {
-          b.onclick = () => { $('tfUser').value = b.getAttribute('data-tname'); };
-        });
-        $('tfQuickChips').querySelectorAll('.chip-btn').forEach((b) => {
-          b.onclick = () => { $('tfAmt').value = b.getAttribute('data-amt'); };
-        });
-        $('tfSubmitBtn').onclick = async () => {
-          const err = $('tfErr'); err.style.display = 'none';
-          const targetName = $('tfUser').value.trim();
-          const amt = Number($('tfAmt').value);
-          const pin = $('tfPin').value.trim();
-          const note = $('tfNote').value.trim();
-          const dest = S.accounts.find((a) => a.username.toLowerCase() === targetName.toLowerCase());
-          if (!dest || dest.username === u.username) { err.textContent = 'Username penerima tidak ditemukan.'; err.style.display = 'block'; return; }
-          if (!amt || amt < 10000 || amt > u.balance) { err.textContent = 'Nominal tidak valid atau melebihi saldo.'; err.style.display = 'block'; return; }
-          const pinOk = await E88Crypto.verifySecret(pin, u.pinHash.saltB64, u.pinHash.hashB64);
-          if (!pinOk) { err.textContent = 'PIN transaksi 6 digit salah.'; err.style.display = 'block'; return; }
-
-          u.balance -= amt;
-          dest.balance += amt;
-          pushTransaction(u, 'transfer', 'out', `Kirim ke ${dest.username}`, amt, note || 'Transfer E88');
-          pushTransaction(dest, 'transfer', 'in', `Terima dari ${u.username}`, amt, note || 'Transfer E88');
-          saveAccounts();
-          syncLobbyHeader();
-          closeLobbyModal();
-          showToast(`Berhasil mengirim ${formatRp(amt)} ke ${dest.username}.`);
-        };
-        return;
-      }
-
-      if (type === 'DEPOSIT') {
-        renderModalShell(ICONS.wallet, 'Deposit Saldo Cloud Wallet', `
-          <div class="info-row"><span>Metode Terikat</span><span>${escapeHtml(u.paymentType)} • ${escapeHtml(u.paymentProvider)} (${escapeHtml(u.accountNumber)})</span></div>
-          <div class="form-group">
-            <label>Pilih Nominal Cepat</label>
-            <div class="chip-row" id="depQuickChips">
-              ${[50000,100000,250000,500000,1000000].map((v) => `<button type="button" class="chip-btn" data-amt="${v}">${formatRp(v)}</button>`).join('')}
-            </div>
-          </div>
-          <div class="form-group"><label>Nominal Deposit (Rp)</label><input id="depAmt" type="number" class="auth-input" value="100000" /></div>
-          <button type="button" class="btn-gold-submit" id="depSubmitBtn">KONFIRMASI DEPOSIT INSTAN</button>
-        `);
-        $('depQuickChips').querySelectorAll('.chip-btn').forEach((b) => {
-          b.onclick = () => { $('depAmt').value = b.getAttribute('data-amt'); };
-        });
-        $('depSubmitBtn').onclick = () => {
-          const amt = Math.round(Number($('depAmt').value));
-          if (!amt || amt < 10000) { showToast('Minimal deposit Rp 10.000.'); return; }
-          u.balance += amt;
-          pushTransaction(u, 'deposit', 'in', `Deposit via ${u.paymentProvider}`, amt, 'Berhasil');
-          saveAccounts();
-          syncLobbyHeader();
-          closeLobbyModal();
-          showToast(`Deposit ${formatRp(amt)} berhasil masuk ke saldo!`);
-        };
-        return;
-      }
-
-      if (type === 'WITHDRAW') {
-        renderModalShell(ICONS.withdraw, 'Withdraw Saldo (Keamanan E88)', `
-          <div class="info-row"><span>Tujuan Terkunci</span><span>${escapeHtml(u.paymentProvider)} • ${escapeHtml(u.accountNumber)} (${escapeHtml(u.accountHolder)})</span></div>
-          <div class="info-row"><span>Saldo Tersedia</span><span style="color:#fde047;">${formatRp(u.balance)}</span></div>
-          <div class="form-row-2">
-            <div class="form-group"><label>Nominal Withdraw (Rp)</label><input id="wdAmt" type="number" class="auth-input" placeholder="Min. 50.000" /></div>
-            <div class="form-group"><label>PIN Transaksi (6 Digit)</label><input id="wdPin" type="password" inputmode="numeric" maxlength="6" class="auth-input" placeholder="******" /></div>
-          </div>
-          <div class="security-error" id="wdErr"></div>
-          <button type="button" class="btn-gold-submit" id="wdSubmitBtn">VERIFIKASI PIN &amp; AJUKAN WITHDRAW</button>
-        `);
-        $('wdSubmitBtn').onclick = async () => {
-          const err = $('wdErr'); err.style.display = 'none';
-          const amt = Math.round(Number($('wdAmt').value));
-          const pin = $('wdPin').value.trim();
-          if (!amt || amt < 50000 || amt > u.balance) { err.textContent = 'Nominal minimal Rp 50.000 dan tidak melebihi saldo.'; err.style.display = 'block'; return; }
-          const pinOk = await E88Crypto.verifySecret(pin, u.pinHash.saltB64, u.pinHash.hashB64);
-          if (!pinOk) { err.textContent = 'PIN transaksi 6 digit salah.'; err.style.display = 'block'; return; }
-          u.balance -= amt;
-          pushTransaction(u, 'withdraw', 'out', `Withdraw ke ${u.paymentProvider}`, amt, 'Diproses');
-          saveAccounts();
-          syncLobbyHeader();
-          closeLobbyModal();
-          showToast(`Withdraw ${formatRp(amt)} berhasil diajukan!`);
-        };
-        return;
-      }
-
-      if (type === 'TRANSACTIONS') {
-        const trxs = u.transactions || [];
-        let filter = 'all';
-        function paintTrx() {
-          const list = filter === 'all' ? trxs : trxs.filter((t) => t.type === filter);
-          renderModalShell(ICONS.receipt, 'Riwayat Transaksi E88', `
-            <div class="chip-row" id="trxFilters">
-              ${[['all','Semua'],['deposit','Deposit'],['transfer','Transfer'],['withdraw','Withdraw'],['bonus','Bonus'],['game','Game']].map(([k,l]) => `<button type="button" class="chip-btn${filter===k?' active':''}" data-f="${k}">${l}</button>`).join('')}
-            </div>
-            ${list.length ? list.map((t) => `
-              <div class="info-row">
-                <div><strong style="display:block; color:#fff;">${escapeHtml(t.title)}</strong><small style="color:#93c5fd;">${escapeHtml(t.id)} • ${escapeHtml(t.time)} • ${escapeHtml(t.note)}</small></div>
-                <span style="color:${t.dir === 'in' ? '#4ade80' : '#fca5a5'};">${t.dir === 'in' ? '+' : '−'}${formatRp(t.amount)}</span>
-              </div>`).join('') : '<p style="text-align:center; color:#94a3b8; padding:20px;">Belum ada transaksi pada filter ini.</p>'}
-          `);
-          $('trxFilters').querySelectorAll('.chip-btn').forEach((b) => {
-            b.onclick = () => { filter = b.getAttribute('data-f'); paintTrx(); };
-          });
-        }
-        paintTrx();
-        return;
-      }
-
-      if (type === 'INBOX') {
-        const items = u.inbox || [];
-        renderModalShell(ICONS.inbox, 'Kotak Masuk & Hadiah', items.map((it, idx) => `
-          <div class="review-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:#fde047;">${escapeHtml(it.title)}</strong>
-              ${it.reward > 0 ? `<button type="button" class="chip-btn${it.claimed?'':' active'}" data-ib="${idx}" ${it.claimed?'disabled':''}>${it.claimed ? 'Diklaim' : 'Klaim ' + formatRp(it.reward)}</button>` : ''}
-            </div>
-            <p style="font-size:12px; color:#cbd5e1;">${escapeHtml(it.body)}</p>
-          </div>`).join(''));
-        $('appModalCard').querySelectorAll('[data-ib]').forEach((b) => {
-          b.onclick = () => {
-            const it = u.inbox[Number(b.getAttribute('data-ib'))];
-            if (it && !it.claimed) {
-              it.claimed = true;
-              u.balance += it.reward;
-              pushTransaction(u, 'bonus', 'in', it.title, it.reward, 'Diklaim');
-              saveAccounts(); syncLobbyHeader(); openLobbyModal('INBOX');
-              showToast(`Berhasil klaim ${formatRp(it.reward)}!`);
-            }
-          };
-        });
-        return;
-      }
-
-      if (type === 'EVENT' || type === 'PROMO') {
-        const items = type === 'EVENT'
-          ? [
-              { id: 'EV-1', title: 'Login Salju Hari Ini', desc: 'Bonus kehadiran lobi musim dingin 60 FPS.', reward: 50000 },
-              { id: 'EV-2', title: 'Misi Olympus 1000', desc: 'Hadiah eksplorasi mode layar penuh.', reward: 100000 },
-              { id: 'EV-3', title: 'Juara Cloud Arcade', desc: 'Apresiasi komunitas pemain terverifikasi E88.', reward: 150000 }
-            ]
-          : [
-              { id: 'PR-1', title: 'Cashback Natal 20%', desc: 'Bonus spesial saldo musim dingin untuk akun terikat.', reward: 200000 },
-              { id: 'PR-2', title: 'Paket Starter Olympus', desc: 'Koin tambahan untuk mencoba Fitur Super Scatter.', reward: 120000 }
-            ];
-        const bucket = type === 'EVENT' ? (u.claimedEvents || (u.claimedEvents = [])) : (u.claimedPromos || (u.claimedPromos = []));
-        const dm = getDailyMission(u);
-        const dmTarget = 3;
-        const dmReward = 150000;
-        const dmPct = Math.min(100, Math.round((dm.spins / dmTarget) * 100));
-        const dmReady = dm.spins >= dmTarget && !dm.claimed;
-        const dailyMissionHtml = `
-          <div class="review-card" style="background:linear-gradient(135deg, rgba(23,37,84,0.95) 0%, rgba(15,23,42,0.95) 100%); border:1.5px solid #facc15; padding:12px; gap:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div style="display:flex; align-items:center; gap:7px;">
-                <span style="width:28px; height:28px; border-radius:8px; background:linear-gradient(180deg,#fde047,#d97706); color:#1e1b4b; display:grid; place-items:center;">${ICONS.bolt}</span>
-                <div>
-                  <strong style="color:#fde047; font-size:13px; display:block;">MISI HARIAN PEMAIN AKTIF</strong>
-                  <small style="color:#bae6fd; font-size:10.5px;">Mainkan ${dmTarget} putaran game cloud hari ini untuk hadiah koin virtual</small>
-                </div>
-              </div>
-              <span style="background:${dm.claimed ? '#475569' : dmReady ? '#16a34a' : '#1e3a8a'}; color:#fff; font-size:10px; font-weight:900; padding:3px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.28);">
-                ${dm.claimed ? 'SELESAI &amp; DIKLAIM' : dmReady ? 'SIAP DIKLAIM' : `${Math.min(dm.spins, dmTarget)} / ${dmTarget} SPIN`}
-              </span>
-            </div>
-            <div style="width:100%; height:8px; border-radius:999px; background:rgba(255,255,255,0.12); overflow:hidden;">
-              <div style="width:${dmPct}%; height:100%; background:linear-gradient(90deg,#38bdf8,#facc15); transition:width 0.3s ease;"></div>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <span style="font-size:11.5px; font-weight:800; color:#4ade80;">Hadiah: +${formatRp(dmReward)} Koin Virtual</span>
-              ${dm.claimed
-                ? `<button type="button" class="chip-btn" disabled>Sudah Diklaim Hari Ini</button>`
-                : dmReady
-                  ? `<button type="button" class="btn-gold-submit" id="claimDailyMissionBtn" style="width:auto; min-height:38px; padding:6px 14px; font-size:12px;">KLAIM +${formatRp(dmReward)}</button>`
-                  : `<button type="button" class="chip-btn active" id="playForMissionBtn">${ICONS.play} Mainkan (${Math.max(0, dmTarget - dm.spins)} lagi)</button>`}
-            </div>
-          </div>`;
-
-        renderModalShell(type === 'EVENT' ? ICONS.event : ICONS.promo, type === 'EVENT' ? 'Event & Misi Harian Musim Dingin' : 'Promosi & Misi Harian PG77', dailyMissionHtml + items.map((ev) => {
-          const done = bucket.includes(ev.id);
-          return `<div class="review-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:#fde047;">${escapeHtml(ev.title)}</strong>
-              <button type="button" class="chip-btn${done?'':' active'}" data-evid="${ev.id}" data-rew="${ev.reward}" ${done?'disabled':''}>${done ? 'Sudah Diklaim' : 'Klaim ' + formatRp(ev.reward)}</button>
-            </div>
-            <p style="font-size:12px; color:#cbd5e1;">${escapeHtml(ev.desc)}</p>
-          </div>`;
-        }).join(''));
-
-        const claimDmBtn = $('claimDailyMissionBtn');
-        if (claimDmBtn) {
-          claimDmBtn.onclick = () => {
-            if (dm.spins >= dmTarget && !dm.claimed) {
-              dm.claimed = true;
-              u.balance += dmReward;
-              pushTransaction(u, 'bonus', 'in', 'Hadiah Misi Harian Pemain Aktif', dmReward, 'Diklaim');
-              saveAccounts(); syncLobbyHeader(); openLobbyModal(type);
-              showToast(`Misi Harian selesai! +${formatRp(dmReward)} koin virtual diklaim.`);
-            }
-          };
-        }
-        const playDmBtn = $('playForMissionBtn');
-        if (playDmBtn) {
-          playDmBtn.onclick = () => {
-            closeLobbyModal();
-            launchCloudGame(S.selectedGameId || 3);
-          };
-        }
-
-        $('appModalCard').querySelectorAll('[data-evid]').forEach((b) => {
-          b.onclick = () => {
-            const eid = b.getAttribute('data-evid');
-            const rew = Number(b.getAttribute('data-rew'));
-            if (!bucket.includes(eid)) {
-              bucket.push(eid);
-              u.balance += rew;
-              pushTransaction(u, 'bonus', 'in', `${type} ${eid}`, rew, 'Diklaim');
-              saveAccounts(); syncLobbyHeader(); openLobbyModal(type);
-              showToast(`Klaim berhasil +${formatRp(rew)}!`);
-            }
-          };
-        });
-        return;
-      }
-
-      if (type === 'LIVE_CHAT') {
-        const msgs = (u && u.chat) ? u.chat : [{ sender: 'CS Winter Support', text: 'Halo Pengunjung! Silakan buka Profil untuk mengikat akun E88 agar saldo & game terbuka.', support: true, time: 'Baru saja' }];
-        function paintChat() {
-          renderModalShell(ICONS.chat, 'Live Chat CS Winter 24/7', `
-            <div style="display:flex; flex-direction:column; gap:7px; min-height:180px;">
-              ${msgs.map((m) => `<div class="review-card" style="background:${m.support ? 'rgba(30,58,138,0.65)' : 'rgba(21,128,61,0.45)'};"><strong style="font-size:11.5px; color:#fde047;">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</strong><p style="font-size:12px;">${escapeHtml(m.text)}</p></div>`).join('')}
-            </div>
-            <div style="display:flex; gap:8px;">
-              <input id="chatInp" class="auth-input" placeholder="Ketik pesan ke CS..." />
-              <button type="button" class="btn-gold-submit" id="chatSendBtn" style="width:auto; padding:0 18px;">Kirim</button>
-            </div>
-          `);
-          $('chatSendBtn').onclick = () => {
-            const txt = $('chatInp').value.trim();
-            if (!txt) return;
-            msgs.push({ sender: u ? u.username : 'Pengunjung', text: txt, support: false, time: 'Baru saja' });
-            const reply = txt.toLowerCase().includes('ikat') || txt.toLowerCase().includes('daftar')
-              ? 'Untuk mengikat akun E88, buka tombol Profil di dock bawah lobi lalu isi kata sandi dan PIN 6 digit Anda.'
-              : 'Terima kasih! Tim PG77 Cloud siap membantu kelancaran bermain & transaksi aman E88 Anda.';
-            msgs.push({ sender: 'CS Winter Support', text: reply, support: true, time: 'Baru saja' });
-            if (u) { u.chat = msgs; saveAccounts(); }
-            paintChat();
-          };
-        }
-        paintChat();
-      }
-    }
-
-    // Bind Lobby Top Bar & Dock Listeners
-    $('topProfileBtn').onclick = () => openLobbyModal('PROFIL');
-    $('profilBtn').onclick = () => openLobbyModal('PROFIL');
-    $('quickClaimBtn').onclick = () => openLobbyModal('DEPOSIT');
-    $('depositBtn').onclick = () => openLobbyModal('DEPOSIT');
-    $('withdrawBtn').onclick = () => openLobbyModal('WITHDRAW');
-    $('topTransferBtn').onclick = () => openLobbyModal('TRANSFER');
-    $('openTransactionsBtn').onclick = () => openLobbyModal('TRANSACTIONS');
-    $('topInboxBtn').onclick = () => openLobbyModal('INBOX');
-    $('topEventBtn').onclick = () => openLobbyModal('EVENT');
-    $('promoBtn').onclick = () => openLobbyModal('PROMO');
-    $('liveChatBtn').onclick = () => openLobbyModal('LIVE_CHAT');
-    $('homeDockBtn').onclick = () => {
-      S.selectedCategory = 'populer';
-      $('catTabs').querySelectorAll('.cat-pill').forEach((b) => b.classList.toggle('active', b.getAttribute('data-cat') === 'populer'));
-      renderGames();
-      showToast('Menampilkan Beranda Utama PG77 Cloud.');
-    };
-    $('giftClaimBtn').onclick = () => {
-      const u = currentUser();
-      if (!u) { openLobbyModal('EVENT'); return; }
-      if (u.giftClaimed) { showToast('Hadiah harian musim dingin sudah diklaim.'); return; }
-      u.giftClaimed = true;
-      u.balance += 75000;
-      pushTransaction(u, 'bonus', 'in', 'Hadiah Salju Harian', 75000, 'Diklaim');
-      saveAccounts(); syncLobbyHeader();
-      showToast('Hadiah Harian +Rp 75.000 berhasil diklaim!');
-    };
-    $('logoutBtn').onclick = () => {
-      S.session = { isGuest: true, user: null };
-      showPage('login');
-      showToast('Keluar dari akun. Silakan masuk kembali.');
-    };
-    $('mulaiGameBtn').onclick = () => {
-      if (!isBound()) {
-        showToast('Akun Pengunjung terkunci. Ikat akun di Profil untuk bermain.');
-        openLobbyModal('PROFIL');
-        return;
-      }
-      launchCloudGame(S.selectedGameId || 3);
-    };
-
-    // ==================== GATES OF OLYMPUS 1000 ENGINE ====================
-    const BETS = [200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
-    const OLY_MULTS = [[2,30],[3,22],[4,16],[5,12],[6,8],[8,6],[10,5],[12,3],[15,2.5],[20,2],[25,1.5],[50,0.8],[100,0.3],[250,0.08],[500,0.02]];
-    const OLY_TOTAL_W = OLY_SYMS.reduce((a, x) => a + x.w, 0);
-    const SCPAY = { 4: 3, 5: 5, 6: 100 };
-
-    const OLY = {
-      betIdx: 3,
-      ante: false,
-      turbo: false,
-      auto: false,
-      busy: false,
-      board: [],
-      fs: { active: false, left: 0, mult: 0, total: 0, superMode: false, played: 0 },
-      history: [],
-      swCat: 'populer'
-    };
-
-    const olySleep = (ms) => new Promise((r) => setTimeout(r, OLY.turbo ? ms * 0.42 : ms));
-    const olyBaseBet = () => BETS[OLY.betIdx];
-    const olyTotalBet = () => Math.round(olyBaseBet() * (OLY.ante ? 1.25 : 1));
-    function olyPickMult() {
-      let tot = OLY_MULTS.reduce((a, m) => a + m[1], 0), r = Math.random() * tot;
-      for (const [m, w] of OLY_MULTS) if ((r -= w) < 0) return m;
-      return 2;
-    }
-    function olyRandCell() {
-      const sc = OLY.fs.active ? 0.018 : (OLY.ante ? 0.035 : 0.02);
-      const mc = OLY.fs.active ? (OLY.fs.superMode ? 0.05 : 0.03) : 0.012;
-      const r = Math.random();
-      if (r < sc) return { s: 'S' };
-      if (r < sc + mc) return { s: 'M', m: olyPickMult() };
-      let x = Math.random() * OLY_TOTAL_W;
-      for (let i = 0; i < OLY_SYMS.length; i++) if ((x -= OLY_SYMS[i].w) < 0) return { s: i };
-      return { s: OLY_SYMS.length - 1 };
-    }
-    function olyInitBoardNoWin() {
-      OLY.board = Array.from({ length: 6 }, () => Array.from({ length: 5 }, () => {
-        let c; do { c = olyRandCell(); } while (typeof c.s !== 'number');
-        return { ...c, fresh: true };
-      }));
-    }
-    function olySymHtml(c) {
-      if (c.s === 'S') return OLY_SCATTER_SVG;
-      if (c.s === 'M') return `<div class="oly-orb"><b>x${c.m}</b></div>`;
-      return OLY_SYMS[c.s].svg;
-    }
-    function renderOlyBoard() {
-      const grid = $('olyBoard');
-      if (!grid) return;
-      let html = '';
-      for (let c = 0; c < 6; c++) {
-        for (let r = 0; r < 5; r++) {
-          const cell = OLY.board[c][r];
-          const cls = 'oly-cell' + (cell.fresh ? ' drop' : '') + (cell.win || cell.hl ? ' win' : '') + (cell.pop ? ' pop' : '');
-          const dl = cell.fresh ? ` style="--dl:${((OLY.turbo ? 0.014 : 0.036) * (4 - r) + (OLY.turbo ? 0.018 : 0.05) * c).toFixed(3)}s"` : '';
-          html += `<div class="${cls}"${dl}><div class="oly-sym">${olySymHtml(cell)}</div></div>`;
-        }
-      }
-      grid.innerHTML = html;
-      OLY.board.flat().forEach((x) => { x.fresh = false; });
-    }
-    function olyMsg(text, isWin) {
-      const p = $('olyMsgPill');
-      if (!p) return;
-      p.textContent = text;
-      p.classList.toggle('win', !!isWin);
-    }
-    function updateOlyHud() {
-      const u = currentUser();
-      const bal = u ? u.balance : 0;
-      $('gameHudBalance').textContent = formatRp(bal);
-      $('olyBetTxt').textContent = formatRp(olyTotalBet());
-      $('olyBuyPrice').textContent = formatNum(olyBaseBet() * 100);
-      $('olyAntePrice').textContent = formatNum(Math.round(olyBaseBet() * 1.25));
-      $('olyAnteStateTxt').textContent = OLY.ante ? 'AKTIF' : 'MATI';
-      $('olyAnteDot').classList.toggle('on', OLY.ante);
-      $('olyAutoBtn').classList.toggle('on', OLY.auto);
-      $('olyTurboBtn').classList.toggle('on', OLY.turbo);
-      $('olySpinBtn').classList.toggle('spinning', OLY.busy);
-      $('olySoundBtn').classList.toggle('on', S.olySound);
-      $('olySoundIcon').innerHTML = S.olySound ? ICONS.volOn : ICONS.volOff;
-
-      const fsBadge = $('olyFsBadge');
-      if (OLY.fs.active) {
-        fsBadge.classList.add('show');
-        $('olyFsLeftTxt').textContent = `FREE SPIN: ${OLY.fs.left}`;
-        $('olyFsMultTxt').textContent = `PENGALI x${Math.max(1, OLY.fs.mult)}`;
-        $('olyMultTitle').textContent = 'TOTAL FS';
-        $('olyMultValue').textContent = 'x' + Math.max(1, OLY.fs.mult);
-      } else {
-        fsBadge.classList.remove('show');
-        $('olyMultTitle').textContent = 'ORB s/d';
-        $('olyMultValue').textContent = 'x500';
-      }
-      const curGame = GAMES_CATALOG.find((g) => g.id === S.selectedGameId);
-      $('olyActiveGameSub').textContent = curGame ? curGame.title : 'Cloud Arena';
-      $('olyDrawerTitle').textContent = curGame ? `${curGame.title} • ${curGame.stats.node}` : 'Gates of Olympus 1000';
-    }
-
-    function olyApplyBalance(delta, logTitle) {
-      const u = currentUser();
-      if (!u || !delta) return;
-      u.balance = Math.max(0, Math.round(u.balance + delta));
-      if (logTitle) pushTransaction(u, 'game', delta > 0 ? 'in' : 'out', logTitle, Math.abs(delta), 'Cloud Game');
-      saveAccounts();
-      updateOlyHud();
-      syncLobbyHeader();
-    }
-
-    function olyDetectWins() {
-      const cnt = {};
-      OLY.board.flat().forEach((x) => { if (typeof x.s === 'number') cnt[x.s] = (cnt[x.s] || 0) + 1; });
-      const combos = [];
-      for (const k in cnt) {
-        const n = cnt[k];
-        if (n >= 8) {
-          const tier = n >= 12 ? 2 : n >= 10 ? 1 : 0;
-          combos.push({ sym: Number(k), count: n, pay: OLY_SYMS[k].pay[tier] * olyBaseBet() });
-        }
-      }
-      return combos.sort((a, b) => b.pay - a.pay);
-    }
-
-    async function showOlyBigWin(v) {
-      const x = v / olyBaseBet();
-      $('olyBigTitle').textContent = x >= 100 ? 'SENSATIONAL' : x >= 50 ? 'MEGA WIN' : 'BIG WIN';
-      $('olyBigAmount').textContent = formatRp(v);
-      $('olyBigWin').classList.add('show');
-      OlyAudio.fanfare();
-      await olySleep(1800);
-      $('olyBigWin').classList.remove('show');
-    }
-
-    function olyConfirmOverlay(title, descHtml, buttons) {
-      return new Promise((res) => {
-        renderModalShell(ICONS.bolt, title, `
-          <p style="font-size:13px; color:#e2e8f0; line-height:1.45;">${descHtml}</p>
-          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;" id="olyPromptBtns"></div>
-        `);
-        const host = $('olyPromptBtns');
-        buttons.forEach(([label, val, gold]) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = gold ? 'btn-gold-submit' : 'chip-btn';
-          b.style.width = 'auto';
-          b.style.padding = '8px 18px';
-          b.textContent = label;
-          b.onclick = () => { closeLobbyModal(); res(val); };
-          host.appendChild(b);
-        });
-      });
-    }
-
-    async function spinOly() {
-      const u = currentUser();
-      if (!u || OLY.busy || S.currentView !== 'game') return;
-      const free = OLY.fs.active;
-      const cost = free ? 0 : olyTotalBet();
-      if (!free && cost > u.balance) {
-        olyMsg('SALDO KREDIT KURANG', false);
-        OLY.auto = false;
-        updateOlyHud();
-        return;
-      }
-
-      OLY.busy = true;
-      if (free) { OLY.fs.left--; OLY.fs.played++; }
-      else olyApplyBalance(-cost);
-      const dmProg = getDailyMission(u);
-      dmProg.spins += 1;
-      saveAccounts();
-      syncLobbyHeader();
-      if (dmProg.spins === 3 && !dmProg.claimed) {
-        showToast('Misi Harian Selesai! Buka Event di lobi untuk klaim +Rp 150.000.');
-      }
-      updateOlyHud();
-      OlyAudio.spin();
-      olyMsg(free ? `FREE SPIN ${OLY.fs.played}` : 'SEMOGA BERUNTUNG', false);
-
-      OLY.board = Array.from({ length: 6 }, () => Array.from({ length: 5 }, () => ({ ...olyRandCell(), fresh: true })));
-      renderOlyBoard();
-      await olySleep(650);
-
-      let win = 0;
-      const allCombos = [];
-      while (true) {
-        const combos = olyDetectWins();
-        if (!combos.length) break;
-        allCombos.push(...combos);
-        const step = combos.reduce((a, c) => a + c.pay, 0);
-        const winIds = combos.map((c) => c.sym);
-        win += step;
-        OLY.board.flat().forEach((x) => { if (winIds.includes(x.s)) x.win = true; });
-        renderOlyBoard();
-        OlyAudio.win();
-        olyMsg('MENANG ' + formatRp(win), true);
-        await olySleep(820);
-
-        OLY.board.flat().forEach((x) => { if (x.win) { x.win = false; x.pop = true; } });
-        renderOlyBoard();
-        OlyAudio.pop();
-        await olySleep(250);
-
-        for (let c = 0; c < 6; c++) {
-          const keep = [];
-          OLY.board[c].forEach((x, r) => { if (!x.pop) { x._r = r; keep.push(x); } });
-          const add = Array.from({ length: 5 - keep.length }, () => ({ ...olyRandCell(), fresh: true }));
-          OLY.board[c] = [...add, ...keep];
-          OLY.board[c].forEach((x, r) => { if (x._r !== undefined && x._r !== r) x.fresh = true; delete x._r; });
-        }
-        renderOlyBoard();
-        await olySleep(540);
-      }
-
-      let spinMult = 0;
-      const ms = OLY.board.flat().filter((x) => x.s === 'M');
-      if (win > 0 && ms.length) {
-        const sum = ms.reduce((a, x) => a + x.m, 0);
-        ms.forEach((x) => { x.hl = true; });
-        renderOlyBoard();
-        OlyAudio.orb();
-        spinMult = free ? (OLY.fs.mult += sum) : sum;
-        olyMsg(`PENGALI x${spinMult} = ${formatRp(win * spinMult)}`, true);
-        updateOlyHud();
-        await olySleep(950);
-        ms.forEach((x) => { x.hl = false; });
-        renderOlyBoard();
-      }
-
-      const scat = OLY.board.flat().filter((x) => x.s === 'S').length;
-      const scatPay = scat >= 4 ? SCPAY[Math.min(scat, 6)] * olyBaseBet() : 0;
-      const finalWin = Math.round(win * (win > 0 && spinMult > 0 ? spinMult : 1) + scatPay);
-      if (finalWin > 0) {
-        olyApplyBalance(finalWin, finalWin >= olyBaseBet() * 10 ? `Menang Olympus (${allCombos.length} kombo)` : null);
-      }
-      OLY.history.unshift({ t: new Date().toLocaleTimeString('id-ID'), cost, win: finalWin, free });
-      OLY.history = OLY.history.slice(0, 20);
-
-      if (OLY.fs.active) OLY.fs.total += finalWin;
-      if (finalWin > 0) {
-        olyMsg('MENANG ' + formatRp(finalWin), true);
-        if (finalWin >= olyBaseBet() * 20) await showOlyBigWin(finalWin);
-      } else {
-        olyMsg(free ? `FREE SPIN ${OLY.fs.played}` : 'TAHAN SPASI UNTUK SPIN TURBO', false);
-      }
-      updateOlyHud();
-
-      if (!free && scat >= 4) {
-        OLY.board.flat().forEach((x) => { if (x.s === 'S') x.hl = true; });
-        renderOlyBoard();
-        await olySleep(800);
-        OLY.fs = { active: true, left: 15, mult: 0, total: 0, superMode: false, played: 0 };
-        updateOlyHud();
-        await olyConfirmOverlay('SELAMAT! 15 FREE SPIN', 'Kamu mendapatkan <b>4+ SCATTER</b>. Pengganda Orb akan dijumlahkan sepanjang putaran gratis!', [['MULAI', true, true]]);
-      } else if (free && scat >= 3) {
-        OLY.fs.left += 5;
-        updateOlyHud();
-        await olyConfirmOverlay('+5 FREE SPIN!', 'Kamu mendapatkan 3+ Scatter tambahan.', [['LANJUT', true, true]]);
-      }
-
-      OLY.busy = false;
-      if (OLY.fs.active) {
-        if (OLY.fs.left > 0) {
-          updateOlyHud();
-          await olySleep(620);
-          return spinOly();
-        }
-        const tot = OLY.fs.total;
-        OLY.fs.active = false;
-        updateOlyHud();
-        await olyConfirmOverlay('FREE SPIN SELESAI', `Total kemenangan ronde gratis: <b style="color:#fde047;">${formatRp(tot)}</b>`, [['KUMPULKAN', true, true]]);
-      }
-      updateOlyHud();
-      if (OLY.auto && !OLY.fs.active && S.currentView === 'game') {
-        await olySleep(420);
-        if (OLY.auto && !OLY.busy && S.currentView === 'game') spinOly();
-      }
-    }
-
-    function launchCloudGame(gameId) {
-      if (!isBound()) { showToast('Akun harus terikat untuk masuk game.'); return; }
-      S.selectedGameId = gameId;
-      const g = GAMES_CATALOG.find((x) => x.id === gameId);
-      $('cloudBootTitle').textContent = 'Memuat ' + (g ? g.title : 'Cloud Stream') + '...';
-      $('cloudBootOverlay').classList.add('show');
-      showPage('game');
-      olyInitBoardNoWin();
-      renderOlyBoard();
-      updateOlyHud();
-      renderOlyDrawer();
-      setTimeout(() => { $('cloudBootOverlay').classList.remove('show'); }, 450);
-    }
-
-    function renderOlyDrawer() {
-      const box = $('olyDrawerGames');
-      if (!box) return;
-      const list = getFilteredGames(OLY.swCat);
-      box.innerHTML = list.map((g) => `
-        <button type="button" class="oly-drawer-card${g.id === S.selectedGameId ? ' current' : ''}" data-dgid="${g.id}">
-          <img src="${escapeHtml(g.img)}" data-fallback="${escapeHtml(g.fallback)}" alt="${escapeHtml(g.title)}" />
-          <div style="min-width:0;">
-            <div style="font-size:11px; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(g.cardTitle)}</div>
-            <div style="font-size:9.5px; color:#fde047;">${escapeHtml(g.provider)}</div>
-          </div>
-        </button>`).join('');
-      box.querySelectorAll('img').forEach((im) => {
-        im.onerror = function () { if (this.src !== im.dataset.fallback) this.src = im.dataset.fallback; };
-      });
-      box.querySelectorAll('.oly-drawer-card').forEach((c) => {
-        c.onclick = () => {
-          $('olySwitcherDrawer').classList.remove('open');
-          launchCloudGame(Number(c.getAttribute('data-dgid')));
-        };
-      });
-    }
-
-    // Bind Olympus Controls
-    $('olySpinBtn').onclick = () => { if (OLY.auto) { OLY.auto = false; updateOlyHud(); } else spinOly(); };
-    $('olyAutoBtn').onclick = () => { OLY.auto = !OLY.auto; updateOlyHud(); if (OLY.auto && !OLY.busy && !OLY.fs.active) spinOly(); };
-    $('olyBetMinusBtn').onclick = () => { if (!OLY.busy && !OLY.fs.active && OLY.betIdx > 0) { OLY.betIdx--; updateOlyHud(); } };
-    $('olyBetPlusBtn').onclick = () => { if (!OLY.busy && !OLY.fs.active && OLY.betIdx < BETS.length - 1) { OLY.betIdx++; updateOlyHud(); } };
-    $('olyTurboBtn').onclick = () => { OLY.turbo = !OLY.turbo; updateOlyHud(); };
-    $('olySoundBtn').onclick = () => { S.olySound = !S.olySound; updateOlyHud(); };
-    $('olyAnteBtn').onclick = () => { if (!OLY.busy && !OLY.fs.active) { OLY.ante = !OLY.ante; updateOlyHud(); } };
-
-    $('olyBuyBtn').onclick = async () => {
-      if (OLY.busy || OLY.fs.active) return;
-      const u = currentUser();
-      const c100 = olyBaseBet() * 100, c500 = olyBaseBet() * 500;
-      const choice = await olyConfirmOverlay(
-        'BELI FITUR FREE SPIN (15 PUTARAN)',
-        `Pilih mode fitur bonus untuk taruhan dasar <b>${formatRp(olyBaseBet())}</b>:<br>• Free Spin Standar (100x): <b>${formatRp(c100)}</b><br>• Super Scatter (500x - Orb Sering Muncul): <b>${formatRp(c500)}</b>`,
-        [['BATAL', null, false], ['BELI 100x', 'std', true], ['SUPER 500x', 'super', true]]
-      );
-      if (!choice) return;
-      const cost = choice === 'super' ? c500 : c100;
-      if (!u || cost > u.balance) { showToast('Saldo kredit tidak mencukupi untuk membeli fitur.'); return; }
-      OLY.auto = false;
-      olyApplyBalance(-cost, choice === 'super' ? 'Beli Fitur Super 500x' : 'Beli Fitur 100x');
-      OLY.fs = { active: true, left: 15, mult: 0, total: 0, superMode: choice === 'super', played: 0 };
-      updateOlyHud();
-      spinOly();
-    };
-
-    $('olyInfoBtn').onclick = () => {
-      const bb = olyBaseBet();
-      const payRows = OLY_SYMS.map((s) => `
-        <div class="info-row">
-          <span style="display:flex; align-items:center; gap:8px;"><span style="width:28px; height:28px; display:inline-block;">${s.svg}</span>${s.n}</span>
-          <span>8-9: ${formatRp(s.pay[0]*bb)} | 10-11: ${formatRp(s.pay[1]*bb)} | 12+: ${formatRp(s.pay[2]*bb)}</span>
-        </div>`).join('');
-      const histRows = OLY.history.length
-        ? OLY.history.map((h) => `<div class="info-row"><span>${h.t} (${h.free ? 'FREE' : formatRp(h.cost)})</span><span style="color:${h.win>0?'#4ade80':'#cbd5e1'};">${formatRp(h.win)}</span></div>`).join('')
-        : '<p style="font-size:12px; color:#94a3b8;">Belum ada riwayat putaran sesi ini.</p>';
-      renderModalShell(ICONS.bolt, 'Tabel Pembayaran & Riwayat Olympus', `
-        <p style="font-size:12px; color:#bae6fd;">Simbol dibayar di mana saja di layar (minimal 8 simbol sama). 4+ Scatter = 15 Free Spin.</p>
-        ${payRows}
-        <strong style="font-size:12.5px; color:#fde047; margin-top:4px;">Riwayat Putaran Terakhir</strong>
-        ${histRows}
-      `);
-    };
-
-    $('olySettingsBtn').onclick = () => { renderOlyDrawer(); $('olySwitcherDrawer').classList.toggle('open'); };
-    $('olyCloseDrawerBtn').onclick = () => $('olySwitcherDrawer').classList.remove('open');
-    $('olyDrawerCats').querySelectorAll('.chip-btn').forEach((b) => {
-      b.onclick = () => {
-        OLY.swCat = b.getAttribute('data-sw-cat');
-        $('olyDrawerCats').querySelectorAll('.chip-btn').forEach((x) => x.classList.toggle('active', x === b));
-        renderOlyDrawer();
-      };
-    });
-    $('olyPrevGameBtn').onclick = () => {
-      const idx = GAMES_CATALOG.findIndex((g) => g.id === S.selectedGameId);
-      const prev = GAMES_CATALOG[(idx - 1 + GAMES_CATALOG.length) % GAMES_CATALOG.length];
-      launchCloudGame(prev.id);
-    };
-    $('olyNextGameBtn').onclick = () => {
-      const idx = GAMES_CATALOG.findIndex((g) => g.id === S.selectedGameId);
-      const next = GAMES_CATALOG[(idx + 1) % GAMES_CATALOG.length];
-      launchCloudGame(next.id);
-    };
-    $('olyDetailInGameBtn').onclick = () => {
-      $('olySwitcherDrawer').classList.remove('open');
-      const g = GAMES_CATALOG.find((x) => x.id === S.selectedGameId);
-      if (g) openGameDetail(g);
-    };
-    $('olyExitLobbyBtn').onclick = () => {
-      OLY.auto = false;
-      $('olySwitcherDrawer').classList.remove('open');
-      showPage('lobby');
-    };
-    $('olyExitLoginBtn').onclick = () => {
-      OLY.auto = false;
-      $('olySwitcherDrawer').classList.remove('open');
-      S.session = { isGuest: true, user: null };
-      showPage('login');
-    };
-
-    document.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && S.currentView === 'game' && !$('appModalOverlay').classList.contains('active') && !$('gameDetailOverlay').classList.contains('active')) {
-        e.preventDefault();
-        if (!e.repeat && !OLY.busy) spinOly();
-      }
+    btnInstall.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnInstall.classList.add('hidden');
     });
 
-    // ==================== ATMOSPHERIC SNOWFALL ANIMATION ====================
-    function initSnowfall() {
-      const canvas = $('snowCanvas');
-      if (!canvas || !canvas.getContext) return;
-      const ctx = canvas.getContext('2d');
-      let W = 0, H = 0;
-      function resize() {
-        W = canvas.width = window.innerWidth;
-        H = canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      const flakes = Array.from({ length: 58 }, (_, i) => ({
-        x: Math.random() * (W || 1200),
-        y: Math.random() * (H || 700),
-        r: i % 5 === 0 ? 4.5 + Math.random() * 3.5 : 1.4 + Math.random() * 2.8,
-        vy: 0.45 + Math.random() * 1.1,
-        vx: (Math.random() - 0.5) * 0.45,
-        phase: Math.random() * Math.PI * 2,
-        rot: Math.random() * Math.PI,
-        rotSpd: (Math.random() - 0.5) * 0.015,
-        crystal: i % 5 === 0,
-        alpha: 0.35 + Math.random() * 0.55
-      }));
-
-      function drawCrystal(x, y, r, rot, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot);
-        ctx.strokeStyle = `rgba(224, 242, 254, ${alpha})`;
-        ctx.lineWidth = 1.15;
-        ctx.beginPath();
-        for (let a = 0; a < 6; a++) {
-          const ang = (Math.PI / 3) * a;
-          ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
-        }
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, W, H);
-        if (S.currentView === 'lobby' || S.currentView === 'login') {
-          for (const f of flakes) {
-            f.phase += 0.016;
-            f.y += f.vy;
-            f.x += f.vx + Math.sin(f.phase) * 0.32;
-            f.rot += f.rotSpd;
-            if (f.y > H + 12) { f.y = -12; f.x = Math.random() * W; }
-            if (f.x > W + 12) f.x = -12;
-            if (f.x < -12) f.x = W + 12;
-
-            if (f.crystal) {
-              drawCrystal(f.x, f.y, f.r, f.rot, f.alpha);
-            } else {
-              ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-              ctx.beginPath();
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    // ==================== DAILY MISSION & ANDROID BACK HOOK ====================
-    function todayKey() {
-      return new Date().toISOString().slice(0, 10);
-    }
-    function getDailyMission(u) {
-      const t = todayKey();
-      if (!u.dailyMission || u.dailyMission.date !== t) {
-        u.dailyMission = { date: t, spins: 0, claimed: false };
-      }
-      return u.dailyMission;
-    }
-    function isDailyMissionClaimable(u) {
-      if (!u) return false;
-      const dm = getDailyMission(u);
-      return dm.spins >= 3 && !dm.claimed;
-    }
-
-    window.handleAndroidBack = function () {
-      if ($('appModalOverlay').classList.contains('active')) { closeLobbyModal(); return true; }
-      if ($('gameDetailOverlay').classList.contains('active')) { $('gameDetailOverlay').classList.remove('active'); return true; }
-      if ($('olySwitcherDrawer').classList.contains('open')) { $('olySwitcherDrawer').classList.remove('open'); return true; }
-      if (S.currentView === 'game') { OLY.auto = false; showPage('lobby'); return true; }
-      return false;
-    };
-
-    // ==================== BOOTSTRAP ====================
-    hydrateIcons(document);
-    initSnowfall();
-    ensureRecipientDirectory().then(() => {
-      showPage('login');
+    // Toggle Password
+    const passInput = document.getElementById('password');
+    document.getElementById('togglePass').addEventListener('click', () => {
+      passInput.type = passInput.type === 'password' ? 'text' : 'password';
     });
-  })();
+
+    // Guest & Login
+    document.getElementById('btnGuest').addEventListener('click', () => {
+      lobbyGreeting.textContent = 'Lobi Pengunjung';
+      lobbySaldo.textContent = 'Saldo: Rp 0';
+      authStage.classList.add('hidden');
+      lobbyView.classList.remove('hidden');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim() || 'Akun Terikat';
+      lobbyGreeting.textContent = `Lobi · ${user}`;
+      lobbySaldo.textContent = 'Saldo: Akses Penuh';
+      authStage.classList.add('hidden');
+      lobbyView.classList.remove('hidden');
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      lobbyView.classList.add('hidden');
+      authStage.classList.remove('hidden');
+    });
+
+    // Registrasi Service Worker (syarat PWA agar bisa diinstal tanpa address bar)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
