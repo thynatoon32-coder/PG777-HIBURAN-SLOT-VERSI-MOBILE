@@ -1,404 +1,902 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>PG777 Slot</title>
-
-  <!-- PWA & Fullscreen Meta -->
-  <meta name="theme-color" content="#09182b">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="PG777">
-  <link rel="manifest" href="./manifest.json">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PG777 Cloud — Lobby Musim Dingin &amp; Gates of Olympus 1000</title>
   <style>
     :root {
-      --bg-dark: #09182b;
-      --panel-bg: rgba(13, 33, 58, 0.92);
-      --gold: #f7c948;
-      --gold-dark: #d99b16;
-      --blue-btn: #2f7cf6;
-      --green-badge: #12805c;
-      --text-main: #ffffff;
-      --text-muted: #b9c9de;
+      --bg-login-image: url('https://ik.imagekit.io/lljy9te3w/download_zOdQUeQqa.png');
+      --bg-lobby-image: url('https://ik.imagekit.io/lljy9te3w/download(1)_VBLBPHxzd.png');
+      --gold-1: #fff6b8;
+      --gold-2: #facc15;
+      --gold-3: #d97706;
+      --navy-dark: #071426;
+      --panel-navy: #0f294a;
+      --panel-dark: #08172b;
+      --cyan-glow: #38bdf8;
+      --cyan-light: #bae6fd;
+      --emerald: #22c55e;
+      --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
+    body {
+      min-height: 100dvh;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at 25% 30%, #1d4670 0%, #0a1b30 65%, #06101d 100%);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #ffffff;
+      user-select: none;
+      background: radial-gradient(circle at 50% 20%, #0d2b57 0%, #061327 70%, #030914 100%);
     }
 
-    .rotate-hint {
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    .svg-ic { width: 1em; height: 1em; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    .snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    .portrait-guard {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(6, 16, 29, 0.96);
+      z-index: 200;
+      background: radial-gradient(circle at center, #0e2a54 0%, #050f21 100%);
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
-      font-size: 15px;
-      color: var(--gold);
+      gap: 14px;
     }
-
-    @media (orientation: portrait) and (max-width: 900px) {
-      .rotate-hint.show {
-        display: flex;
-      }
-    }
-
-    .stage {
-      width: 100vw;
-      height: 100dvh;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      padding-inline: clamp(16px, 4vw, 48px);
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 20px;
-      align-items: center;
-      position: relative;
-    }
-
-    .brand-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .logo-box {
-      background: linear-gradient(180deg, #ffdf6b 0%, #e09915 100%);
-      border: 3px solid #fff3b0;
-      border-radius: 18px;
-      padding: 12px 28px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .logo-title {
-      font-size: clamp(32px, 6vw, 56px);
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #5b1808;
-      line-height: 1;
-    }
-
-    .logo-sub {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      color: #fff;
-      background: #8c240e;
-      border-radius: 8px;
-      padding: 3px 10px;
-      margin-top: 6px;
-      display: inline-block;
-    }
-
-    .badge {
-      background: var(--green-badge);
-      border: 1px solid #2cc48d;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .desc {
-      max-width: 420px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .btn-guest {
-      width: min(380px, 100%);
-      padding: 13px 18px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #4b94ff 0%, var(--blue-btn) 100%);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(47, 124, 246, 0.35);
-    }
-
-    .login-card {
-      background: var(--panel-bg);
-      border: 2px solid var(--gold);
+    .portrait-card {
+      max-width: 340px;
+      background: linear-gradient(180deg, #0f294a 0%, #08172b 100%);
+      border: 2.5px solid var(--gold-2);
       border-radius: 20px;
-      padding: 20px 22px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    .login-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-      margin: 0 0 4px;
-    }
-
-    label {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
       align-items: center;
+      gap: 10px;
+    }
+    @media (orientation: portrait) and (max-width: 900px) {
+      .portrait-guard { display: flex; }
     }
 
-    input {
+    .page-view {
+      display: none;
       width: 100%;
-      padding: 11px 42px 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(6, 17, 32, 0.85);
-      color: #fff;
-      font-size: 14px;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-view.active-view { display: flex; }
+
+    /* ================= VIEW 1: LOGIN ================= */
+    #loginView {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(180deg, rgba(6, 18, 40, 0.25) 0%, rgba(5, 14, 30, 0.48) 100%),
+        var(--bg-login-image),
+        radial-gradient(circle at 50% 25%, #1d4ed8 0%, #081a38 65%, #040b18 100%);
+      background-size: cover;
+      background-position: center;
+      padding: 10px 18px 14px;
+    }
+    .login-center-stack {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-emblem {
+      width: min(335px, 78vw);
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+      animation: floatLogo 3.6s ease-in-out infinite;
+    }
+    @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+    .login-frost-card {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(22, 58, 108, 0.72) 0%, rgba(11, 30, 62, 0.86) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid rgba(186, 230, 253, 0.85);
+      box-shadow: inset 0 0 0 2px rgba(15, 38, 74, 0.65), 0 18px 40px rgba(0, 0, 0, 0.62);
+      border-radius: 18px;
+      padding: 22px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .login-pill-header {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1d4e89 0%, #0f294a 100%);
+      border: 2px solid #fde047;
+      color: #fde047;
+      font-size: 12.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+    .form-group label { font-size: 10.5px; font-weight: 800; color: #e0f2fe; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-lead-icon { position: absolute; left: 11px; color: #93c5fd; display: grid; place-items: center; pointer-events: none; }
+    .auth-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 12px 7px 34px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(147, 197, 253, 0.48);
+      background: rgba(7, 18, 38, 0.88);
+      color: #ffffff;
+      font-size: 12.5px;
       outline: none;
     }
-
-    input:focus {
-      border-color: var(--gold);
-    }
-
-    .toggle-pass {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: 0;
-      color: var(--text-muted);
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .btn-login {
-      margin-top: 4px;
+    .auth-input:focus { border-color: #fde047; }
+    .input-eye-btn { position: absolute; right: 4px; min-width: 34px; min-height: 34px; display: grid; place-items: center; color: var(--cyan-light); }
+    .btn-gold-submit {
       width: 100%;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #261600;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin: 2px 0 0;
-    }
-
-    .top-actions {
-      position: fixed;
-      top: max(10px, env(safe-area-inset-top));
-      right: max(12px, env(safe-area-inset-right));
-      z-index: 30;
-      display: flex;
-      gap: 8px;
-    }
-
-    .chip-btn {
-      padding: 7px 12px;
+      min-height: 40px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(9, 24, 43, 0.82);
-      color: #fff;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(120, 53, 15, 0.85);
+      background: linear-gradient(180deg, #fde047 0%, #eab308 48%, #b45309 100%);
+      border: 2px solid #fef9c3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-guest-entry {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 55%, #0f766e 100%);
+      border: 1.5px solid #99f6e4;
+      color: #ffffff;
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
+    .login-card-links { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .login-text-link { font-size: 10.5px; font-weight: 800; color: #e0f2fe; text-decoration: underline; }
+    .login-footer-nav { position: relative; z-index: 2; margin-top: 10px; display: flex; gap: 20px; flex-wrap: wrap; }
+    .login-footer-btn { font-size: 11px; font-weight: 900; color: #1e293b; text-shadow: 0 1px 0 rgba(255,255,255,0.85), 0 0 8px rgba(255,255,255,0.9); }
+    .security-error { display: none; background: rgba(127, 29, 29, 0.9); border: 1px solid #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 7px 10px; border-radius: 9px; }
 
-    .hidden {
-      display: none !important;
+    /* ================= VIEW 2: LOBBY ================= */
+    #lobbyView {
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(180deg, rgba(6, 18, 40, 0.22) 0%, rgba(6, 18, 40, 0.42) 100%),
+        var(--bg-lobby-image),
+        linear-gradient(180deg, #102e5e 0%, #091d40 60%, #050f24 100%);
+      background-size: cover;
+      background-position: center;
     }
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 18px 4px;
+    }
+    .top-left-capsules { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .profile-capsule, .balance-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      background: linear-gradient(180deg, rgba(16, 48, 86, 0.9) 0%, rgba(8, 25, 52, 0.94) 100%);
+      border: 2px solid var(--gold-2);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .avatar-circle { width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fde047, #d97706); border: 2px solid #fffbeb; display: grid; place-items: center; color: #451a03; }
+    .profile-name { display: block; font-size: 13px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .profile-id { display: block; font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
+    .profile-id.guest-warn { color: #fde047; }
+    .coin-badge { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fef08a, #eab308); border: 2px solid #92400e; color: #78350f; font-weight: 900; font-size: 13px; display: grid; place-items: center; }
+    .balance-value { font-size: 14.5px; font-weight: 900; color: #fff; }
+    .btn-plus-inner { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #dcfce7; background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff; font-size: 17px; font-weight: 900; display: grid; place-items: center; }
 
-    .lobby {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      background: #081526;
+    /* ================= TOP-RIGHT-ACTIONS (VERSI TERBARU) ================= */
+    .top-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .top-act-btn {
+      position: relative;
+      min-width: 60px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      background: rgba(8, 36, 92, 0.58);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .top-act-btn:hover {
+      background: rgba(29, 78, 216, 0.78);
+      border-color: #bae6fd;
+      transform: translateY(-2px);
+    }
+    .top-act-btn svg { width: 18px; height: 18px; display: block; }
+    .notif-dot {
+      position: absolute;
+      top: -5px;
+      right: 3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      border: 1.5px solid #ffffff;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .notif-dot.hidden { display: none; }
+
+    .category-bar { position: relative; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 2px 18px 6px; }
+    .cat-pill {
+      min-height: 36px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 2px solid #93c5fd;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-pill.active { background: linear-gradient(180deg, #fef08a 0%, #eab308 100%); border-color: #fff; color: #1e1b4b; }
+    .cloud-banner-badge { margin-left: auto; padding: 5px 12px; border-radius: 999px; background: rgba(8, 25, 52, 0.9); border: 1.5px solid var(--cyan-glow); color: #7dd3fc; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+
+    .main-stage { position: relative; z-index: 5; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; padding: 4px 18px; gap: 14px; }
+    .santa-character { width: clamp(135px, 21vw, 250px); height: 100%; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+    .santa-character img { width: 100%; max-height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.55)); }
+    .catalog-grid { flex: 1; max-width: 960px; max-height: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-content: center; }
+    .game-card { position: relative; aspect-ratio: 1 / 0.94; border-radius: 14px; border: 2.5px solid #fde047; background: #0f172a; overflow: hidden; cursor: pointer; box-shadow: 0 8px 16px rgba(0,0,0,0.45); transition: transform 0.16s ease; }
+    .game-card:hover { transform: translateY(-3px) scale(1.025); border-color: #fff; }
+    .game-card.selected { outline: 3px solid var(--cyan-glow); }
+    .game-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-ribbon-top { position: absolute; top: 0; left: 0; z-index: 2; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-bottom-right-radius: 9px; }
+    .card-ribbon-top.new { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #1e1b4b; }
+    .card-cloud-tag { position: absolute; top: 5px; right: 5px; z-index: 2; background: rgba(2,132,199,0.92); border: 1px solid #bae6fd; color: #fff; font-size: 8.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px; }
+    .card-caption-overlay { position: absolute; inset: auto 0 0 0; background: linear-gradient(180deg, transparent 0%, rgba(4,9,20,0.92) 72%); padding: 14px 5px 5px; text-align: center; }
+    .card-game-title { font-size: 10.5px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-game-prov { font-size: 8.5px; font-weight: 800; color: #fde047; }
+
+    .bottom-dock { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 18px 8px; }
+    .dock-blue-pill { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%); border: 2.5px solid #60a5fa; border-radius: 999px; padding: 5px 20px 5px 7px; }
+    .dock-left-group { display: flex; align-items: center; gap: 8px; }
+    .btn-live-chat { min-height: 40px; padding: 7px 16px; border-radius: 999px; border: 2px solid #fef9c3; background: linear-gradient(180deg, #fde047, #eab308); color: #1e1b4b; font-size: 12.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-promosi { min-height: 40px; padding: 7px 15px; border-radius: 999px; border: 2px solid #93c5fd; background: linear-gradient(180deg, #2563eb, #1d4ed8); color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+    .dock-center-nav { display: flex; align-items: center; gap: 20px; }
+    .dock-nav-item { min-width: 48px; min-height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 800; }
+    .dock-nav-item.active { color: #7dd3fc; }
+    .btn-mulai-game { min-height: 48px; padding: 8px 22px; border-radius: 999px; border: 3px solid #fef9c3; background: linear-gradient(180deg, #fef08a, #f59e0b); color: #1e1b4b; display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .btn-mulai-game.locked { background: linear-gradient(180deg, #64748b, #334155); border-color: #cbd5e1; color: #fff; }
+    .mulai-text-stack { display: flex; flex-direction: column; line-height: 1.05; font-size: 14px; font-weight: 900; text-align: left; }
+
+    /* ================= MODALS ================= */
+    .modal-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(4, 13, 30, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-overlay.active { display: flex; }
+    .modal-card { width: min(680px, 94vw); max-height: 90dvh; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--panel-navy), var(--panel-dark)); border: 2.5px solid var(--gold-2); border-radius: 20px; padding: 16px 18px; overflow: hidden; }
+    .detail-card { width: min(1000px, 95vw); max-height: 90dvh; background: linear-gradient(180deg, var(--panel-navy), var(--panel-dark)); border: 2.5px solid var(--gold-2); border-radius: 22px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid rgba(250, 204, 21, 0.25); }
+    .modal-title { font-size: 16px; font-weight: 900; color: #fde047; display: flex; align-items: center; gap: 8px; }
+    .btn-close { min-width: 36px; min-height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.12); font-size: 18px; font-weight: 900; }
+    .modal-body-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+    .detail-body-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; overflow-y: auto; }
+    .detail-col { background: rgba(8,20,42,0.72); border: 1px solid rgba(147,197,253,0.22); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .detail-banner { position: relative; height: 120px; border-radius: 14px; overflow: hidden; border: 2px solid #fde047; }
+    .detail-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .fav-heart-btn { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border-radius: 50%; background: rgba(8,23,43,0.85); border: 1px solid #fff; display: grid; place-items: center; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-tile { background: rgba(15,23,42,0.85); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 8px 10px; }
+    .stat-tile small { display: block; font-size: 10px; color: #93c5fd; }
+    .review-card { background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.22); border-radius: 12px; padding: 9px 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { min-height: 34px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.45); background: rgba(30,58,138,0.55); color: #fde047; font-size: 11.5px; font-weight: 800; }
+    .chip-btn.active { background: #eab308; color: #1e1b4b; border-color: #fff; }
+    .info-row { display: flex; justify-content: space-between; align-items: center; background: #0a1b33; border: 1px solid rgba(147,197,253,0.25); border-radius: 10px; padding: 9px 12px; font-size: 12px; }
+    .notice-banner { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; }
+    .notice-warn { background: rgba(69,26,3,0.88); border: 1px solid var(--gold-2); color: #fde047; }
+    .notice-ok { background: rgba(6,78,59,0.72); border: 1px solid var(--emerald); color: #fff; }
+    .switch-pill { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #475569; border: 1.5px solid rgba(255,255,255,0.45); }
+    .switch-pill.on { background: #16a34a; }
+    .switch-knob { position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
+    .switch-pill.on .switch-knob { transform: translateX(20px); }
+
+    /* ================= VIEW 3: OLYMPUS GAME ================= */
+    #gameView { flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 50% 15%, #5b78c7, #1d2852 80%, #101633); }
+    .olympus-stage-row { flex: 1; min-height: 0; display: grid; grid-template-columns: 160px 1fr 160px; gap: 12px; padding: 10px 16px; align-items: center; }
+    .oly-left-col { display: flex; flex-direction: column; gap: 8px; }
+    .oly-gold-card { border-radius: 13px; padding: 3px; background: linear-gradient(180deg, #fffbe0, #ffdc60, #b36300); }
+    .oly-gold-card-in { border-radius: 10px; padding: 8px; background: #0f294a; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .oly-board-grid { width: 100%; max-width: 640px; aspect-ratio: 6 / 5; max-height: 100%; margin: auto; border-radius: 12px; border: 4px solid #facc15; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); background: #6b0f16; overflow: hidden; }
+    .oly-cell { display: grid; place-items: center; border: 1px solid rgba(255,200,90,0.16); }
+    .oly-sym { width: 84%; height: 84%; display: grid; place-items: center; }
+    .oly-sym svg { width: 100%; height: 100%; }
+    .oly-cell.win { background: rgba(250,204,21,0.45); }
+    .oly-orb { width: 84%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff, #c03ee0, #2a0450); border: 2px solid #ffd54a; color: #fde047; font-size: 12px; font-weight: 900; }
+    .oly-bottom-bar { height: 60px; background: linear-gradient(180deg, #7a1a0a, #3a0703); border-top: 2px solid #ffc93a; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .oly-circ-btn { width: 38px; height: 38px; border-radius: 50%; background: #1e293b; border: 2px solid #e9e9e9; color: #fff; font-weight: 900; display: grid; place-items: center; }
+    .oly-circ-btn.on { background: #b45309; border-color: #fde047; }
+    .oly-capsule { padding: 4px 10px; border-radius: 10px; background: #1e0302; border: 1.5px solid #ffc93a; }
+    .oly-capsule small { display: block; font-size: 8.5px; color: #ffcc33; }
+    .oly-msg-pill { padding: 5px 14px; border-radius: 999px; background: #28051a; border: 1.5px solid #ffc93a; font-size: 11px; font-weight: 900; }
+    .oly-msg-pill.win { color: #fde047; }
+    .oly-spin-btn { width: 50px; height: 50px; border-radius: 50%; background: #111; border: 3px solid #ffc93a; color: #fff; display: grid; place-items: center; }
+    .oly-switcher-drawer { position: fixed; top: 0; left: 0; right: 0; z-index: 70; background: rgba(8,23,43,0.97); border-bottom: 2px solid var(--cyan-glow); padding: 10px 14px; display: none; flex-direction: column; gap: 8px; }
+    .oly-switcher-drawer.open { display: flex; }
+    .cloud-boot { position: fixed; inset: 0; z-index: 75; background: rgba(5,11,22,0.94); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .cloud-boot.show { display: flex; }
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120; background: rgba(9,25,52,0.96); border: 2px solid var(--gold-2); color: #fef08a; padding: 8px 18px; border-radius: 999px; font-size: 12px; font-weight: 800; display: none; }
+
+    @media (max-width: 640px) {
+      .top-right-actions { gap: 5px; }
+      .top-act-btn { min-width: 48px; padding: 5px 6px; font-size: 9px; }
+      .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .detail-body-cols { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <div class="rotate-hint" id="rotateHint">
-    Putar perangkat ke mode <strong>Landscape</strong> untuk tampilan terbaik.
+  <div class="portrait-guard" role="alert">
+    <div class="portrait-card">
+      <h2 style="color:#fde047; font-size:17px;">Mode Lanskap Diperlukan</h2>
+      <p style="color:#cbd5e1; font-size:12.5px;">Putar perangkat Anda secara horizontal untuk tampilan lobi PG777 Cloud.</p>
+    </div>
   </div>
 
-  <div class="top-actions">
-    <button class="chip-btn hidden" id="btnInstall" type="button">Instal App</button>
-    <button class="chip-btn" id="btnFullscreen" type="button">Full Screen</button>
-  </div>
+  <!-- VIEW 1: LOGIN -->
+  <section id="loginView" class="page-view active-view">
+    <div class="login-center-stack">
+      <svg class="logo-emblem" viewBox="0 0 640 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PG777 SLOT">
+        <defs>
+          <linearGradient id="goldFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff394"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+          <linearGradient id="redRibbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient>
+        </defs>
+        <path d="M88 82 L495 82 Q530 82 525 121 L498 201 Q488 224 455 224 L125 224 Q92 224 82 201 L62 121 Q56 82 88 82 Z" fill="url(#redRibbon)" stroke="url(#goldFrame)" stroke-width="11"/>
+        <text x="295" y="172" text-anchor="middle" font-size="112" font-weight="900" font-style="italic" fill="#fde047" stroke="#3b1200" stroke-width="12" paint-order="stroke">PG777</text>
+      </svg>
 
-  <main class="stage" id="authStage">
-    <section class="brand-col">
-      <div class="logo-box">
-        <div class="logo-title">PG777</div>
-        <div class="logo-sub">SLOT</div>
+      <div class="login-frost-card">
+        <div class="login-pill-header"><span>MASUK AKUN</span></div>
+        <form id="loginForm" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="form-group">
+            <label for="loginUsername">NAMA PENGGUNA</label>
+            <div class="input-wrap">
+              <span class="input-lead-icon" data-ic="user"></span>
+              <input type="text" id="loginUsername" class="auth-input" placeholder="Masukkan nama pengguna..." required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">KATA SANDI</label>
+            <div class="input-wrap">
+              <span class="input-lead-icon" data-ic="lock"></span>
+              <input type="password" id="loginPassword" class="auth-input" style="padding-right:40px;" placeholder="Masukkan kata sandi..." required />
+              <button type="button" class="input-eye-btn" id="toggleLoginPwdBtn"><span data-ic="eye"></span></button>
+            </div>
+          </div>
+          <div class="security-error" id="loginError"></div>
+          <button type="submit" class="btn-gold-submit"><span>MASUK</span></button>
+          <button type="button" class="btn-guest-entry" id="enterGuestBtn"><span>MASUK SEBAGAI PENGUNJUNG</span></button>
+          <div class="login-card-links">
+            <button type="button" class="login-text-link" id="forgotPwdBtn">LUPA PASSWORD &amp; KATA SANDI?</button>
+            <button type="button" class="login-text-link" id="guestHintBtn">DAFTAR AKUN BARU</button>
+          </div>
+        </form>
       </div>
-      <div class="badge">Keamanan E88 · Hash PBKDF2 &amp; PIN 6 Digit</div>
-      <p class="desc">
-        Masuk sebagai Pengunjung untuk melihat lobi (Saldo Rp 0), lalu ikat akun Anda di menu Profil untuk bermain &amp; bertransaksi.
-      </p>
-      <button class="btn-guest" id="btnGuest" type="button">MASUK SEBAGAI PENGUNJUNG</button>
-    </section>
-
-    <form class="login-card" id="loginForm">
-      <h1 class="login-title">MASUK AKUN TERDAFTAR</h1>
-
-      <label for="username">Nama Pengguna Terikat</label>
-      <input id="username" name="username" type="text" placeholder="Masukkan nama pengguna terikat" autocomplete="username">
-
-      <label for="password">Kata Sandi</label>
-      <div class="input-wrap">
-        <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
-        <button class="toggle-pass" id="togglePass" type="button" aria-label="Tampilkan sandi">Lihat</button>
-      </div>
-
-      <button class="btn-login" type="submit">MASUK KE LOBBY (AKSES PENUH)</button>
-      <p class="hint">Pemain baru? Masuk sebagai Pengunjung lalu buka menu Profil di lobi untuk mengikat akun.</p>
-    </form>
-  </main>
-
-  <section class="lobby hidden" id="lobbyView">
-    <h2 id="lobbyGreeting" style="margin:0;color:var(--gold);">Lobi PG777</h2>
-    <p id="lobbySaldo" style="margin:0;color:var(--text-muted);">Saldo: Rp 0</p>
-    <button class="chip-btn" id="btnLogout" type="button">Kembali ke Masuk</button>
+    </div>
+    <nav class="login-footer-nav">
+      <button type="button" class="login-footer-btn" id="loginSendCoinBtn">SEND COIN</button>
+      <button type="button" class="login-footer-btn" id="loginPesanBtn">PESAN</button>
+      <button type="button" class="login-footer-btn" id="loginTarikCoinBtn">TARIK COIN</button>
+      <button type="button" class="login-footer-btn" id="loginBantuanBtn">BANTUAN</button>
+    </nav>
   </section>
 
-  <script>
-    const btnFs = document.getElementById('btnFullscreen');
-    const btnInstall = document.getElementById('btnInstall');
-    const authStage = document.getElementById('authStage');
-    const lobbyView = document.getElementById('lobbyView');
-    const lobbyGreeting = document.getElementById('lobbyGreeting');
-    const lobbySaldo = document.getElementById('lobbySaldo');
-    let deferredPrompt = null;
+  <!-- VIEW 2: LOBBY -->
+  <section id="lobbyView" class="page-view">
+    <header class="top-bar">
+      <div class="top-left-capsules">
+        <button type="button" class="profile-capsule" id="topProfileBtn">
+          <span class="avatar-circle"><span data-ic="user"></span></span>
+          <span>
+            <span class="profile-name" id="displayUserName">Pengunjung</span>
+            <span class="profile-id guest-warn" id="displayUserSub">Status: Belum Terikat</span>
+          </span>
+        </button>
+        <div class="balance-capsule">
+          <span class="coin-badge">$</span>
+          <span class="balance-value" id="coinBalance">Rp 0</span>
+          <button type="button" id="quickClaimBtn"><span class="btn-plus-inner">+</span></button>
+        </div>
+      </div>
 
-    async function aktifkanFullscreenLandscape() {
-      try {
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock('landscape');
-        }
-      } catch (_) {}
-      sinkronUiFullscreen();
+      <!-- MENU KANAN ATAS: top-right-actions -->
+      <nav class="top-right-actions" aria-label="Menu Atas">
+        <button type="button" class="top-act-btn" id="topPromoBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 7h-2.18A3 3 0 0 0 12 5.26 3 3 0 0 0 6.18 7H4a2 2 0 0 0-2 2v3h9V7h2v5h9V9a2 2 0 0 0-2-2zM3 13v7a2 2 0 0 0 2 2h6v-9H3zm10 0v9h6a2 2 0 0 0 2-2v-7h-8z"/></svg>
+          <span>Promosi</span>
+        </button>
+        <button type="button" class="top-act-btn" id="topLiveChatBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>
+          <span>Live Chat</span>
+        </button>
+        <button type="button" class="top-act-btn" id="topInboxBtn">
+          <span class="notif-dot hidden" id="inboxDot">0</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span>Inbox</span>
+        </button>
+        <button type="button" class="top-act-btn" id="topSettingsBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94a7.49 7.49 0 0 0 .05-.94 7.49 7.49 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.2 7.2 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.49 7.49 0 0 0-.05.94 7.49 7.49 0 0 0 .05.94L2.83 14.52a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96a7.2 7.2 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.2 7.2 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/></svg>
+          <span>Pengaturan</span>
+        </button>
+        <button type="button" class="top-act-btn" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 13v-2H7V8l-5 4 5 4v-3h9zm3-10H9a2 2 0 0 0-2 2v3h2V5h10v14H9v-3H7v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+          <span>Keluar</span>
+        </button>
+      </nav>
+    </header>
+
+    <nav class="category-bar" id="catTabs">
+      <button type="button" class="cat-pill active" data-cat="populer">Populer</button>
+      <button type="button" class="cat-pill" data-cat="new">New</button>
+      <button type="button" class="cat-pill" data-cat="favorit">Favorite</button>
+      <button type="button" class="cat-pill" data-cat="bandar">Bandar &amp; Poker</button>
+      <div class="cloud-banner-badge"><span class="pulse-dot"></span><span>CLOUD GAMING • 60 FPS</span></div>
+    </nav>
+
+    <main class="main-stage">
+      <div class="santa-character">
+        <img id="santaMascotImg" src="https://ik.imagekit.io/lljy9te3w/download_Q2zvu5gNT.png" alt="Maskot Musim Dingin PG777" />
+      </div>
+      <section class="catalog-grid" id="gamesGrid"></section>
+    </main>
+
+    <footer class="bottom-dock">
+      <div class="dock-blue-pill">
+        <div class="dock-left-group">
+          <button type="button" class="btn-live-chat" id="liveChatBtn">Live Chat</button>
+          <button type="button" class="btn-promosi" id="promoBtn">Promosi</button>
+        </div>
+        <div class="dock-center-nav">
+          <button type="button" class="dock-nav-item active" id="homeDockBtn">Beranda</button>
+          <button type="button" class="dock-nav-item" id="depositBtn">Deposit</button>
+          <button type="button" class="dock-nav-item" id="withdrawBtn">Withdraw</button>
+          <button type="button" class="dock-nav-item" id="profilBtn">Profil</button>
+        </div>
+      </div>
+      <button type="button" class="btn-mulai-game locked" id="mulaiGameBtn">
+        <span class="mulai-text-stack" id="mulaiBtnText"><span>TERKUNCI</span><span>IKAT AKUN</span></span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- VIEW 3: GAME -->
+  <section id="gameView" class="page-view">
+    <div class="olympus-stage-row">
+      <div class="oly-left-col">
+        <button type="button" class="oly-gold-card" id="olyBuyBtn">
+          <span class="oly-gold-card-in"><span style="font-size:11px;font-weight:900;">BELI FITUR</span><span id="olyBuyPrice" style="color:#fde047;font-weight:900;">200.000</span></span>
+        </button>
+        <div class="oly-gold-card">
+          <div class="oly-gold-card-in"><small style="font-size:9px;color:#fde68a;">ORB s/d</small><strong style="color:#fde047;font-size:20px;">x500</strong></div>
+        </div>
+      </div>
+      <div class="oly-board-grid" id="olyBoard"></div>
+      <div class="oly-left-col">
+        <div class="oly-gold-card">
+          <div class="oly-gold-card-in"><small style="font-size:9px;color:#bae6fd;">ARENA AKTIF</small><strong id="olyActiveGameSub" style="font-size:12px;">Cloud Arena</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="oly-bottom-bar">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="oly-circ-btn" id="olySettingsBtn">≡</button>
+        <button type="button" class="oly-circ-btn on" id="olySoundBtn">♪</button>
+        <div class="oly-capsule"><small>KREDIT</small><strong id="gameHudBalance">Rp 0</strong></div>
+        <div class="oly-capsule"><small>TARUHAN</small><strong id="olyBetTxt">Rp 2.000</strong></div>
+      </div>
+      <div class="oly-msg-pill" id="olyMsgPill">TAHAN SPASI UNTUK SPIN TURBO</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="oly-circ-btn" id="olyBetMinusBtn">−</button>
+        <button type="button" class="oly-spin-btn" id="olySpinBtn">⟳</button>
+        <button type="button" class="oly-circ-btn" id="olyBetPlusBtn">+</button>
+        <button type="button" class="oly-circ-btn" id="olyTurboBtn">⚡</button>
+      </div>
+    </div>
+
+    <div class="oly-switcher-drawer" id="olySwitcherDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#fde047;">Menu Game &amp; Navigasi</strong>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="chip-btn" id="olyExitLobbyBtn" style="background:#1d4ed8;color:#fff;">Lobby</button>
+          <button type="button" class="chip-btn" id="olyExitLoginBtn" style="background:#b91c1c;color:#fff;">Exit</button>
+          <button type="button" class="btn-close" id="olyCloseDrawerBtn">&times;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cloud-boot" id="cloudBootOverlay">
+      <div id="cloudBootTitle" style="font-size:15px;font-weight:900;color:#fde047;">Memuat Cloud Stream...</div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="gameDetailOverlay"><div class="detail-card" id="gameDetailContent"></div></div>
+  <div class="modal-overlay" id="appModalOverlay"><div class="modal-card" id="appModalCard"></div></div>
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+  (function () {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_ACCOUNTS = 'pg77_e88_accounts_v1';
+    const STORAGE_FAVS = 'pg77_e88_favorites_v1';
+    const STORAGE_WIND = 'pg77_e88_wind_v1';
+    const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const formatRp = (n) => 'Rp ' + Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
+    const formatNum = (n) => Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = $('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2600);
     }
 
-    function sinkronUiFullscreen() {
-      const isStandalone =
-        window.matchMedia('(display-mode: fullscreen)').matches ||
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
+    const ICONS = {
+      user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>',
+      lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z"/></svg>',
+      eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+    };
+    document.querySelectorAll('[data-ic]').forEach((el) => { const k = el.getAttribute('data-ic'); if (ICONS[k]) el.innerHTML = ICONS[k]; });
 
-      if (document.fullscreenElement || isStandalone) {
-        btnFs.classList.add('hidden');
+    function svgCardDataUri(title, prov, emblem, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="300" height="280" fill="url(#g)"/><text x="150" y="136" text-anchor="middle" font-size="68">${emblem}</text><text x="150" y="224" text-anchor="middle" font-family="Arial" font-size="18" font-weight="900" fill="#fff">${escapeHtml(title.slice(0,22))}</text><text x="150" y="244" text-anchor="middle" font-family="Arial" font-size="12" font-weight="800" fill="#fde047">${escapeHtml(prov)}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const GAMES_CATALOG = [
+      { id: 3, title: 'Mahjong Ways 2', provider: 'PG SOFT', badge: 'HOT', activePlayers: 10000, cat: 'hot', isBandar: true, img: 'https://ik.imagekit.io/gjytmmsqq/Mahjong%20Ways%204_KmsXSVhwU.png?updatedAt=1795354509900', fallback: svgCardDataUri('Mahjong Ways 2','PG SOFT','🀄','#15803d','#064e3b'), rtp:'96.95%' },
+      { id: 104, title: 'Wild Bounty Showdown', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6387, cat: 'hot', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/wild-bounty-showdown(1).webp?updatedAt=1794978067793', fallback: svgCardDataUri('Wild Bounty','PG SOFT','🤠','#b45309','#451a03'), rtp:'96.75%' },
+      { id: 105, title: 'Lucky Neko', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6580, cat: 'hot', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/lucky-neko(1).webp?updatedAt=1794978065491', fallback: svgCardDataUri('Lucky Neko','PG SOFT','🐱','#be185d','#500724'), rtp:'96.73%' },
+      { id: 202, title: 'Sweet Bonanza 1000', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 1000, cat: 'new', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/sweet-bonanza-1000(1)_JMq56K99NQ.webp?updatedAt=1795414977064', fallback: svgCardDataUri('Sweet Bonanza','PRAGMATIC PLAY','🍭','#db2777','#701a75'), rtp:'96.53%' },
+      { id: 106, title: 'Aztec Gems', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 10000, cat: 'new', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/Aztec-Gems(1)_euGeFHrMq.webp', fallback: svgCardDataUri('Aztec Gems','PRAGMATIC PLAY','💎','#047857','#022c22'), rtp:'96.52%' },
+      { id: 107, title: 'Mahjong Wins 3', provider: 'PRAGMATIC PLAY', badge: 'HOT', activePlayers: 7203, cat: 'hot', isBandar: true, img: 'https://ik.imagekit.io/gjytmmsqq/mahjong-wins-3_f8BouQj9PM.webp?updatedAt=1795414977665', fallback: svgCardDataUri('Mahjong Wins 3','PRAGMATIC PLAY','🐉','#166534','#052e16'), rtp:'96.80%' },
+      { id: 5, title: 'Gates Of Gatotkaca 1000', provider: 'PRAGMATIC PLAY', badge: 'HOT', activePlayers: 5927, cat: 'hot', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/vs20gatotx.jpg_v=611241030?updatedAt=1796363249400', fallback: svgCardDataUri('Gatotkaca 1000','PRAGMATIC PLAY','⚡','#d97706','#78350f'), rtp:'96.50%' },
+      { id: 203, title: 'Starlight Princess 1000', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 4011, cat: 'new', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/starlight-princess-1000.webp', fallback: svgCardDataUri('Starlight Princess','PRAGMATIC PLAY','⭐','#0284c7','#1e3a8a'), rtp:'96.50%' },
+      { id: 204, title: "Joker's Jewels", provider: 'PRAGMATIC PLAY', badge: 'HOT', activePlayers: 6200, cat: 'hot', isBandar: true, img: svgCardDataUri("Joker's Jewels",'PRAGMATIC PLAY','🃏','#7e22ce','#3b0764'), fallback: svgCardDataUri("Joker's Jewels",'PRAGMATIC PLAY','🃏','#7e22ce','#3b0764'), rtp:'96.50%' },
+      { id: 502, title: 'Fortune Tiger', provider: 'PG SOFT', badge: 'NEW', activePlayers: 8032, cat: 'new', isBandar: false, img: svgCardDataUri('Fortune Tiger','PG SOFT','🐯','#dc2626','#7f1d1d'), fallback: svgCardDataUri('Fortune Tiger','PG SOFT','🐯','#dc2626','#7f1d1d'), rtp:'96.81%' }
+    ];
+
+    const OLY_SYMS = [
+      { n:'Mahkota', w:3, pay:[10,25,50], svg:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" fill="#7f1d1d" stroke="#facc15" stroke-width="3"/><path d="M18 54 L14 26 L30 38 L40 20 L50 38 L66 26 L62 54 Z" fill="#facc15"/></svg>' },
+      { n:'Permata Merah', w:9, pay:[1,1.5,10], svg:'<svg viewBox="0 0 80 80"><polygon points="40,8 70,30 58,68 22,68 10,30" fill="#ef4444" stroke="#fde047" stroke-width="3"/></svg>' },
+      { n:'Permata Ungu', w:11, pay:[0.8,1.2,8], svg:'<svg viewBox="0 0 80 80"><polygon points="10,16 70,16 40,70" fill="#a855f7" stroke="#fde047" stroke-width="3"/></svg>' },
+      { n:'Permata Kuning', w:12, pay:[0.5,1,5], svg:'<svg viewBox="0 0 80 80"><polygon points="24,12 56,12 72,40 56,68 24,68 8,40" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/></svg>' },
+      { n:'Permata Hijau', w:13, pay:[0.4,0.9,4], svg:'<svg viewBox="0 0 80 80"><polygon points="40,10 70,66 10,66" fill="#16a34a" stroke="#fde047" stroke-width="3"/></svg>' },
+      { n:'Permata Biru', w:14, pay:[0.25,0.75,2], svg:'<svg viewBox="0 0 80 80"><polygon points="40,8 70,40 40,72 10,40" fill="#0284c7" stroke="#fde047" stroke-width="3"/></svg>' }
+    ];
+
+    const loadJson = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
+    const saveAccounts = () => { try { localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(S.accounts)); } catch {} };
+    const saveFavs = () => { try { localStorage.setItem(STORAGE_FAVS, JSON.stringify(S.favorites)); } catch {} };
+
+    const S = {
+      currentView: 'login',
+      accounts: loadJson(STORAGE_ACCOUNTS, []),
+      favorites: loadJson(STORAGE_FAVS, [3, 105, 5]),
+      windEnabled: localStorage.getItem(STORAGE_WIND) !== '0',
+      session: { isGuest: true, user: null },
+      selectedCategory: 'populer',
+      selectedGameId: 3
+    };
+
+    const currentUser = () => S.session.isGuest || !S.session.user ? null : (S.accounts.find((a) => a.username === S.session.user.username) || S.session.user);
+    const isBound = () => !S.session.isGuest && !!currentUser();
+
+    function showPage(name) {
+      S.currentView = name;
+      ['loginView', 'lobbyView', 'gameView'].forEach((id) => $(id).classList.toggle('active-view', id === name + 'View'));
+      if (name === 'lobby') { syncLobbyHeader(); renderGames(); }
+    }
+
+    function syncLobbyHeader() {
+      const u = currentUser();
+      const mulaiBtn = $('mulaiGameBtn');
+      if (!u) {
+        $('displayUserName').textContent = 'Pengunjung';
+        $('displayUserSub').textContent = 'Status: Belum Terikat';
+        $('displayUserSub').classList.add('guest-warn');
+        $('coinBalance').textContent = 'Rp 0';
+        $('inboxDot').classList.add('hidden');
+        mulaiBtn.classList.add('locked');
+        $('mulaiBtnText').innerHTML = '<span>TERKUNCI</span><span>IKAT AKUN</span>';
       } else {
-        btnFs.classList.remove('hidden');
+        $('displayUserName').textContent = u.username;
+        $('displayUserSub').textContent = 'ID: ' + u.userId;
+        $('displayUserSub').classList.remove('guest-warn');
+        $('coinBalance').textContent = formatRp(u.balance);
+        const unread = (u.inbox || []).filter((i) => !i.claimed).length;
+        $('inboxDot').textContent = String(unread);
+        $('inboxDot').classList.toggle('hidden', unread === 0);
+        mulaiBtn.classList.remove('locked');
+        $('mulaiBtnText').innerHTML = '<span>CLOUD</span><span>PLAY</span>';
       }
     }
 
-    btnFs.addEventListener('click', aktifkanFullscreenLandscape);
-    document.addEventListener('fullscreenchange', sinkronUiFullscreen);
-    window.addEventListener('load', sinkronUiFullscreen);
+    function getFilteredGames(cat) {
+      if (cat === 'new') return GAMES_CATALOG.filter((g) => g.badge === 'NEW');
+      if (cat === 'favorit') return GAMES_CATALOG.filter((g) => S.favorites.includes(g.id));
+      if (cat === 'bandar') return GAMES_CATALOG.filter((g) => g.isBandar);
+      return GAMES_CATALOG;
+    }
 
-    // Pemicu fullscreen & kunci orientasi landscape saat sentuhan pertama
-    document.addEventListener('pointerdown', async () => {
-      try {
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock('landscape');
-        }
-      } catch (_) {}
-      sinkronUiFullscreen();
-    }, { once: true });
-
-    // PWA Install Prompt
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      btnInstall.classList.remove('hidden');
-    });
-
-    btnInstall.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      btnInstall.classList.add('hidden');
-    });
-
-    // Toggle Password
-    const passInput = document.getElementById('password');
-    document.getElementById('togglePass').addEventListener('click', () => {
-      passInput.type = passInput.type === 'password' ? 'text' : 'password';
-    });
-
-    // Guest & Login
-    document.getElementById('btnGuest').addEventListener('click', () => {
-      lobbyGreeting.textContent = 'Lobi Pengunjung';
-      lobbySaldo.textContent = 'Saldo: Rp 0';
-      authStage.classList.add('hidden');
-      lobbyView.classList.remove('hidden');
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const user = document.getElementById('username').value.trim() || 'Akun Terikat';
-      lobbyGreeting.textContent = `Lobi · ${user}`;
-      lobbySaldo.textContent = 'Saldo: Akses Penuh';
-      authStage.classList.add('hidden');
-      lobbyView.classList.remove('hidden');
-    });
-
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      lobbyView.classList.add('hidden');
-      authStage.classList.remove('hidden');
-    });
-
-    // Registrasi Service Worker (syarat PWA agar bisa diinstal tanpa address bar)
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    function renderGames() {
+      const grid = $('gamesGrid');
+      const list = getFilteredGames(S.selectedCategory);
+      grid.innerHTML = list.length ? list.map((g) => `
+        <div class="game-card${g.id === S.selectedGameId ? ' selected' : ''}" data-gid="${g.id}">
+          <img src="${escapeHtml(g.img)}" data-fallback="${escapeHtml(g.fallback)}" alt="${escapeHtml(g.title)}" />
+          <div class="card-ribbon-top${g.badge === 'NEW' ? ' new' : ''}">${g.badge}</div>
+          <div class="card-cloud-tag">${g.activePlayers}</div>
+          <div class="card-caption-overlay">
+            <div class="card-game-title">${escapeHtml(g.title)}</div>
+            <div class="card-game-prov">${escapeHtml(g.provider)}</div>
+          </div>
+        </div>`).join('') : '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#fde047;">Belum ada game favorit.</div>';
+      grid.querySelectorAll('img').forEach((img) => { img.onerror = function () { if (this.src !== this.dataset.fallback) this.src = this.dataset.fallback; }; });
+      grid.querySelectorAll('.game-card').forEach((card) => {
+        card.onclick = () => {
+          S.selectedGameId = Number(card.getAttribute('data-gid'));
+          renderGames();
+          const g = GAMES_CATALOG.find((x) => x.id === S.selectedGameId);
+          if (g) openGameDetail(g);
+        };
       });
     }
+
+    function openGameDetail(game) {
+      const fav = S.favorites.includes(game.id);
+      $('gameDetailContent').innerHTML = `
+        <div class="modal-header"><div class="modal-title">${escapeHtml(game.title)}</div><button type="button" class="btn-close" id="closeDetailBtn">&times;</button></div>
+        <div class="detail-body-cols">
+          <div class="detail-col">
+            <div class="detail-banner">
+              <img src="${escapeHtml(game.img)}" onerror="this.src='${escapeHtml(game.fallback)}'" alt="${escapeHtml(game.title)}" />
+              <button type="button" class="fav-heart-btn" id="detailFavBtn" style="color:${fav?'#f43f5e':'#fff'};">♥</button>
+            </div>
+            <button type="button" class="btn-gold-submit" id="detailLaunchBtn">${isBound() ? 'Mainkan Sekarang' : 'Ikat Akun untuk Main'}</button>
+          </div>
+          <div class="detail-col"><div class="stat-grid"><div class="stat-tile"><small>RTP</small><strong>${game.rtp}</strong></div><div class="stat-tile"><small>Pemain</small><strong>${game.activePlayers}</strong></div></div></div>
+          <div class="detail-col"><div class="review-card"><strong style="color:#fde047;">Ulasan Pemain</strong><p style="font-size:12px;color:#cbd5e1;">Grafik halus 60 FPS di tampilan lanskap.</p></div></div>
+        </div>`;
+      $('closeDetailBtn').onclick = () => $('gameDetailOverlay').classList.remove('active');
+      $('detailFavBtn').onclick = () => { S.favorites = fav ? S.favorites.filter((x) => x !== game.id) : [...S.favorites, game.id]; saveFavs(); openGameDetail(game); };
+      $('detailLaunchBtn').onclick = () => { $('gameDetailOverlay').classList.remove('active'); if (!isBound()) openLobbyModal('PROFIL'); else launchCloudGame(game.id); };
+      $('gameDetailOverlay').classList.add('active');
+    }
+
+    function renderModalShell(title, bodyHtml) {
+      $('appModalCard').innerHTML = `<div class="modal-header"><div class="modal-title">${escapeHtml(title)}</div><button type="button" class="btn-close" id="closeAppModalBtn">&times;</button></div><div class="modal-body-scroll">${bodyHtml}</div>`;
+      $('closeAppModalBtn').onclick = () => $('appModalOverlay').classList.remove('active');
+      $('appModalOverlay').classList.add('active');
+    }
+
+    function openLobbyModal(type) {
+      const u = currentUser();
+      if (type === 'PROFIL') {
+        if (!u) {
+          renderModalShell('Profil & Ikat Akun PG777', `
+            <div class="notice-banner notice-warn">Mode Pengunjung (Saldo Rp 0). Daftar cepat di bawah untuk membuka semua game.</div>
+            <div class="form-row-2">
+              <div class="form-group"><label>Username</label><input id="bindUser" class="auth-input" style="padding-left:12px;" placeholder="SultanSalju" /></div>
+              <div class="form-group"><label>Kata Sandi</label><input id="bindPwd" type="password" class="auth-input" style="padding-left:12px;" placeholder="Min. 6 karakter" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label>PIN (6 Digit)</label><input id="bindPin" maxlength="6" class="auth-input" style="padding-left:12px;" placeholder="123456" /></div>
+              <div class="form-group"><label>No Rekening / E-Wallet</label><input id="bindAccNum" class="auth-input" style="padding-left:12px;" placeholder="081234567890" /></div>
+            </div>
+            <button type="button" class="btn-gold-submit" id="submitBindBtn">IKAT AKUN &amp; BONUS Rp 250.000</button>
+          `);
+          $('submitBindBtn').onclick = () => {
+            const username = $('bindUser').value.trim();
+            const password = $('bindPwd').value;
+            if (username.length < 4 || password.length < 6) { showToast('Username min. 4 huruf & sandi min. 6 karakter.'); return; }
+            const newAcc = { username, password, userId: String(Math.floor(10000000 + Math.random() * 89999999)), accountNumber: $('bindAccNum').value.trim() || '-', balance: 250000, inbox: [{ title: 'Hadiah Musim Dingin!', body: 'Klaim koin virtual Rp 150.000.', reward: 150000, claimed: false }] };
+            S.accounts.push(newAcc); saveAccounts(); S.session = { isGuest: false, user: newAcc };
+            syncLobbyHeader(); $('appModalOverlay').classList.remove('active'); showToast(`Akun ${username} aktif! Bonus Rp 250.000.`);
+          };
+        } else {
+          renderModalShell('Profil & Pengaturan', `
+            <div class="notice-banner notice-ok">Akun Terverifikasi • Saldo ${formatRp(u.balance)}</div>
+            <div class="info-row"><span>Username</span><span>${escapeHtml(u.username)}</span></div>
+            <div class="info-row"><span>ID Resmi</span><span>${escapeHtml(u.userId)}</span></div>
+            <button type="button" class="btn-gold-submit" id="modalLogoutBtn" style="background:#b91c1c;">Keluar ke Login</button>
+          `);
+          $('modalLogoutBtn').onclick = () => { $('appModalOverlay').classList.remove('active'); S.session = { isGuest: true, user: null }; showPage('login'); };
+        }
+        return;
+      }
+      if (!u && type !== 'LIVE_CHAT') {
+        renderModalShell('Akses Terkunci', '<div class="notice-banner notice-warn">Ikat akun di menu Profil terlebih dahulu.</div><button type="button" class="btn-gold-submit" id="goBindBtn">Buka Profil</button>');
+        $('goBindBtn').onclick = () => openLobbyModal('PROFIL');
+        return;
+      }
+      if (type === 'DEPOSIT') {
+        renderModalShell('Deposit Saldo', `<input id="depAmt" type="number" class="auth-input" style="padding-left:12px;" value="100000" /><button type="button" class="btn-gold-submit" id="depOkBtn">KONFIRMASI DEPOSIT</button>`);
+        $('depOkBtn').onclick = () => { const a = Number($('depAmt').value); if (a >= 10000) { u.balance += a; saveAccounts(); syncLobbyHeader(); $('appModalOverlay').classList.remove('active'); showToast(`Deposit ${formatRp(a)} berhasil.`); } };
+      } else if (type === 'WITHDRAW') {
+        renderModalShell('Withdraw Saldo', `<div class="info-row"><span>Saldo</span><span>${formatRp(u.balance)}</span></div><input id="wdAmt" type="number" class="auth-input" style="padding-left:12px;" placeholder="Min 50.000" /><button type="button" class="btn-gold-submit" id="wdOkBtn">AJUKAN WITHDRAW</button>`);
+        $('wdOkBtn').onclick = () => { const a = Number($('wdAmt').value); if (a >= 50000 && a <= u.balance) { u.balance -= a; saveAccounts(); syncLobbyHeader(); $('appModalOverlay').classList.remove('active'); showToast(`Withdraw ${formatRp(a)} diajukan.`); } };
+      } else if (type === 'INBOX') {
+        renderModalShell('Kotak Masuk', (u.inbox || []).map((it, idx) => `<div class="review-card"><div style="display:flex;justify-content:space-between;"><strong style="color:#fde047;">${escapeHtml(it.title)}</strong>${it.reward ? `<button type="button" class="chip-btn active" data-ib="${idx}" ${it.claimed?'disabled':''}>${it.claimed?'Diklaim':'Klaim '+formatRp(it.reward)}</button>` : ''}</div><p style="font-size:12px;color:#cbd5e1;">${escapeHtml(it.body)}</p></div>`).join(''));
+        $('appModalCard').querySelectorAll('[data-ib]').forEach((b) => { b.onclick = () => { const it = u.inbox[Number(b.dataset.ib)]; if (!it.claimed) { it.claimed = true; u.balance += it.reward; saveAccounts(); syncLobbyHeader(); openLobbyModal('INBOX'); showToast(`Klaim ${formatRp(it.reward)} berhasil!`); } }; });
+      } else if (type === 'PROMO') {
+        renderModalShell('Promosi Spesial PG777', '<div class="review-card"><strong style="color:#fde047;">Bonus Musim Dingin</strong><p style="font-size:12px;color:#cbd5e1;">Mainkan semua game 60 FPS langsung dari cloud.</p></div>');
+      } else if (type === 'LIVE_CHAT') {
+        renderModalShell('Live Chat CS Winter 24/7', '<div class="review-card"><strong style="color:#fde047;">CS Winter Support</strong><p style="font-size:12px;color:#cbd5e1;">Halo! Ada yang bisa kami bantu seputar akun PG777?</p></div>');
+      }
+    }
+
+    // Handler tombol login & top-right-actions
+    $('enterGuestBtn').onclick = () => { S.session = { isGuest: true, user: null }; showPage('lobby'); };
+    $('guestHintBtn').onclick = () => { S.session = { isGuest: true, user: null }; showPage('lobby'); openLobbyModal('PROFIL'); };
+    $('forgotPwdBtn').onclick = () => openLobbyModal('LIVE_CHAT');
+    $('loginSendCoinBtn').onclick = () => showToast('Masuk atau daftar akun terlebih dahulu.');
+    $('loginPesanBtn').onclick = () => openLobbyModal('LIVE_CHAT');
+    $('loginTarikCoinBtn').onclick = () => showToast('Masuk atau daftar akun terlebih dahulu.');
+    $('loginBantuanBtn').onclick = () => openLobbyModal('LIVE_CHAT');
+    $('toggleLoginPwdBtn').onclick = function () { const i = $('loginPassword'); i.type = i.type === 'password' ? 'text' : 'password'; };
+    $('loginForm').onsubmit = (e) => {
+      e.preventDefault();
+      const acc = S.accounts.find((a) => a.username.toLowerCase() === $('loginUsername').value.trim().toLowerCase() && a.password === $('loginPassword').value);
+      if (!acc) { $('loginError').textContent = 'Akun belum terdaftar atau sandi salah.'; $('loginError').style.display = 'block'; return; }
+      S.session = { isGuest: false, user: acc }; showPage('lobby');
+    };
+
+    $('topPromoBtn')?.addEventListener('click', () => openLobbyModal('PROMO'));
+    $('topLiveChatBtn')?.addEventListener('click', () => openLobbyModal('LIVE_CHAT'));
+    $('topInboxBtn')?.addEventListener('click', () => openLobbyModal('INBOX'));
+    $('topSettingsBtn')?.addEventListener('click', () => openLobbyModal('PROFIL'));
+    $('logoutBtn')?.addEventListener('click', () => { S.session = { isGuest: true, user: null }; showPage('login'); });
+
+    $('topProfileBtn').onclick = () => openLobbyModal('PROFIL');
+    $('profilBtn').onclick = () => openLobbyModal('PROFIL');
+    $('quickClaimBtn').onclick = () => openLobbyModal('DEPOSIT');
+    $('depositBtn').onclick = () => openLobbyModal('DEPOSIT');
+    $('withdrawBtn').onclick = () => openLobbyModal('WITHDRAW');
+    $('promoBtn').onclick = () => openLobbyModal('PROMO');
+    $('liveChatBtn').onclick = () => openLobbyModal('LIVE_CHAT');
+    $('homeDockBtn').onclick = () => { S.selectedCategory = 'populer'; renderGames(); };
+    $('mulaiGameBtn').onclick = () => { if (!isBound()) openLobbyModal('PROFIL'); else launchCloudGame(S.selectedGameId || 3); };
+    $('catTabs').querySelectorAll('.cat-pill').forEach((btn) => { btn.onclick = () => { $('catTabs').querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); S.selectedCategory = btn.dataset.cat; renderGames(); }; });
+
+    // Engine Game Olympus Sederhana
+    const BETS = [200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
+    const OLY = { betIdx: 3, turbo: false, busy: false, board: [] };
+    const randCell = () => Math.random() < 0.04 ? { s: 'M', m: [2,3,5,10,25][Math.floor(Math.random()*5)] } : { s: Math.floor(Math.random() * OLY_SYMS.length) };
+    function renderOlyBoard() {
+      $('olyBoard').innerHTML = OLY.board.map((c) => `<div class="oly-cell${c.win?' win':''}"><div class="oly-sym">${c.s === 'M' ? `<div class="oly-orb">x${c.m}</div>` : OLY_SYMS[c.s].svg}</div></div>`).join('');
+    }
+    function updateOlyHud() {
+      const u = currentUser();
+      $('gameHudBalance').textContent = formatRp(u ? u.balance : 0);
+      $('olyBetTxt').textContent = formatRp(BETS[OLY.betIdx]);
+      $('olyBuyPrice').textContent = formatNum(BETS[OLY.betIdx] * 100);
+      const g = GAMES_CATALOG.find((x) => x.id === S.selectedGameId);
+      $('olyActiveGameSub').textContent = g ? g.title : 'Cloud Arena';
+    }
+    function launchCloudGame(id) {
+      S.selectedGameId = id;
+      $('cloudBootOverlay').classList.add('show');
+      showPage('game');
+      OLY.board = Array.from({ length: 30 }, randCell);
+      renderOlyBoard(); updateOlyHud();
+      setTimeout(() => $('cloudBootOverlay').classList.remove('show'), 350);
+    }
+    $('olySpinBtn').onclick = () => {
+      const u = currentUser();
+      const bet = BETS[OLY.betIdx];
+      if (!u || OLY.busy || u.balance < bet) { $('olyMsgPill').textContent = 'SALDO KURANG'; return; }
+      OLY.busy = true; u.balance -= bet; updateOlyHud();
+      OLY.board = Array.from({ length: 30 }, randCell);
+      renderOlyBoard();
+      setTimeout(() => {
+        const cnt = {};
+        OLY.board.forEach((c) => { if (typeof c.s === 'number') cnt[c.s] = (cnt[c.s] || 0) + 1; });
+        let win = 0;
+        for (const k in cnt) if (cnt[k] >= 8) win += OLY_SYMS[k].pay[0] * bet;
+        if (win > 0) { u.balance += win; saveAccounts(); $('olyMsgPill').textContent = 'MENANG ' + formatRp(win); $('olyMsgPill').classList.add('win'); }
+        else { $('olyMsgPill').textContent = 'TAHAN SPASI UNTUK SPIN TURBO'; $('olyMsgPill').classList.remove('win'); }
+        OLY.busy = false; updateOlyHud(); syncLobbyHeader();
+      }, OLY.turbo ? 200 : 450);
+    };
+    $('olyBetMinusBtn').onclick = () => { if (OLY.betIdx > 0) { OLY.betIdx--; updateOlyHud(); } };
+    $('olyBetPlusBtn').onclick = () => { if (OLY.betIdx < BETS.length - 1) { OLY.betIdx++; updateOlyHud(); } };
+    $('olyTurboBtn').onclick = function () { OLY.turbo = !OLY.turbo; this.classList.toggle('on', OLY.turbo); };
+    $('olySettingsBtn').onclick = () => $('olySwitcherDrawer').classList.toggle('open');
+    $('olyCloseDrawerBtn').onclick = () => $('olySwitcherDrawer').classList.remove('open');
+    $('olyExitLobbyBtn').onclick = () => { $('olySwitcherDrawer').classList.remove('open'); showPage('lobby'); };
+    $('olyExitLoginBtn').onclick = () => { $('olySwitcherDrawer').classList.remove('open'); S.session = { isGuest: true, user: null }; showPage('login'); };
+
+    // Salju
+    const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+    const flakes = Array.from({ length: 48 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 2.5, vy: 0.5 + Math.random() * 1 }));
+    (function snow() {
+      ctx.clearRect(0, 0, W, H);
+      if (S.currentView === 'lobby' || S.currentView === 'login') {
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        for (const f of flakes) { f.y += f.vy; if (f.y > H) { f.y = -8; f.x = Math.random() * W; } ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+      }
+      requestAnimationFrame(snow);
+    })();
+  })();
   </script>
 </body>
 </html>
