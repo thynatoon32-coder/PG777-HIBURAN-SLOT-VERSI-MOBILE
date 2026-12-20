@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PG777 Cloud — Lobby Musim Dingin &amp; Gates of Olympus 1000</title>
+  <title>PG777 Cloud — Lobby Musim Dingin &amp; Terhubung ke Admin + Lucky Neko</title>
   <style>
     :root {
       --bg-login-image: url('https://ik.imagekit.io/lljy9te3w/download_zOdQUeQqa.png');
@@ -238,7 +238,6 @@
     .balance-value { font-size: 14.5px; font-weight: 900; color: #fff; }
     .btn-plus-inner { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #dcfce7; background: linear-gradient(180deg, #4ade80, #16a34a); color: #fff; font-size: 17px; font-weight: 900; display: grid; place-items: center; }
 
-    /* ================= TOP-RIGHT-ACTIONS (VERSI TERBARU) ================= */
     .top-right-actions {
       display: flex;
       align-items: center;
@@ -325,7 +324,7 @@
     .dock-left-group { display: flex; align-items: center; gap: 8px; }
     .btn-live-chat { min-height: 40px; padding: 7px 16px; border-radius: 999px; border: 2px solid #fef9c3; background: linear-gradient(180deg, #fde047, #eab308); color: #1e1b4b; font-size: 12.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; }
     .btn-promosi { min-height: 40px; padding: 7px 15px; border-radius: 999px; border: 2px solid #93c5fd; background: linear-gradient(180deg, #2563eb, #1d4ed8); color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
-    .dock-center-nav { display: flex; align-items: center; gap: 20px; }
+    .dock-center-nav { display: flex; align-items: center; gap: 16px; }
     .dock-nav-item { min-width: 48px; min-height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 800; }
     .dock-nav-item.active { color: #7dd3fc; }
     .btn-mulai-game { min-height: 48px; padding: 8px 22px; border-radius: 999px; border: 3px solid #fef9c3; background: linear-gradient(180deg, #fef08a, #f59e0b); color: #1e1b4b; display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
@@ -358,10 +357,10 @@
     .notice-banner { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700; }
     .notice-warn { background: rgba(69,26,3,0.88); border: 1px solid var(--gold-2); color: #fde047; }
     .notice-ok { background: rgba(6,78,59,0.72); border: 1px solid var(--emerald); color: #fff; }
-    .switch-pill { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #475569; border: 1.5px solid rgba(255,255,255,0.45); }
-    .switch-pill.on { background: #16a34a; }
-    .switch-knob { position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
-    .switch-pill.on .switch-knob { transform: translateX(20px); }
+    .tx-badge { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 900; }
+    .tx-pending { background: #fef08a; color: #713f12; }
+    .tx-sukses { background: #4ade80; color: #052e16; }
+    .tx-ditolak { background: #f87171; color: #450a0a; }
 
     /* ================= VIEW 3: OLYMPUS GAME ================= */
     #gameView { flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 50% 15%, #5b78c7, #1d2852 80%, #101633); }
@@ -471,8 +470,12 @@
         </div>
       </div>
 
-      <!-- MENU KANAN ATAS: top-right-actions -->
       <nav class="top-right-actions" aria-label="Menu Atas">
+        <button type="button" class="top-act-btn" id="topTxHistoryBtn">
+          <span class="notif-dot hidden" id="txPendingDot">0</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+          <span>Riwayat</span>
+        </button>
         <button type="button" class="top-act-btn" id="topPromoBtn">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 7h-2.18A3 3 0 0 0 12 5.26 3 3 0 0 0 6.18 7H4a2 2 0 0 0-2 2v3h9V7h2v5h9V9a2 2 0 0 0-2-2zM3 13v7a2 2 0 0 0 2 2h6v-9H3zm10 0v9h6a2 2 0 0 0 2-2v-7h-8z"/></svg>
           <span>Promosi</span>
@@ -502,7 +505,7 @@
       <button type="button" class="cat-pill" data-cat="new">New</button>
       <button type="button" class="cat-pill" data-cat="favorit">Favorite</button>
       <button type="button" class="cat-pill" data-cat="bandar">Bandar &amp; Poker</button>
-      <div class="cloud-banner-badge"><span class="pulse-dot"></span><span>CLOUD GAMING • 60 FPS</span></div>
+      <div class="cloud-banner-badge"><span class="pulse-dot"></span><span>SYNC ADMIN AKTIF • 60 FPS</span></div>
     </nav>
 
     <main class="main-stage">
@@ -522,6 +525,7 @@
           <button type="button" class="dock-nav-item active" id="homeDockBtn">Beranda</button>
           <button type="button" class="dock-nav-item" id="depositBtn">Deposit</button>
           <button type="button" class="dock-nav-item" id="withdrawBtn">Withdraw</button>
+          <button type="button" class="dock-nav-item" id="transferBtn">Send Coin</button>
           <button type="button" class="dock-nav-item" id="profilBtn">Profil</button>
         </div>
       </div>
@@ -531,7 +535,7 @@
     </footer>
   </section>
 
-  <!-- VIEW 3: GAME -->
+  <!-- VIEW 3: GAME BAWAAN (OLYMPUS / ARENA LAIN) -->
   <section id="gameView" class="page-view">
     <div class="olympus-stage-row">
       <div class="oly-left-col">
@@ -591,12 +595,64 @@
   (function () {
     'use strict';
     const $ = (id) => document.getElementById(id);
-    const STORAGE_ACCOUNTS = 'pg77_pg777_accounts_v1';
+
+    // ===== SHARED STORAGE KEYS (SINKRON PENUH DENGAN admin_3.html & Lucky Cat Neko.html) =====
+    const KEY_USERS = 'upbet200_users';
+    const KEY_TXS = 'upbet200_transactions';
+    const KEY_HISTORY = 'upbet200_game_history';
+    const KEY_BANKS = 'upbet200_banks';
+    const KEY_SETTINGS = 'upbet200_settings';
+    const KEY_ACTIVE_SESSION = 'pg777_active_session';
     const STORAGE_FAVS = 'pg77_pg777_favorites_v1';
-    const STORAGE_WIND = 'pg77_pg777_wind_v1';
+
+    const DEFAULT_ADMIN_USERS = [
+      {
+        username: 'Cendol4d',
+        password: 'password123',
+        fullName: 'I KOMANG KAE',
+        phone: '081234567890',
+        ip: '114.122.100.146',
+        lastActivity: '14 Des 2024 20:15',
+        paymentAccount: 'DANA - 081234567890 - I KOMANG KAE',
+        status: 'Active',
+        balance: 1500000,
+        winrateMode: 'gacor',
+        winratePct: 98,
+        userId: '10004821',
+        inbox: [{ title: 'Selamat Datang!', body: 'Akun Anda sudah terhubung dengan panel admin.', reward: 0, claimed: true }]
+      },
+      {
+        username: 'user88',
+        password: 'user888',
+        fullName: 'BAYU WIDHIYANTO',
+        phone: '081298765432',
+        ip: '182.1.44.210',
+        lastActivity: 'Hari Ini 19:40',
+        paymentAccount: 'BCA - 8830192831 - BAYU WIDHIYANTO',
+        status: 'Active',
+        balance: 500000,
+        winrateMode: 'normal',
+        winratePct: 96,
+        userId: '10009283',
+        inbox: [{ title: 'Selamat Datang!', body: 'Akun Anda sudah terhubung dengan panel admin.', reward: 0, claimed: true }]
+      }
+    ];
+
+    const DEFAULT_BANKS = [
+      { id: 1, name: 'BCA', holder: 'PT UPBET DIGITAL', number: '8830192831', status: 'AKTIF' },
+      { id: 2, name: 'MANDIRI', holder: 'PT UPBET DIGITAL', number: '131000928312', status: 'AKTIF' },
+      { id: 3, name: 'DANA', holder: 'UPBET OFFICIAL', number: '081234567890', status: 'AKTIF' },
+      { id: 4, name: 'QRIS', holder: 'ALL PAYMENT GATEWAY', number: 'SCAN-QR-CODE-ONLINE', status: 'AKTIF' }
+    ];
+
     const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const formatRp = (n) => 'Rp ' + Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
     const formatNum = (n) => Math.max(0, Math.round(Number(n) || 0)).toLocaleString('id-ID');
+    const nowLabel = () => {
+      const d = new Date();
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+             d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    };
 
     let toastTimer = null;
     function showToast(msg) {
@@ -604,7 +660,41 @@
       box.textContent = msg;
       box.style.display = 'block';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2600);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3200);
+    }
+
+    const loadJson = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
+    const getUsers = () => {
+      let raw = localStorage.getItem(KEY_USERS);
+      if (!raw) {
+        localStorage.setItem(KEY_USERS, JSON.stringify(DEFAULT_ADMIN_USERS));
+        return DEFAULT_ADMIN_USERS.map((u) => ({ ...u }));
+      }
+      try {
+        const list = JSON.parse(raw);
+        return Array.isArray(list) ? list : [];
+      } catch { return []; }
+    };
+    const saveUsers = (users) => {
+      try { localStorage.setItem(KEY_USERS, JSON.stringify(users)); } catch {}
+    };
+    const getTxs = () => loadJson(KEY_TXS, []);
+    const saveTxs = (txs) => { try { localStorage.setItem(KEY_TXS, JSON.stringify(txs)); } catch {} };
+    const getHistory = () => loadJson(KEY_HISTORY, []);
+    const saveHistory = (hist) => { try { localStorage.setItem(KEY_HISTORY, JSON.stringify(hist)); } catch {} };
+    const getBanks = () => {
+      let raw = localStorage.getItem(KEY_BANKS);
+      if (!raw) {
+        localStorage.setItem(KEY_BANKS, JSON.stringify(DEFAULT_BANKS));
+        return DEFAULT_BANKS.slice();
+      }
+      return loadJson(KEY_BANKS, DEFAULT_BANKS);
+    };
+    const getSettings = () => loadJson(KEY_SETTINGS, {});
+
+    function saveSessionState(sessionObj) {
+      S.session = sessionObj;
+      try { localStorage.setItem(KEY_ACTIVE_SESSION, JSON.stringify(sessionObj)); } catch {}
     }
 
     const ICONS = {
@@ -619,10 +709,11 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
+    // DAFTAR GAME: Lucky Neko (id 105) langsung terhubung ke file "Lucky Cat Neko.html"
     const GAMES_CATALOG = [
       { id: 3, title: 'Mahjong Ways 2', provider: 'PG SOFT', badge: 'HOT', activePlayers: 10000, cat: 'hot', isBandar: true, img: 'https://ik.imagekit.io/gjytmmsqq/Mahjong%20Ways%204_KmsXSVhwU.png?updatedAt=1795354509900', fallback: svgCardDataUri('Mahjong Ways 2','PG SOFT','🀄','#15803d','#064e3b'), rtp:'96.95%' },
       { id: 104, title: 'Wild Bounty Showdown', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6387, cat: 'hot', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/wild-bounty-showdown(1).webp?updatedAt=1794978067793', fallback: svgCardDataUri('Wild Bounty','PG SOFT','🤠','#b45309','#451a03'), rtp:'96.75%' },
-      { id: 105, title: 'Lucky Neko', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6580, cat: 'hot', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/lucky-neko(1).webp?updatedAt=1794978065491', fallback: svgCardDataUri('Lucky Neko','PG SOFT','🐱','#be185d','#500724'), rtp:'96.73%' },
+      { id: 105, title: 'Lucky Neko', provider: 'PG SOFT', badge: 'HOT', activePlayers: 6580, cat: 'hot', isBandar: false, externalUrl: 'Lucky Cat Neko.html', img: 'https://ik.imagekit.io/gjytmmsqq/lucky-neko(1).webp?updatedAt=1794978065491', fallback: svgCardDataUri('Lucky Neko','PG SOFT','🐱','#be185d','#500724'), rtp:'96.73%' },
       { id: 202, title: 'Sweet Bonanza 1000', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 1000, cat: 'new', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/sweet-bonanza-1000(1)_JMq56K99NQ.webp?updatedAt=1795414977064', fallback: svgCardDataUri('Sweet Bonanza','PRAGMATIC PLAY','🍭','#db2777','#701a75'), rtp:'96.53%' },
       { id: 106, title: 'Aztec Gems', provider: 'PRAGMATIC PLAY', badge: 'NEW', activePlayers: 10000, cat: 'new', isBandar: false, img: 'https://ik.imagekit.io/gjytmmsqq/Aztec-Gems(1)_euGeFHrMq.webp', fallback: svgCardDataUri('Aztec Gems','PRAGMATIC PLAY','💎','#047857','#022c22'), rtp:'96.52%' },
       { id: 107, title: 'Mahjong Wins 3', provider: 'PRAGMATIC PLAY', badge: 'HOT', activePlayers: 7203, cat: 'hot', isBandar: true, img: 'https://ik.imagekit.io/gjytmmsqq/mahjong-wins-3_f8BouQj9PM.webp?updatedAt=1795414977665', fallback: svgCardDataUri('Mahjong Wins 3','PRAGMATIC PLAY','🐉','#166534','#052e16'), rtp:'96.80%' },
@@ -641,50 +732,88 @@
       { n:'Permata Biru', w:14, pay:[0.25,0.75,2], svg:'<svg viewBox="0 0 80 80"><polygon points="40,8 70,40 40,72 10,40" fill="#0284c7" stroke="#fde047" stroke-width="3"/></svg>' }
     ];
 
-    const loadJson = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
-    const saveAccounts = () => { try { localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(S.accounts)); } catch {} };
     const saveFavs = () => { try { localStorage.setItem(STORAGE_FAVS, JSON.stringify(S.favorites)); } catch {} };
 
     const S = {
       currentView: 'login',
-      accounts: loadJson(STORAGE_ACCOUNTS, []),
+      accounts: getUsers(),
       favorites: loadJson(STORAGE_FAVS, [3, 105, 5]),
-      windEnabled: localStorage.getItem(STORAGE_WIND) !== '0',
-      session: { isGuest: true, user: null },
+      session: loadJson(KEY_ACTIVE_SESSION, { isGuest: true, username: null }),
       selectedCategory: 'populer',
-      selectedGameId: 3
+      selectedGameId: 105,
+      lastBroadcast: (getSettings().broadcast || '')
     };
 
-    const currentUser = () => S.session.isGuest || !S.session.user ? null : (S.accounts.find((a) => a.username === S.session.user.username) || S.session.user);
-    const isBound = () => !S.session.isGuest && !!currentUser();
+    const reloadAccounts = () => { S.accounts = getUsers(); };
+    const saveAccounts = () => { saveUsers(S.accounts); };
+    const currentUser = () => {
+      if (S.session.isGuest || !S.session.username) return null;
+      return S.accounts.find((a) => a.username.toLowerCase() === S.session.username.toLowerCase()) || null;
+    };
+    const isBound = () => !S.session.isGuest && !!currentUser() && currentUser().status === 'Active';
+
+    // Sinkronisasi Real-Time dari Tab admin_3.html & Lucky Cat Neko.html
+    window.addEventListener('storage', (e) => {
+      if (e.key === KEY_USERS || e.key === KEY_TXS) {
+        reloadAccounts();
+        const u = currentUser();
+        if (u && u.status === 'Suspend') {
+          showToast('Akun Anda telah disuspend oleh Admin.');
+          saveSessionState({ isGuest: true, username: null });
+          showPage('login');
+          return;
+        }
+        syncLobbyHeader();
+        updateOlyHud();
+      } else if (e.key === KEY_SETTINGS) {
+        const st = getSettings();
+        if (st.broadcast && st.broadcast !== S.lastBroadcast) {
+          S.lastBroadcast = st.broadcast;
+          showToast(st.broadcast);
+        }
+      }
+    });
 
     function showPage(name) {
       S.currentView = name;
       ['loginView', 'lobbyView', 'gameView'].forEach((id) => $(id).classList.toggle('active-view', id === name + 'View'));
-      if (name === 'lobby') { syncLobbyHeader(); renderGames(); }
+      if (name === 'lobby') { reloadAccounts(); syncLobbyHeader(); renderGames(); }
     }
 
     function syncLobbyHeader() {
       const u = currentUser();
       const mulaiBtn = $('mulaiGameBtn');
+      const txDot = $('txPendingDot');
       if (!u) {
         $('displayUserName').textContent = 'Pengunjung';
         $('displayUserSub').textContent = 'Status: Belum Terikat';
         $('displayUserSub').classList.add('guest-warn');
         $('coinBalance').textContent = 'Rp 0';
         $('inboxDot').classList.add('hidden');
+        txDot.classList.add('hidden');
         mulaiBtn.classList.add('locked');
         $('mulaiBtnText').innerHTML = '<span>TERKUNCI</span><span>IKAT AKUN</span>';
       } else {
         $('displayUserName').textContent = u.username;
-        $('displayUserSub').textContent = 'ID: ' + u.userId;
-        $('displayUserSub').classList.remove('guest-warn');
+        $('displayUserSub').textContent = u.status === 'Pending' ? 'Status: Menunggu Admin' : 'ID: ' + (u.userId || u.username);
+        $('displayUserSub').classList.toggle('guest-warn', u.status !== 'Active');
         $('coinBalance').textContent = formatRp(u.balance);
+
         const unread = (u.inbox || []).filter((i) => !i.claimed).length;
         $('inboxDot').textContent = String(unread);
         $('inboxDot').classList.toggle('hidden', unread === 0);
-        mulaiBtn.classList.remove('locked');
-        $('mulaiBtnText').innerHTML = '<span>CLOUD</span><span>PLAY</span>';
+
+        const pendingTx = getTxs().filter((t) => t.username && t.username.toLowerCase() === u.username.toLowerCase() && t.status === 'PENDING').length;
+        txDot.textContent = String(pendingTx);
+        txDot.classList.toggle('hidden', pendingTx === 0);
+
+        if (u.status === 'Active') {
+          mulaiBtn.classList.remove('locked');
+          $('mulaiBtnText').innerHTML = '<span>CLOUD</span><span>PLAY</span>';
+        } else {
+          mulaiBtn.classList.add('locked');
+          $('mulaiBtnText').innerHTML = '<span>PENDING</span><span>ADMIN</span>';
+        }
       }
     }
 
@@ -702,7 +831,7 @@
         <div class="game-card${g.id === S.selectedGameId ? ' selected' : ''}" data-gid="${g.id}">
           <img src="${escapeHtml(g.img)}" data-fallback="${escapeHtml(g.fallback)}" alt="${escapeHtml(g.title)}" />
           <div class="card-ribbon-top${g.badge === 'NEW' ? ' new' : ''}">${g.badge}</div>
-          <div class="card-cloud-tag">${g.activePlayers}</div>
+          <div class="card-cloud-tag">${g.externalUrl ? 'LINK' : g.activePlayers}</div>
           <div class="card-caption-overlay">
             <div class="card-game-title">${escapeHtml(g.title)}</div>
             <div class="card-game-prov">${escapeHtml(g.provider)}</div>
@@ -729,10 +858,10 @@
               <img src="${escapeHtml(game.img)}" onerror="this.src='${escapeHtml(game.fallback)}'" alt="${escapeHtml(game.title)}" />
               <button type="button" class="fav-heart-btn" id="detailFavBtn" style="color:${fav?'#f43f5e':'#fff'};">♥</button>
             </div>
-            <button type="button" class="btn-gold-submit" id="detailLaunchBtn">${isBound() ? 'Mainkan Sekarang' : 'Ikat Akun untuk Main'}</button>
+            <button type="button" class="btn-gold-submit" id="detailLaunchBtn">${isBound() ? 'Mainkan Sekarang' : 'Menunggu Persetujuan / Ikat Akun'}</button>
           </div>
           <div class="detail-col"><div class="stat-grid"><div class="stat-tile"><small>RTP</small><strong>${game.rtp}</strong></div><div class="stat-tile"><small>Pemain</small><strong>${game.activePlayers}</strong></div></div></div>
-          <div class="detail-col"><div class="review-card"><strong style="color:#fde047;">Ulasan Pemain</strong><p style="font-size:12px;color:#cbd5e1;">Grafik halus 60 FPS di tampilan lanskap.</p></div></div>
+          <div class="detail-col"><div class="review-card"><strong style="color:#fde047;">Status Koneksi</strong><p style="font-size:12px;color:#cbd5e1;">${game.externalUrl ? 'Terhubung langsung ke file <strong>' + escapeHtml(game.externalUrl) + '</strong>' : 'Arena Cloud 60 FPS built-in.'}</p></div></div>
         </div>`;
       $('closeDetailBtn').onclick = () => $('gameDetailOverlay').classList.remove('active');
       $('detailFavBtn').onclick = () => { S.favorites = fav ? S.favorites.filter((x) => x !== game.id) : [...S.favorites, game.id]; saveFavs(); openGameDetail(game); };
@@ -747,64 +876,194 @@
     }
 
     function openLobbyModal(type) {
+      reloadAccounts();
       const u = currentUser();
+
       if (type === 'PROFIL') {
         if (!u) {
-          renderModalShell('Profil & Ikat Akun PG777', `
-            <div class="notice-banner notice-warn">Mode Pengunjung (Saldo Rp 0). Daftar cepat di bawah untuk membuka semua game.</div>
+          renderModalShell('Daftar & Ikat Akun (Wajib Approval Admin)', `
+            <div class="notice-banner notice-warn">Setiap akun baru akan berstatus <strong>PENDING</strong> dan harus disetujui Admin sebelum bisa bermain.</div>
             <div class="form-row-2">
               <div class="form-group"><label>Username</label><input id="bindUser" class="auth-input" style="padding-left:12px;" placeholder="SultanSalju" /></div>
               <div class="form-group"><label>Kata Sandi</label><input id="bindPwd" type="password" class="auth-input" style="padding-left:12px;" placeholder="Min. 6 karakter" /></div>
             </div>
             <div class="form-row-2">
-              <div class="form-group"><label>PIN (6 Digit)</label><input id="bindPin" maxlength="6" class="auth-input" style="padding-left:12px;" placeholder="123456" /></div>
+              <div class="form-group"><label>Nama Lengkap Rekening</label><input id="bindFullName" class="auth-input" style="padding-left:12px;" placeholder="BUDI SANTOSO" /></div>
               <div class="form-group"><label>No Rekening / E-Wallet</label><input id="bindAccNum" class="auth-input" style="padding-left:12px;" placeholder="081234567890" /></div>
             </div>
-            <button type="button" class="btn-gold-submit" id="submitBindBtn">IKAT AKUN &amp; BONUS Rp 250.000</button>
+            <button type="button" class="btn-gold-submit" id="submitBindBtn">AJUKAN PENDAFTARAN KE ADMIN</button>
           `);
           $('submitBindBtn').onclick = () => {
             const username = $('bindUser').value.trim();
             const password = $('bindPwd').value;
+            const fullName = ($('bindFullName').value.trim() || username).toUpperCase();
+            const accNum = $('bindAccNum').value.trim() || '081234567890';
             if (username.length < 4 || password.length < 6) { showToast('Username min. 4 huruf & sandi min. 6 karakter.'); return; }
-            const newAcc = { username, password, userId: String(Math.floor(10000000 + Math.random() * 89999999)), accountNumber: $('bindAccNum').value.trim() || '-', balance: 250000, inbox: [{ title: 'Hadiah Musim Dingin!', body: 'Klaim koin virtual Rp 150.000.', reward: 150000, claimed: false }] };
-            S.accounts.push(newAcc); saveAccounts(); S.session = { isGuest: false, user: newAcc };
-            syncLobbyHeader(); $('appModalOverlay').classList.remove('active'); showToast(`Akun ${username} aktif! Bonus Rp 250.000.`);
+            if (S.accounts.some((a) => a.username.toLowerCase() === username.toLowerCase())) {
+              showToast('Username sudah terdaftar! Silakan login.');
+              return;
+            }
+            const newAcc = {
+              username,
+              password,
+              fullName,
+              phone: accNum,
+              ip: '114.122.100.' + Math.floor(Math.random() * 200 + 10),
+              lastActivity: nowLabel(),
+              paymentAccount: `DANA - ${accNum} - ${fullName}`,
+              status: 'Pending',
+              balance: 0,
+              winrateMode: 'normal',
+              winratePct: 96,
+              userId: String(Math.floor(10000000 + Math.random() * 89999999)),
+              inbox: [{ title: 'Menunggu Persetujuan Admin', body: 'Akun Anda sedang ditinjau oleh admin. Setelah disetujui, Anda dapat bermain dan bertransaksi.', reward: 0, claimed: true }]
+            };
+            S.accounts.push(newAcc);
+            saveAccounts();
+            $('appModalOverlay').classList.remove('active');
+            showToast(`Pendaftaran ${username} dikirim! Menunggu persetujuan Admin.`);
           };
         } else {
           renderModalShell('Profil & Pengaturan', `
-            <div class="notice-banner notice-ok">Akun Terverifikasi • Saldo ${formatRp(u.balance)}</div>
+            <div class="notice-banner ${u.status === 'Active' ? 'notice-ok' : 'notice-warn'}">Status Akun: <strong>${escapeHtml(u.status)}</strong> • Saldo ${formatRp(u.balance)}</div>
             <div class="info-row"><span>Username</span><span>${escapeHtml(u.username)}</span></div>
-            <div class="info-row"><span>ID Resmi</span><span>${escapeHtml(u.userId)}</span></div>
+            <div class="info-row"><span>ID Resmi</span><span>${escapeHtml(u.userId || u.username)}</span></div>
+            <div class="info-row"><span>Rekening</span><span>${escapeHtml(u.paymentAccount || '-')}</span></div>
             <button type="button" class="btn-gold-submit" id="modalLogoutBtn" style="background:#b91c1c;">Keluar ke Login</button>
           `);
-          $('modalLogoutBtn').onclick = () => { $('appModalOverlay').classList.remove('active'); S.session = { isGuest: true, user: null }; showPage('login'); };
+          $('modalLogoutBtn').onclick = () => { $('appModalOverlay').classList.remove('active'); saveSessionState({ isGuest: true, username: null }); showPage('login'); };
         }
         return;
       }
-      if (!u && type !== 'LIVE_CHAT') {
-        renderModalShell('Akses Terkunci', '<div class="notice-banner notice-warn">Ikat akun di menu Profil terlebih dahulu.</div><button type="button" class="btn-gold-submit" id="goBindBtn">Buka Profil</button>');
+
+      if (!u && type !== 'LIVE_CHAT' && type !== 'PROMO') {
+        renderModalShell('Akses Terkunci', '<div class="notice-banner notice-warn">Ikat atau masuk ke akun Anda terlebih dahulu.</div><button type="button" class="btn-gold-submit" id="goBindBtn">Buka Profil / Daftar</button>');
         $('goBindBtn').onclick = () => openLobbyModal('PROFIL');
         return;
       }
+
       if (type === 'DEPOSIT') {
-        renderModalShell('Deposit Saldo', `<input id="depAmt" type="number" class="auth-input" style="padding-left:12px;" value="100000" /><button type="button" class="btn-gold-submit" id="depOkBtn">KONFIRMASI DEPOSIT</button>`);
-        $('depOkBtn').onclick = () => { const a = Number($('depAmt').value); if (a >= 10000) { u.balance += a; saveAccounts(); syncLobbyHeader(); $('appModalOverlay').classList.remove('active'); showToast(`Deposit ${formatRp(a)} berhasil.`); } };
+        const banks = getBanks().filter((b) => b.status === 'AKTIF');
+        const bankOpts = banks.map((b) => `<option value="${escapeHtml(b.name)} - ${escapeHtml(b.number)} (${escapeHtml(b.holder)})">${escapeHtml(b.name)} - ${escapeHtml(b.number)} (${escapeHtml(b.holder)})</option>`).join('');
+        renderModalShell('Deposit Saldo (Approval Admin)', `
+          <div class="notice-banner notice-warn">Saldo akan otomatis masuk setelah permintaan Deposit <strong>di-Approve Admin</strong>.</div>
+          <div class="form-group"><label>Rekening Tujuan</label><select id="depBank" class="auth-input" style="padding-left:12px;">${bankOpts || '<option value="MANUAL">Transfer Bank</option>'}</select></div>
+          <div class="form-group"><label>Nominal Deposit (Rp)</label><input id="depAmt" type="number" class="auth-input" style="padding-left:12px;" value="100000" min="10000" /></div>
+          <button type="button" class="btn-gold-submit" id="depOkBtn">AJUKAN DEPOSIT (PENDING)</button>
+        `);
+        $('depOkBtn').onclick = () => {
+          const a = Number($('depAmt').value);
+          const method = $('depBank').value;
+          if (a < 10000) { showToast('Minimal deposit Rp 10.000.'); return; }
+          const txs = getTxs();
+          txs.unshift({
+            id: 'DEP-' + Date.now(),
+            type: 'Deposit',
+            time: nowLabel(),
+            username: u.username,
+            method,
+            ref: 'PG777-' + Math.floor(1000 + Math.random() * 9000),
+            amount: a,
+            status: 'PENDING'
+          });
+          saveTxs(txs);
+          syncLobbyHeader();
+          $('appModalOverlay').classList.remove('active');
+          showToast(`Deposit ${formatRp(a)} terkirim! Menunggu persetujuan Admin.`);
+        };
       } else if (type === 'WITHDRAW') {
-        renderModalShell('Withdraw Saldo', `<div class="info-row"><span>Saldo</span><span>${formatRp(u.balance)}</span></div><input id="wdAmt" type="number" class="auth-input" style="padding-left:12px;" placeholder="Min 50.000" /><button type="button" class="btn-gold-submit" id="wdOkBtn">AJUKAN WITHDRAW</button>`);
-        $('wdOkBtn').onclick = () => { const a = Number($('wdAmt').value); if (a >= 50000 && a <= u.balance) { u.balance -= a; saveAccounts(); syncLobbyHeader(); $('appModalOverlay').classList.remove('active'); showToast(`Withdraw ${formatRp(a)} diajukan.`); } };
+        renderModalShell('Withdraw Saldo (Approval Admin)', `
+          <div class="notice-banner notice-warn">Saldo ditahan sementara selama proses <strong>PENDING</strong>. Jika Admin menolak (Reject), saldo otomatis dikembalikan.</div>
+          <div class="info-row"><span>Saldo Tersedia</span><span>${formatRp(u.balance)}</span></div>
+          <div class="info-row"><span>Tujuan</span><span>${escapeHtml(u.paymentAccount || '-')}</span></div>
+          <div class="form-group"><label>Nominal Withdraw (Rp)</label><input id="wdAmt" type="number" class="auth-input" style="padding-left:12px;" placeholder="Min 50.000" min="50000" /></div>
+          <button type="button" class="btn-gold-submit" id="wdOkBtn">AJUKAN WITHDRAW (PENDING)</button>
+        `);
+        $('wdOkBtn').onclick = () => {
+          const a = Number($('wdAmt').value);
+          if (a < 50000 || a > u.balance) { showToast('Nominal tidak valid atau saldo kurang.'); return; }
+          u.balance -= a;
+          u.lastActivity = nowLabel();
+          saveAccounts();
+          const txs = getTxs();
+          txs.unshift({
+            id: 'WD-' + Date.now(),
+            type: 'Withdraw',
+            time: nowLabel(),
+            username: u.username,
+            method: u.paymentAccount || 'DANA',
+            amount: a,
+            status: 'PENDING'
+          });
+          saveTxs(txs);
+          syncLobbyHeader();
+          $('appModalOverlay').classList.remove('active');
+          showToast(`Withdraw ${formatRp(a)} diajukan! Menunggu persetujuan Admin.`);
+        };
+      } else if (type === 'TRANSFER') {
+        renderModalShell('Send Coin / Transfer (Approval Admin)', `
+          <div class="notice-banner notice-warn">Transfer koin ke pemain lain wajib <strong>di-Approve Admin</strong>. Saldo ditahan selama status PENDING.</div>
+          <div class="info-row"><span>Saldo Anda</span><span>${formatRp(u.balance)}</span></div>
+          <div class="form-group"><label>Username Penerima</label><input id="tfTarget" class="auth-input" style="padding-left:12px;" placeholder="Contoh: user88" /></div>
+          <div class="form-group"><label>Nominal Transfer (Rp)</label><input id="tfAmt" type="number" class="auth-input" style="padding-left:12px;" value="50000" min="10000" /></div>
+          <button type="button" class="btn-gold-submit" id="tfOkBtn">AJUKAN SEND COIN (PENDING)</button>
+        `);
+        $('tfOkBtn').onclick = () => {
+          const targetName = $('tfTarget').value.trim();
+          const a = Number($('tfAmt').value);
+          if (!targetName || targetName.toLowerCase() === u.username.toLowerCase()) { showToast('Username penerima tidak valid.'); return; }
+          const targetUser = S.accounts.find((x) => x.username.toLowerCase() === targetName.toLowerCase());
+          if (!targetUser) { showToast(`Username "${targetName}" tidak ditemukan.`); return; }
+          if (a < 10000 || a > u.balance) { showToast('Nominal minimal Rp 10.000 & tidak boleh melebihi saldo.'); return; }
+          u.balance -= a;
+          u.lastActivity = nowLabel();
+          saveAccounts();
+          const txs = getTxs();
+          txs.unshift({
+            id: 'TF-' + Date.now(),
+            type: 'Transfer',
+            time: nowLabel(),
+            username: u.username,
+            targetUsername: targetUser.username,
+            method: `Transfer ke ${targetUser.username}`,
+            amount: a,
+            status: 'PENDING'
+          });
+          saveTxs(txs);
+          syncLobbyHeader();
+          $('appModalOverlay').classList.remove('active');
+          showToast(`Send Coin ${formatRp(a)} ke ${targetUser.username} menunggu persetujuan Admin.`);
+        };
+      } else if (type === 'TX_HISTORY') {
+        const myTxs = getTxs().filter((t) => t.username && t.username.toLowerCase() === u.username.toLowerCase());
+        const rows = myTxs.length ? myTxs.map((t) => {
+          const cls = t.status === 'SUKSES' ? 'tx-sukses' : (t.status === 'DITOLAK' ? 'tx-ditolak' : 'tx-pending');
+          return `<div class="review-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="color:#fde047;">${escapeHtml(t.type)} • ${formatRp(t.amount)}</strong>
+              <span class="tx-badge ${cls}">${escapeHtml(t.status)}</span>
+            </div>
+            <p style="font-size:11px;color:#cbd5e1;margin-top:4px;">${escapeHtml(t.method || '')} • ${escapeHtml(t.time || '')}</p>
+          </div>`;
+        }).join('') : '<div class="review-card"><p style="font-size:12px;color:#cbd5e1;">Belum ada riwayat transaksi.</p></div>';
+        renderModalShell('Riwayat Transaksi Saya', rows);
       } else if (type === 'INBOX') {
-        renderModalShell('Kotak Masuk', (u.inbox || []).map((it, idx) => `<div class="review-card"><div style="display:flex;justify-content:space-between;"><strong style="color:#fde047;">${escapeHtml(it.title)}</strong>${it.reward ? `<button type="button" class="chip-btn active" data-ib="${idx}" ${it.claimed?'disabled':''}>${it.claimed?'Diklaim':'Klaim '+formatRp(it.reward)}</button>` : ''}</div><p style="font-size:12px;color:#cbd5e1;">${escapeHtml(it.body)}</p></div>`).join(''));
+        const list = u.inbox || [];
+        const bcast = getSettings().broadcast;
+        const bcastHtml = bcast ? `<div class="review-card"><strong style="color:#fde047;">Pengumuman Admin</strong><p style="font-size:12px;color:#fff;">${escapeHtml(bcast)}</p></div>` : '';
+        const itemsHtml = list.length ? list.map((it, idx) => `<div class="review-card"><div style="display:flex;justify-content:space-between;"><strong style="color:#fde047;">${escapeHtml(it.title)}</strong>${it.reward ? `<button type="button" class="chip-btn active" data-ib="${idx}" ${it.claimed?'disabled':''}>${it.claimed?'Diklaim':'Klaim '+formatRp(it.reward)}</button>` : ''}</div><p style="font-size:12px;color:#cbd5e1;">${escapeHtml(it.body)}</p></div>`).join('') : '';
+        renderModalShell('Kotak Masuk', bcastHtml + (itemsHtml || '<div class="review-card"><p style="font-size:12px;color:#cbd5e1;">Belum ada pesan baru.</p></div>'));
         $('appModalCard').querySelectorAll('[data-ib]').forEach((b) => { b.onclick = () => { const it = u.inbox[Number(b.dataset.ib)]; if (!it.claimed) { it.claimed = true; u.balance += it.reward; saveAccounts(); syncLobbyHeader(); openLobbyModal('INBOX'); showToast(`Klaim ${formatRp(it.reward)} berhasil!`); } }; });
       } else if (type === 'PROMO') {
         renderModalShell('Promosi Spesial PG777', '<div class="review-card"><strong style="color:#fde047;">Bonus Musim Dingin</strong><p style="font-size:12px;color:#cbd5e1;">Mainkan semua game 60 FPS langsung dari cloud.</p></div>');
       } else if (type === 'LIVE_CHAT') {
-        renderModalShell('Live Chat CS Winter 24/7', '<div class="review-card"><strong style="color:#fde047;">CS Winter Support</strong><p style="font-size:12px;color:#cbd5e1;">Halo! Ada yang bisa kami bantu seputar akun PG777?</p></div>');
+        renderModalShell('Live Chat CS Winter 24/7', '<div class="review-card"><strong style="color:#fde047;">CS Winter Support</strong><p style="font-size:12px;color:#cbd5e1;">Halo! Semua transaksi Deposit, Withdraw, Transfer, dan Pendaftaran diproses langsung oleh Admin.</p></div>');
       }
     }
 
     // Handler tombol login & top-right-actions
-    $('enterGuestBtn').onclick = () => { S.session = { isGuest: true, user: null }; showPage('lobby'); };
-    $('guestHintBtn').onclick = () => { S.session = { isGuest: true, user: null }; showPage('lobby'); openLobbyModal('PROFIL'); };
+    $('enterGuestBtn').onclick = () => { saveSessionState({ isGuest: true, username: null }); showPage('lobby'); };
+    $('guestHintBtn').onclick = () => { saveSessionState({ isGuest: true, username: null }); showPage('lobby'); openLobbyModal('PROFIL'); };
     $('forgotPwdBtn').onclick = () => openLobbyModal('LIVE_CHAT');
     $('loginSendCoinBtn').onclick = () => showToast('Masuk atau daftar akun terlebih dahulu.');
     $('loginPesanBtn').onclick = () => openLobbyModal('LIVE_CHAT');
@@ -813,29 +1072,52 @@
     $('toggleLoginPwdBtn').onclick = function () { const i = $('loginPassword'); i.type = i.type === 'password' ? 'text' : 'password'; };
     $('loginForm').onsubmit = (e) => {
       e.preventDefault();
-      const acc = S.accounts.find((a) => a.username.toLowerCase() === $('loginUsername').value.trim().toLowerCase() && a.password === $('loginPassword').value);
-      if (!acc) { $('loginError').textContent = 'Akun belum terdaftar atau sandi salah.'; $('loginError').style.display = 'block'; return; }
-      S.session = { isGuest: false, user: acc }; showPage('lobby');
+      reloadAccounts();
+      const uname = $('loginUsername').value.trim().toLowerCase();
+      const pwd = $('loginPassword').value;
+      const acc = S.accounts.find((a) => a.username.toLowerCase() === uname && a.password === pwd);
+      if (!acc) {
+        $('loginError').textContent = 'Akun belum terdaftar atau sandi salah.';
+        $('loginError').style.display = 'block';
+        return;
+      }
+      if (acc.status === 'Pending') {
+        $('loginError').textContent = 'Akun Anda masih PENDING menunggu persetujuan Admin.';
+        $('loginError').style.display = 'block';
+        return;
+      }
+      if (acc.status === 'Suspend') {
+        $('loginError').textContent = 'Akun Anda sedang disuspend oleh Admin.';
+        $('loginError').style.display = 'block';
+        return;
+      }
+      acc.lastActivity = nowLabel();
+      saveAccounts();
+      $('loginError').style.display = 'none';
+      saveSessionState({ isGuest: false, username: acc.username });
+      showPage('lobby');
     };
 
+    $('topTxHistoryBtn')?.addEventListener('click', () => openLobbyModal('TX_HISTORY'));
     $('topPromoBtn')?.addEventListener('click', () => openLobbyModal('PROMO'));
     $('topLiveChatBtn')?.addEventListener('click', () => openLobbyModal('LIVE_CHAT'));
     $('topInboxBtn')?.addEventListener('click', () => openLobbyModal('INBOX'));
     $('topSettingsBtn')?.addEventListener('click', () => openLobbyModal('PROFIL'));
-    $('logoutBtn')?.addEventListener('click', () => { S.session = { isGuest: true, user: null }; showPage('login'); });
+    $('logoutBtn')?.addEventListener('click', () => { saveSessionState({ isGuest: true, username: null }); showPage('login'); });
 
     $('topProfileBtn').onclick = () => openLobbyModal('PROFIL');
     $('profilBtn').onclick = () => openLobbyModal('PROFIL');
     $('quickClaimBtn').onclick = () => openLobbyModal('DEPOSIT');
     $('depositBtn').onclick = () => openLobbyModal('DEPOSIT');
     $('withdrawBtn').onclick = () => openLobbyModal('WITHDRAW');
+    $('transferBtn').onclick = () => openLobbyModal('TRANSFER');
     $('promoBtn').onclick = () => openLobbyModal('PROMO');
     $('liveChatBtn').onclick = () => openLobbyModal('LIVE_CHAT');
     $('homeDockBtn').onclick = () => { S.selectedCategory = 'populer'; renderGames(); };
-    $('mulaiGameBtn').onclick = () => { if (!isBound()) openLobbyModal('PROFIL'); else launchCloudGame(S.selectedGameId || 3); };
+    $('mulaiGameBtn').onclick = () => { if (!isBound()) openLobbyModal('PROFIL'); else launchCloudGame(S.selectedGameId || 105); };
     $('catTabs').querySelectorAll('.cat-pill').forEach((btn) => { btn.onclick = () => { $('catTabs').querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); S.selectedCategory = btn.dataset.cat; renderGames(); }; });
 
-    // Engine Game Olympus Sederhana
+    // Engine Game Olympus + Redirect Otomatis ke File Eksternal (Lucky Cat Neko.html)
     const BETS = [200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
     const OLY = { betIdx: 3, turbo: false, busy: false, board: [] };
     const randCell = () => Math.random() < 0.04 ? { s: 'M', m: [2,3,5,10,25][Math.floor(Math.random()*5)] } : { s: Math.floor(Math.random() * OLY_SYMS.length) };
@@ -852,6 +1134,13 @@
     }
     function launchCloudGame(id) {
       S.selectedGameId = id;
+      const g = GAMES_CATALOG.find((x) => x.id === id);
+      const u = currentUser();
+      if (g && g.externalUrl) {
+        saveSessionState({ isGuest: false, username: u.username });
+        window.location.href = `${g.externalUrl}?user=${encodeURIComponent(u.username)}`;
+        return;
+      }
       $('cloudBootOverlay').classList.add('show');
       showPage('game');
       OLY.board = Array.from({ length: 30 }, randCell);
@@ -859,20 +1148,55 @@
       setTimeout(() => $('cloudBootOverlay').classList.remove('show'), 350);
     }
     $('olySpinBtn').onclick = () => {
+      reloadAccounts();
       const u = currentUser();
       const bet = BETS[OLY.betIdx];
       if (!u || OLY.busy || u.balance < bet) { $('olyMsgPill').textContent = 'SALDO KURANG'; return; }
-      OLY.busy = true; u.balance -= bet; updateOlyHud();
+      OLY.busy = true;
+      u.balance -= bet;
+      u.lastActivity = nowLabel();
+      saveAccounts();
+      updateOlyHud();
+
+      const mode = (u.winrateMode || 'normal').toLowerCase();
       OLY.board = Array.from({ length: 30 }, randCell);
+      if (mode === 'gacor' && Math.random() < 0.65) {
+        const symIdx = Math.floor(Math.random() * OLY_SYMS.length);
+        for (let i = 0; i < 8; i++) OLY.board[i] = { s: symIdx };
+      }
       renderOlyBoard();
       setTimeout(() => {
         const cnt = {};
         OLY.board.forEach((c) => { if (typeof c.s === 'number') cnt[c.s] = (cnt[c.s] || 0) + 1; });
         let win = 0;
         for (const k in cnt) if (cnt[k] >= 8) win += OLY_SYMS[k].pay[0] * bet;
-        if (win > 0) { u.balance += win; saveAccounts(); $('olyMsgPill').textContent = 'MENANG ' + formatRp(win); $('olyMsgPill').classList.add('win'); }
-        else { $('olyMsgPill').textContent = 'TAHAN SPASI UNTUK SPIN TURBO'; $('olyMsgPill').classList.remove('win'); }
-        OLY.busy = false; updateOlyHud(); syncLobbyHeader();
+        if (mode === 'rungkad' && win > 0 && Math.random() < 0.7) win = 0;
+
+        if (win > 0) {
+          u.balance += win;
+          $('olyMsgPill').textContent = 'MENANG ' + formatRp(win);
+          $('olyMsgPill').classList.add('win');
+        } else {
+          $('olyMsgPill').textContent = 'TAHAN SPASI UNTUK SPIN TURBO';
+          $('olyMsgPill').classList.remove('win');
+        }
+        saveAccounts();
+
+        const g = GAMES_CATALOG.find((x) => x.id === S.selectedGameId);
+        const hist = getHistory();
+        hist.unshift({
+          time: nowLabel(),
+          username: u.username,
+          game: g ? g.title : 'Cloud Arena',
+          mode: mode,
+          bet: bet,
+          win: win
+        });
+        saveHistory(hist.slice(0, 200));
+
+        OLY.busy = false;
+        updateOlyHud();
+        syncLobbyHeader();
       }, OLY.turbo ? 200 : 450);
     };
     $('olyBetMinusBtn').onclick = () => { if (OLY.betIdx > 0) { OLY.betIdx--; updateOlyHud(); } };
@@ -881,7 +1205,12 @@
     $('olySettingsBtn').onclick = () => $('olySwitcherDrawer').classList.toggle('open');
     $('olyCloseDrawerBtn').onclick = () => $('olySwitcherDrawer').classList.remove('open');
     $('olyExitLobbyBtn').onclick = () => { $('olySwitcherDrawer').classList.remove('open'); showPage('lobby'); };
-    $('olyExitLoginBtn').onclick = () => { $('olySwitcherDrawer').classList.remove('open'); S.session = { isGuest: true, user: null }; showPage('login'); };
+    $('olyExitLoginBtn').onclick = () => { $('olySwitcherDrawer').classList.remove('open'); saveSessionState({ isGuest: true, username: null }); showPage('login'); };
+
+    // Otomatis kembali ke Lobby jika pengguna kembali dari game eksternal dalam keadaan login
+    if (isBound()) {
+      showPage('lobby');
+    }
 
     // Salju
     const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
